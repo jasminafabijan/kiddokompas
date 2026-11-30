@@ -121,25 +121,35 @@ const getSchoolAddressList = (school: School): SchoolAddress[] => {
 
 const catalogCities = () => new Set(getCityOptions())
 
-const addressBelongsToCity = (address: SchoolAddress, schoolCity: string, city: string) => {
-    if (address.city === city) {
-        return true
+const reportedUnknownCities = new Set<string>()
+
+/**
+ * City an address is counted under. Suburbs are written as a catalog city with a district
+ * (Veternik: city 'Novi Sad', district 'Veternik'). An unknown city falls back to the school city
+ * and is reported in dev, so it gets fixed in the data instead of being guessed.
+ */
+const resolveAddressCity = (address: SchoolAddress, schoolCity: string) => {
+    if (catalogCities().has(address.city)) {
+        return address.city
     }
 
-    return !catalogCities().has(address.city) && schoolCity === city
+    if (import.meta.env.DEV && !reportedUnknownCities.has(address.city)) {
+        reportedUnknownCities.add(address.city)
+        console.error(
+            `Unknown address city "${address.city}". Use a city from data/cities.ts (suburbs go in district).`
+        )
+    }
+
+    return schoolCity
 }
 
-export const getSchoolCities = (school: School) => {
-    const catalog = catalogCities()
-    const cities = new Set<string>()
+const addressBelongsToCity = (address: SchoolAddress, schoolCity: string, city: string) =>
+    resolveAddressCity(address, schoolCity) === city
 
-    for (const address of getSchoolAddressList(school)) {
-        if (catalog.has(address.city)) {
-            cities.add(address.city)
-        } else {
-            cities.add(school.city)
-        }
-    }
+export const getSchoolCities = (school: School) => {
+    const cities = new Set(
+        getSchoolAddressList(school).map((address) => resolveAddressCity(address, school.city))
+    )
 
     if (cities.size === 0) {
         cities.add(school.city)

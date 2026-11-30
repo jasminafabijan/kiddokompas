@@ -95,7 +95,7 @@ export const footballSchools: School[] = [
         addresses: [
             {
                 street: 'Fudbalski centar „Vujadin Boškov”, Novosadski put 114',
-                city: 'Veternik',
+                city: 'Novi Sad',
                 district: 'Veternik',
                 lat: 45.239919,
                 lng: 19.7753537,
