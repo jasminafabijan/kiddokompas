@@ -513,9 +513,21 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     website: 'https://www.facebook.com/afsuteam',
   },
   {
-    id: 'realni-aikido',
-    name: 'Realni aikido',
-    categorySlugs: ['aikido'],
-    website: 'https://www.facebook.com/realniaikido.markodivjak/',
+    id: 'skola-muzike-melodies',
+    name: 'Škola muzike Melodies',
+    categorySlugs: ['music'],
+    website: 'https://www.facebook.com/melodiesforkids/',
+  },
+  {
+    id: 'macevalacki-klub-macevi-i-maske',
+    name: 'Mačevalački klub „Mačevi i maske”',
+    categorySlugs: ['fencing'],
+    website: 'https://www.facebook.com/MaceviMaske/',
+  },
+  {
+    id: 'skola-bazicnog-fudbala-arena',
+    name: 'Škola bazičnog fudbala Arena',
+    categorySlugs: ['football'],
+    website: 'https://www.facebook.com/skolabazicnogfudbala.arena',
   },
 ]

@@ -29,6 +29,7 @@ export const VERIFIED_SCHOOL_IDS = new Set<string>([
   'kk-danubius',
   'kk-kadet',
   'kk-sports-world',
+  'klub-realnog-aikida-spens',
   'kud-nera',
   'kuglaski-klub-backa',
   'la-jazz',

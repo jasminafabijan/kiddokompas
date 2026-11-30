@@ -234,6 +234,13 @@ export const categories: Category[] = [
     subtitle: { sr: 'Klubovi rvanja', en: 'Wrestling clubs' },
   },
   {
+    id: 'fencing',
+    name: { sr: 'Mačevanje', en: 'Fencing' },
+    slug: 'fencing',
+    slugs: { sr: 'macevanje', en: 'fencing' },
+    subtitle: { sr: 'Mačevalački klubovi', en: 'Fencing clubs' },
+  },
+  {
     id: 'bowling',
     name: { sr: 'Kuglanje', en: 'Nine-pin bowling' },
     nameAccusative: 'kuglanje',

@@ -71,4 +71,5 @@ export const CATALOG_ADD_ORDER = [
   'sportska-druzina',
   'dzudo-klub-partizan',
   'skola-gitare-starcevic',
+  'klub-realnog-aikida-spens',
 ] as const
