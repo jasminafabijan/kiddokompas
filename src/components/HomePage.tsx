@@ -7,7 +7,9 @@ import { useI18n } from '../i18n/useI18n'
 import {
   clearPendingHomeFilters,
   filtersToSearchParams,
+  getCategoryCityPathForFilters,
   getInitialHomeFilters,
+  type HomeLocationState,
 } from '../utils/searchFilters'
 import CategoryCards from './CategoryCards'
 import FiltersBar, { type FilterValues } from './FiltersBar'
@@ -20,7 +22,7 @@ const HomePage = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const navigationType = useNavigationType()
-  const { path } = useI18n()
+  const { lang, path } = useI18n()
   const [initialFilters] = useState(() => getInitialHomeFilters(location.state))
 
   useLayoutEffect(() => {
@@ -54,6 +56,14 @@ const HomePage = () => {
   }, [location.state, navigate])
 
   const handleFilterChange = (filters: FilterValues) => {
+    const categoryCityPath = getCategoryCityPathForFilters(filters, lang)
+
+    if (categoryCityPath) {
+      const state: HomeLocationState = { filters }
+      navigate(categoryCityPath, { state })
+      return
+    }
+
     const params = filtersToSearchParams(filters).toString()
     navigate(`${path.search}${params ? `?${params}` : ''}`)
   }

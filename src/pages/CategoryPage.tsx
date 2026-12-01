@@ -1,5 +1,6 @@
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import BackLink from '../components/BackLink'
+import CategoryCityLinks from '../components/CategoryCityLinks'
 import Navbar from '../components/Navbar'
 import SchoolCard from '../components/SchoolCard'
 import {
@@ -8,11 +9,12 @@ import {
   getCategoryName,
   getCategorySlug,
 } from '../data/categories'
-import { cities, getCityByName, getCityBySlug } from '../data/cities'
+import { getCityByName, getCityBySlug } from '../data/cities'
 import { getSchoolCities, forCatalogCards, getSchoolsByCategory } from '../data/schools'
 import { categoryCityPath, categoryPath } from '../i18n/routes'
 import { useI18n } from '../i18n/useI18n'
 import { categoryCityHeading } from '../seo/categoryCityText'
+import { stashHomeFilters, type HomeLocationState } from '../utils/searchFilters'
 
 const CITY_QUERY_KEYS = ['grad', 'city'] as const
 
@@ -48,6 +50,7 @@ const withQuery = (path: string, params: URLSearchParams) => {
 const CategoryPage = () => {
   const { slug, city: citySlug } = useParams<{ slug: string; city?: string }>()
   const [searchParams] = useSearchParams()
+  const location = useLocation()
   const { lang, path, t } = useI18n()
   const category = slug ? getCategoryBySlug(slug) : undefined
   const categorySchools = category ? getSchoolsByCategory(category.id, lang) : []
@@ -101,14 +104,23 @@ const CategoryPage = () => {
       : categorySchools,
     selectedCity
   )
-  const cityLinks = cities.filter((city) => categoryCities.includes(city.name))
+  const searchFilters = (location.state as HomeLocationState | null)?.filters
   const categoryName = getCategoryName(category, lang)
 
   return (
     <div className="page-shell">
       <Navbar />
       <main className="mx-auto max-w-7xl px-4 pt-6 pb-8 sm:px-6 sm:pt-8">
-        {cityPage ? (
+        {searchFilters ? (
+          <BackLink
+            to={path.home}
+            state={{ filters: searchFilters } satisfies HomeLocationState}
+            className="category-page-back"
+            onClick={() => stashHomeFilters(searchFilters)}
+          >
+            ← {t('search.back')}
+          </BackLink>
+        ) : cityPage ? (
           <BackLink to={categoryPath(lang, category.id)} className="category-page-back">
             ← {categoryName}
           </BackLink>
@@ -126,20 +138,7 @@ const CategoryPage = () => {
             {formatCategorySubtitle(category, subtitleCity, lang)}
           </p>
 
-          {cityLinks.length > 0 ? (
-            <nav className="category-city-links" aria-label={t('category.byCity')}>
-              <span>{t('category.byCity')}:</span>
-              {cityLinks.map((city) => (
-                <Link
-                  key={city.slug}
-                  to={categoryCityPath(lang, category.id, city.slug)}
-                  aria-current={city.slug === cityPage?.slug ? 'page' : undefined}
-                >
-                  {city.name}
-                </Link>
-              ))}
-            </nav>
-          ) : null}
+          {cityPage ? null : <CategoryCityLinks categoryId={category.id} />}
         </header>
 
         {visibleSchools.length > 0 ? (

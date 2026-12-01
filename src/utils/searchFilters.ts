@@ -1,4 +1,8 @@
-import type { SchoolFilters } from '../data/schools'
+import { getCategoryBySlug } from '../data/categories'
+import { getCityByName } from '../data/cities'
+import { getCategoryCitySchools, type SchoolFilters } from '../data/schools'
+import { categoryCityPath } from '../i18n/routes'
+import type { Lang } from '../i18n/types'
 
 const getArrayParam = (value: string | null) => {
   if (!value) {
@@ -97,4 +101,23 @@ export const getInitialHomeFilters = (state: unknown): SchoolFilters => {
   }
 
   return getFiltersFromLocationState(state) ?? getDefaultFilters()
+}
+
+/**
+ * One activity and a city, with no age or district filter, has its own page (`/kategorija/x/grad`).
+ * Returns that path, or null when the search page should handle the filters.
+ */
+export const getCategoryCityPathForFilters = (filters: SchoolFilters, lang: Lang) => {
+  if (filters.activities.length !== 1 || !filters.city || filters.age != null || filters.partsOfCity.length > 0) {
+    return null
+  }
+
+  const category = getCategoryBySlug(filters.activities[0])
+  const city = getCityByName(filters.city)
+
+  if (!category || !city || getCategoryCitySchools(category.id, city.name).length === 0) {
+    return null
+  }
+
+  return categoryCityPath(lang, category.id, city.slug)
 }
