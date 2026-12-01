@@ -139,8 +139,8 @@ export const aikidoSchools: School[] = [
             },
         ],
         contact: {
-            phone: '065 589 11 33',
-            email: 'markodivjakfutog@gmail.com',
+            phone: '061 171 92 91',
+            email: 'jelenaberic75@gmail.com',
             facebook: 'https://www.facebook.com/realniaikido.markodivjak/',
             facebookLabel: 'Klub Realnog Aikida Spens',
             instagram: 'https://www.instagram.com/kra_spens/',
