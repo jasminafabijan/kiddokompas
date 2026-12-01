@@ -2,16 +2,19 @@ import { useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { getCategoryBySlug, getCategoryName, type Category } from '../data/categories'
 import { getCityByName, getCityBySlug, type City } from '../data/cities'
-import { getCategoryCitySchools, getSchoolBySlug, getSchoolName } from '../data/schools'
+import { getCategoryCitySchools, getCitySchools, getSchoolBySlug, getSchoolName } from '../data/schools'
 import { categoryCityDescription, categoryCityPageTitle } from '../seo/categoryCityText'
+import { cityHeading, citySubtitle } from '../seo/cityText'
 import { SITE_ORIGIN } from './config'
 import {
   categoryCityPath,
   categoryPath,
+  cityPath,
   getCategoryQueryValue,
   isHomePath,
   matchCategoryCity,
   matchCategorySlug,
+  matchCitySlug,
   matchSchoolSlug,
   PAGE_PATHS,
   type PageName,
@@ -129,6 +132,22 @@ const DocumentLang = () => {
 
       if (isPage(pathname, 'privacy')) {
         return { title: pageTitle(t('footer.privacy')), canonical: PAGE_PATHS.privacy[lang] }
+      }
+
+      const citySlug = matchCitySlug(pathname)
+      if (citySlug) {
+        const city = getCityBySlug(citySlug)
+        const count = city ? getCitySchools(city.name).length : 0
+
+        if (!city || count === 0) {
+          return { title: pageTitle(t('notFound.title')), canonical: null }
+        }
+
+        return {
+          title: pageTitle(cityHeading(city, lang)),
+          description: citySubtitle(city, count, lang),
+          canonical: cityPath(lang, city.slug),
+        }
       }
 
       const categoryCity = matchCategoryCity(pathname)

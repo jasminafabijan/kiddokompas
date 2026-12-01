@@ -7,7 +7,7 @@ import { useI18n } from '../i18n/useI18n'
 import {
   clearPendingHomeFilters,
   filtersToSearchParams,
-  getCategoryCityPathForFilters,
+  getLandingPathForFilters,
   getInitialHomeFilters,
   type HomeLocationState,
 } from '../utils/searchFilters'
@@ -56,11 +56,11 @@ const HomePage = () => {
   }, [location.state, navigate])
 
   const handleFilterChange = (filters: FilterValues) => {
-    const categoryCityPath = getCategoryCityPathForFilters(filters, lang)
+    const landingPath = getLandingPathForFilters(filters, lang)
 
-    if (categoryCityPath) {
+    if (landingPath) {
       const state: HomeLocationState = { filters }
-      navigate(categoryCityPath, { state })
+      navigate(landingPath, { state })
       return
     }
 

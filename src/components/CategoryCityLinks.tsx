@@ -1,35 +1,22 @@
-import { Link } from 'react-router-dom'
 import { cities } from '../data/cities'
 import { getCategoryCitySchools } from '../data/schools'
 import { categoryCityPath } from '../i18n/routes'
 import { useI18n } from '../i18n/useI18n'
+import LinkDropdown from './LinkDropdown'
 
 type CategoryCityLinksProps = {
   categoryId: string
 }
 
-/**
- * „Po gradovima” links to each `/kategorija/x/grad` page that has schools.
- * Shown only where no city is chosen yet: the category page and a search for one activity.
- */
+/** „Izaberi grad”: links to each `/kategorija/x/grad` page that has schools, A–Z. */
 const CategoryCityLinks = ({ categoryId }: CategoryCityLinksProps) => {
   const { lang, t } = useI18n()
-  const cityLinks = cities.filter((city) => getCategoryCitySchools(categoryId, city.name).length > 0)
+  const items = cities
+    .filter((city) => getCategoryCitySchools(categoryId, city.name).length > 0)
+    .sort((a, b) => a.name.localeCompare(b.name, 'sr'))
+    .map((city) => ({ key: city.slug, label: city.name, to: categoryCityPath(lang, categoryId, city.slug) }))
 
-  if (cityLinks.length === 0) {
-    return null
-  }
-
-  return (
-    <nav className="category-city-links" aria-label={t('category.byCity')}>
-      <span>{t('category.byCity')}:</span>
-      {cityLinks.map((city) => (
-        <Link key={city.slug} to={categoryCityPath(lang, categoryId, city.slug)}>
-          {city.name}
-        </Link>
-      ))}
-    </nav>
-  )
+  return <LinkDropdown label={t('category.chooseCity')} items={items} />
 }
 
 export default CategoryCityLinks

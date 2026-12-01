@@ -380,6 +380,10 @@ export const getSchoolsByCategory = (categorySlug: string, lang: Lang = 'sr') =>
         )
 }
 
+/** Catalog cards on `/grad/x`, in the same order as a search filtered by that city. */
+export const getCitySchools = (city: string) =>
+    forCatalogCards(filterSchools({ city, partsOfCity: [], age: null, activities: [] }), city)
+
 /** Catalog cards on `/kategorija/x/grad`. Page, metadata and route generator all count with this. */
 export const getCategoryCitySchools = (categoryId: string, city: string, lang: Lang = 'sr') =>
     forCatalogCards(

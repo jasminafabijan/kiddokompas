@@ -1,9 +1,8 @@
 import { Navigate, useSearchParams } from 'react-router-dom'
 import BackLink from '../components/BackLink'
-import CategoryCityLinks from '../components/CategoryCityLinks'
 import Navbar from '../components/Navbar'
 import SchoolCard from '../components/SchoolCard'
-import { getCategoryBySlug, getCategoryNameBySlug } from '../data/categories'
+import { getCategoryNameBySlug } from '../data/categories'
 import {
   filterSchools,
   formatSchoolCategoryNames,
@@ -16,7 +15,7 @@ import { formatEmptyFilterMessage, formatSearchSubtitle } from '../i18n/formatte
 import type { Lang } from '../i18n/types'
 import { useI18n } from '../i18n/useI18n'
 import {
-  getCategoryCityPathForFilters,
+  getLandingPathForFilters,
   getFiltersFromSearchParams,
   stashHomeFilters,
   type HomeLocationState,
@@ -46,16 +45,10 @@ const SearchResultsPage = () => {
   const results = forCatalogCards(filterSchools(filters), filters.city)
   const backState: HomeLocationState = { filters }
   const emptyMessage = formatEmptyFilterMessage(filters, lang)
-  const categoryCityPath = getCategoryCityPathForFilters(filters, lang)
-  const onlyActivity =
-    filters.activities.length === 1 &&
-    !filters.city &&
-    filters.age == null &&
-    filters.partsOfCity.length === 0
-  const onlyActivityCategory = onlyActivity ? getCategoryBySlug(filters.activities[0]) : undefined
+  const landingPath = getLandingPathForFilters(filters, lang)
 
-  if (categoryCityPath) {
-    return <Navigate to={categoryCityPath} replace state={backState} />
+  if (landingPath) {
+    return <Navigate to={landingPath} replace state={backState} />
   }
 
   return (
@@ -84,9 +77,6 @@ const SearchResultsPage = () => {
               )}
             </p>
           )}
-          {onlyActivityCategory && results.length > 0 ? (
-            <CategoryCityLinks categoryId={onlyActivityCategory.id} />
-          ) : null}
         </header>
 
         {results.length > 0 ? (

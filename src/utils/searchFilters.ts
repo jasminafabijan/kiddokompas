@@ -1,7 +1,12 @@
 import { getCategoryBySlug } from '../data/categories'
 import { getCityByName } from '../data/cities'
-import { getCategoryCitySchools, type SchoolFilters } from '../data/schools'
-import { categoryCityPath } from '../i18n/routes'
+import {
+  getCategoryCitySchools,
+  getCitySchools,
+  getSchoolsByCategory,
+  type SchoolFilters,
+} from '../data/schools'
+import { categoryCityPath, categoryPath, cityPath } from '../i18n/routes'
 import type { Lang } from '../i18n/types'
 
 const getArrayParam = (value: string | null) => {
@@ -104,20 +109,37 @@ export const getInitialHomeFilters = (state: unknown): SchoolFilters => {
 }
 
 /**
- * One activity and a city, with no age or district filter, has its own page (`/kategorija/x/grad`).
- * Returns that path, or null when the search page should handle the filters.
+ * Simple filters have their own indexable page:
+ * - one activity and a city → `/kategorija/x/grad`
+ * - one activity only → `/kategorija/x`
+ * - a city only → `/grad/x`
+ * Age or district filters, or several activities, stay on the search page (returns null).
  */
-export const getCategoryCityPathForFilters = (filters: SchoolFilters, lang: Lang) => {
-  if (filters.activities.length !== 1 || !filters.city || filters.age != null || filters.partsOfCity.length > 0) {
+export const getLandingPathForFilters = (filters: SchoolFilters, lang: Lang) => {
+  if (filters.age != null || filters.partsOfCity.length > 0 || filters.activities.length > 1) {
     return null
   }
 
-  const category = getCategoryBySlug(filters.activities[0])
-  const city = getCityByName(filters.city)
+  const category = filters.activities[0] ? getCategoryBySlug(filters.activities[0]) : undefined
+  const city = filters.city ? getCityByName(filters.city) : undefined
 
-  if (!category || !city || getCategoryCitySchools(category.id, city.name).length === 0) {
+  if ((filters.activities.length === 1 && !category) || (filters.city && !city)) {
     return null
   }
 
-  return categoryCityPath(lang, category.id, city.slug)
+  if (category && city) {
+    return getCategoryCitySchools(category.id, city.name).length > 0
+      ? categoryCityPath(lang, category.id, city.slug)
+      : null
+  }
+
+  if (category) {
+    return getSchoolsByCategory(category.id).length > 0 ? categoryPath(lang, category.id) : null
+  }
+
+  if (city) {
+    return getCitySchools(city.name).length > 0 ? cityPath(lang, city.slug) : null
+  }
+
+  return null
 }

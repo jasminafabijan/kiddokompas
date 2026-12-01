@@ -40,6 +40,11 @@ export const CATEGORY_CITY_ROUTE_PATH = {
   en: `/en/${PATH_SEGMENT.category.en}/:slug/:city`,
 } as const
 
+export const CITY_ROUTE_PATH = {
+  sr: `/${PATH_SEGMENT.city.sr}/:city`,
+  en: `/en/${PATH_SEGMENT.city.en}/:city`,
+} as const
+
 export const SCHOOL_ROUTE_PATH = {
   sr: `/${PATH_SEGMENT.school.sr}/:slug`,
   en: `/en/${PATH_SEGMENT.school.en}/:slug`,
@@ -113,6 +118,11 @@ const CATEGORY_CITY_RE: Record<Lang, RegExp> = {
   en: /^\/en\/categories\/([^/]+)\/([^/]+)\/?$/,
 }
 
+const CITY_RE: Record<Lang, RegExp> = {
+  sr: /^\/grad\/([^/]+)\/?$/,
+  en: /^\/en\/city\/([^/]+)\/?$/,
+}
+
 const SCHOOL_RE: Record<Lang, RegExp> = {
   sr: /^\/skola\/([^/]+)\/?$/,
   en: /^\/en\/schools\/([^/]+)\/?$/,
@@ -132,6 +142,11 @@ export const matchCategoryCity = (pathname: string): { slug: string; citySlug: s
 
 export const isCategoryPath = (pathname: string) =>
   matchCategorySlug(pathname) != null || matchCategoryCity(pathname) != null
+
+export const matchCitySlug = (pathname: string): string | null => {
+  const lang = getLangFromPath(pathname)
+  return pathname.match(CITY_RE[lang])?.[1] ?? null
+}
 
 export const matchSchoolSlug = (pathname: string): string | null => {
   const lang = getLangFromPath(pathname)
@@ -207,6 +222,11 @@ export const getLocalizedRoute = (
     if (pathname === PAGE_PATHS[name][currentLang]) {
       return `${PAGE_PATHS[name][targetLang]}${mapSearch(search, targetLang)}${mapHash(hash, targetLang)}`
     }
+  }
+
+  const citySlug = matchCitySlug(pathname)
+  if (citySlug) {
+    return `${cityPath(targetLang, citySlug)}${mapSearch(search, targetLang)}${mapHash(hash, targetLang)}`
   }
 
   const categoryCity = matchCategoryCity(pathname)

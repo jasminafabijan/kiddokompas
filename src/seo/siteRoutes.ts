@@ -3,8 +3,8 @@ import { cities, type City } from '../data/cities'
 import {
   forCatalogCards,
   getCategoryCitySchools,
+  getCitySchools,
   getListedSchools,
-  getSchoolCities,
   type School,
 } from '../data/schools'
 import {
@@ -55,12 +55,6 @@ const bothLangs = (build: (lang: Lang) => string): Record<Lang, string> => ({
   en: build('en'),
 })
 
-const schoolsInCity = (list: School[], city: string) =>
-  forCatalogCards(
-    list.filter((school) => getSchoolCities(school).includes(city)),
-    city
-  )
-
 export const buildSiteRoutes = (): SiteRoute[] => {
   const listed = getListedSchools()
   const routes: SiteRoute[] = []
@@ -104,7 +98,7 @@ export const buildSiteRoutes = (): SiteRoute[] => {
   }
 
   for (const city of cities) {
-    const schoolCount = schoolsInCity(listed, city.name).length
+    const schoolCount = getCitySchools(city.name).length
 
     if (schoolCount === 0) {
       continue

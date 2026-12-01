@@ -194,7 +194,15 @@ export const translations = {
       sr: '{heading}: uzrast, lokacija i kontakt.',
       en: '{heading}: ages, location and contact.',
     },
-    byCity: { sr: 'Po gradovima', en: 'By city' },
+    chooseCity: { sr: 'Izaberi grad', en: 'Choose a city' },
+  },
+  city: {
+    heading: { sr: 'Aktivnosti za decu u {city}', en: 'Activities for kids in {city}' },
+    subtitle: {
+      sr: 'Istražite {count} za decu u {city} — sport, umetnost, jezici i još mnogo toga.',
+      en: 'Explore {count} for kids in {city} — sports, arts, languages and more.',
+    },
+    chooseActivity: { sr: 'Izaberi aktivnost', en: 'Choose an activity' },
   },
   common: {
     backHome: { sr: 'Nazad na početnu', en: 'Back to home' },
