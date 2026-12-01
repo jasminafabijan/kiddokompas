@@ -4,7 +4,7 @@ import Footer from './components/Footer'
 import HomePage from './components/HomePage'
 import ScrollToTop from './components/ScrollToTop'
 import DocumentLang from './i18n/DocumentLang'
-import { CATEGORY_ROUTE_PATH, PAGE_PATHS, SCHOOL_ROUTE_PATH } from './i18n/routes'
+import { CATEGORY_CITY_ROUTE_PATH, CATEGORY_ROUTE_PATH, PAGE_PATHS, SCHOOL_ROUTE_PATH } from './i18n/routes'
 
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
@@ -43,6 +43,8 @@ function App() {
               <Route path={PAGE_PATHS.map.en} element={<MapPage />} />
               <Route path={CATEGORY_ROUTE_PATH.sr} element={<CategoryPage />} />
               <Route path={CATEGORY_ROUTE_PATH.en} element={<CategoryPage />} />
+              <Route path={CATEGORY_CITY_ROUTE_PATH.sr} element={<CategoryPage />} />
+              <Route path={CATEGORY_CITY_ROUTE_PATH.en} element={<CategoryPage />} />
               <Route path={SCHOOL_ROUTE_PATH.sr} element={<SchoolDetailPage />} />
               <Route path={SCHOOL_ROUTE_PATH.en} element={<SchoolDetailPage />} />
               {AdminPage ? <Route path="/admin" element={<AdminPage />} /> : null}

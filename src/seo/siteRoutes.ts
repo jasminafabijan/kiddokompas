@@ -1,6 +1,12 @@
 import { categories } from '../data/categories'
 import { cities, type City } from '../data/cities'
-import { forCatalogCards, getListedSchools, getSchoolCities, type School } from '../data/schools'
+import {
+  forCatalogCards,
+  getCategoryCitySchools,
+  getListedSchools,
+  getSchoolCities,
+  type School,
+} from '../data/schools'
 import {
   categoryCityPath,
   categoryPath,
@@ -80,7 +86,7 @@ export const buildSiteRoutes = (): SiteRoute[] => {
     })
 
     for (const city of cities) {
-      const count = schoolsInCity(categorySchools, city.name).length
+      const count = getCategoryCitySchools(category.id, city.name).length
 
       if (count === 0) {
         continue

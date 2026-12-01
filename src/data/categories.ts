@@ -13,7 +13,11 @@ export type Category = {
   pageSubtitle?: LocalizedText
   /** Serbian accusative for phrases like „Nazad na …”. English uses `name`. */
   nameAccusative?: string
+  /** What one provider is called in counts („4 kluba”, „5 škola”). Defaults to `school`. */
+  unit?: CountUnit
 }
+
+export type CountUnit = 'school' | 'club' | 'program' | 'course'
 
 export const categories: Category[] = [
   {
@@ -66,6 +70,7 @@ export const categories: Category[] = [
     slug: 'american-football',
     slugs: { sr: 'americki-fudbal', en: 'american-football' },
     subtitle: { sr: 'Klubovi američkog fudbala', en: 'American football clubs' },
+    unit: 'club',
   },
   {
     id: 'flag-football',
@@ -74,6 +79,7 @@ export const categories: Category[] = [
     slug: 'flag-football',
     slugs: { sr: 'fleg-fudbal', en: 'flag-football' },
     subtitle: { sr: 'Klubovi fleg fudbala', en: 'Flag football clubs' },
+    unit: 'club',
     pageSubtitle: {
       sr: 'Istražite klubove fleg fudbala u {city} — za brzinu, timski duh i igru bez obaranja.',
       en: 'Explore flag football clubs in {city} — for speed, teamwork and play without tackling.',
@@ -218,6 +224,7 @@ export const categories: Category[] = [
     slug: 'sambo',
     slugs: { sr: 'sambo', en: 'sambo' },
     subtitle: { sr: 'Klubovi samboa', en: 'Sambo clubs' },
+    unit: 'club',
   },
   {
     id: 'taekwondo',
@@ -232,6 +239,7 @@ export const categories: Category[] = [
     slug: 'wrestling',
     slugs: { sr: 'rvanje', en: 'wrestling' },
     subtitle: { sr: 'Klubovi rvanja', en: 'Wrestling clubs' },
+    unit: 'club',
   },
   {
     id: 'fencing',
@@ -239,6 +247,7 @@ export const categories: Category[] = [
     slug: 'fencing',
     slugs: { sr: 'macevanje', en: 'fencing' },
     subtitle: { sr: 'Mačevalački klubovi', en: 'Fencing clubs' },
+    unit: 'club',
   },
   {
     id: 'bowling',
@@ -247,6 +256,7 @@ export const categories: Category[] = [
     slug: 'bowling',
     slugs: { sr: 'kuglanje', en: 'bowling' },
     subtitle: { sr: 'Kuglaški klubovi', en: 'Nine-pin bowling clubs' },
+    unit: 'club',
     pageSubtitle: {
       sr: 'Istražite kuglaške klubove u {city} — za preciznost, strpljenje i igru na stazi.',
       en: 'Explore nine-pin bowling clubs in {city} — for precision, patience and the game on the lane.',
@@ -299,6 +309,7 @@ export const categories: Category[] = [
     slug: 'mini-sports',
     slugs: { sr: 'sportic', en: 'mini-sports' },
     subtitle: { sr: 'Prvi samostalni treninzi', en: 'First independent training' },
+    unit: 'program',
     pageSubtitle: {
       sr: 'Istražite programe Sportića u {city} — za prve samostalne treninge kroz igru, priču i navikavanje na grupu.',
       en: 'Explore Sportić programs in {city} — for first independent training through play, story and getting used to a group.',
@@ -311,6 +322,7 @@ export const categories: Category[] = [
     slug: 'kids-sports',
     slugs: { sr: 'skolica-sporta', en: 'kids-sports' },
     subtitle: { sr: 'Školice sporta za predškolce', en: 'Sports programs for preschoolers' },
+    unit: 'program',
     pageSubtitle: {
       sr: 'Istražite školice sporta u {city} — za igru, razvoj motorike i prve sportske korake.',
       en: 'Explore kids’ sports programs in {city} — for play, motor development and first steps in sport.',
@@ -334,6 +346,7 @@ export const categories: Category[] = [
     slug: 'rhythmic-gymnastics',
     slugs: { sr: 'ritmicka-gimnastika', en: 'rhythmic-gymnastics' },
     subtitle: { sr: 'Klubovi ritmičke gimnastike', en: 'Rhythmic gymnastics clubs' },
+    unit: 'club',
   },
   {
     id: 'teen-workout',
@@ -342,6 +355,7 @@ export const categories: Category[] = [
     slug: 'teen-workout',
     slugs: { sr: 'fitnes-za-tinejdzere', en: 'teen-workout' },
     subtitle: { sr: 'Treninzi za tinejdžere', en: 'Workouts for teenagers' },
+    unit: 'program',
     pageSubtitle: {
       sr: 'Istražite treninge za tinejdžere u {city} — za snagu, pokretljivost i aktivnost bez pritiska.',
       en: 'Explore teen workouts in {city} — for strength, mobility and staying active without the pressure.',
@@ -407,6 +421,7 @@ export const categories: Category[] = [
     slug: 'creative-writing',
     slugs: { sr: 'kreativno-pisanje', en: 'creative-writing' },
     subtitle: { sr: 'Kursevi kreativnog pisanja', en: 'Creative writing courses' },
+    unit: 'course',
     pageSubtitle: {
       sr: 'Istražite kurseve kreativnog pisanja u {city} — za poeziju, prozu i radost stvaranja kroz reči.',
       en: 'Explore creative writing courses in {city} — for poetry, prose and the joy of creating through words.',
@@ -431,6 +446,7 @@ export const categories: Category[] = [
     slug: 'learning-support',
     slugs: { sr: 'podrska-ucenju', en: 'learning-support' },
     subtitle: { sr: 'Podrška učenju', en: 'Learning support' },
+    unit: 'program',
     pageSubtitle: {
       sr: 'Istražite podršku učenju u {city} — priprema za ispite i pomoć sa školskim gradivom.',
       en: 'Explore learning support in {city} — exam prep and help with schoolwork.',
@@ -443,6 +459,7 @@ export const categories: Category[] = [
     slug: 'speech-development',
     slugs: { sr: 'razvoj-govora', en: 'speech-development' },
     subtitle: { sr: 'Razvoj govora', en: 'Speech development' },
+    unit: 'program',
     pageSubtitle: {
       sr: 'Istražite programe za razvoj govora u {city} — podsticaj za jasnije izražavanje i sigurniju komunikaciju.',
       en: 'Explore speech development programs in {city} — encouragement for clearer expression and more confident communication.',
@@ -455,6 +472,7 @@ export const categories: Category[] = [
     slug: 'psychomotor-exercises',
     slugs: { sr: 'psihomotorne-vezbe', en: 'psychomotor-exercises' },
     subtitle: { sr: 'Psihomotorne vežbe', en: 'Psychomotor exercises' },
+    unit: 'program',
     pageSubtitle: {
       sr: 'Istražite psihomotorne vežbe u {city} — individualan rad na motorici, ravnoteži i sigurnosti u pokretu.',
       en: 'Explore psychomotor exercises in {city} — individual work on motor skill, balance and confidence in movement.',
@@ -491,6 +509,7 @@ export const categories: Category[] = [
     slug: 'science',
     slugs: { sr: 'nauka', en: 'science' },
     subtitle: { sr: 'Naučni programi za decu', en: 'Science programs for children' },
+    unit: 'program',
     pageSubtitle: {
       sr: 'Istražite naučne programe u {city} — za oglede, istraživanje i radoznalost.',
       en: 'Explore science programs in {city} — for experiments, discovery and curiosity.',
@@ -502,6 +521,7 @@ export const categories: Category[] = [
     slug: 'technology',
     slugs: { sr: 'tehnologija', en: 'technology' },
     subtitle: { sr: 'Tehnološki programi za decu', en: 'Technology programs for children' },
+    unit: 'program',
   },
   {
     id: 'nature',
@@ -509,6 +529,7 @@ export const categories: Category[] = [
     slug: 'nature',
     slugs: { sr: 'priroda', en: 'nature' },
     subtitle: { sr: 'Programi na otvorenom', en: 'Outdoor programs' },
+    unit: 'program',
   },
 ]
 
@@ -520,6 +541,8 @@ export const getCategoryBySlug = (slug: string) =>
       category.slugs.sr === slug ||
       category.slugs.en === slug
   )
+
+export const getCategoryUnit = (category: Category): CountUnit => category.unit ?? 'school'
 
 export const getCategorySlug = (category: Category, lang: Lang) => category.slugs[lang]
 

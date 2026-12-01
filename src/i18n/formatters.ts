@@ -1,10 +1,60 @@
 import { getCityLocative } from '../data/cities'
-import { getCategoryNameBySlug } from '../data/categories'
+import { getCategoryNameBySlug, type CountUnit } from '../data/categories'
 import { getDistrictName } from '../data/districts'
 import type { SchoolFilters } from '../data/schools'
 import { formatAgeOptionLabel } from './helpers'
 import { translate } from './translate'
 import type { Lang } from './types'
+
+type SerbianPluralForm = 'one' | 'few' | 'many'
+
+/** 1, 21, 101 → one; 2–4, 22–24 → few; 0, 5–20, 11–14, 25… → many. */
+export const serbianPluralForm = (count: number): SerbianPluralForm => {
+  const mod10 = count % 10
+  const mod100 = count % 100
+
+  if (mod10 === 1 && mod100 !== 11) {
+    return 'one'
+  }
+
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+    return 'few'
+  }
+
+  return 'many'
+}
+
+/** Noun forms after a number. `oneAcc` differs from `one` only for feminine nouns („1 školu”). */
+const COUNT_UNIT_FORMS: Record<CountUnit, { one: string; oneAcc: string; few: string; many: string; en: [string, string] }> = {
+  school: { one: 'škola', oneAcc: 'školu', few: 'škole', many: 'škola', en: ['school', 'schools'] },
+  club: { one: 'klub', oneAcc: 'klub', few: 'kluba', many: 'klubova', en: ['club', 'clubs'] },
+  program: { one: 'program', oneAcc: 'program', few: 'programa', many: 'programa', en: ['program', 'programs'] },
+  course: { one: 'kurs', oneAcc: 'kurs', few: 'kursa', many: 'kurseva', en: ['course', 'courses'] },
+}
+
+/**
+ * „4 kluba”, „5 škola”, „Uporedi 1 školu”. Titles use the nominative, sentences after a verb the accusative.
+ */
+export const formatUnitCount = (
+  count: number,
+  unit: CountUnit,
+  lang: Lang,
+  grammaticalCase: 'nom' | 'acc' = 'nom'
+): string => {
+  const forms = COUNT_UNIT_FORMS[unit]
+
+  if (lang === 'en') {
+    return `${count} ${forms.en[count === 1 ? 0 : 1]}`
+  }
+
+  const form = serbianPluralForm(count)
+
+  if (form === 'one') {
+    return `${count} ${grammaticalCase === 'acc' ? forms.oneAcc : forms.one}`
+  }
+
+  return `${count} ${forms[form]}`
+}
 
 export const formatSchoolCountLabel = (count: number, lang: Lang): string => {
   if (lang === 'en') {

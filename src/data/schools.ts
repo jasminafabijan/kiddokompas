@@ -380,6 +380,13 @@ export const getSchoolsByCategory = (categorySlug: string, lang: Lang = 'sr') =>
         )
 }
 
+/** Catalog cards on `/kategorija/x/grad`. Page, metadata and route generator all count with this. */
+export const getCategoryCitySchools = (categoryId: string, city: string, lang: Lang = 'sr') =>
+    forCatalogCards(
+        getSchoolsByCategory(categoryId, lang).filter((school) => getSchoolCities(school).includes(city)),
+        city
+    )
+
 /** Newest listed catalog cards. City branches of a brand are omitted so one hub card is enough. */
 export const getRecentlyAddedSchools = (count = 4) => {
     const listed = forCatalogCards(getListedSchools(), '')

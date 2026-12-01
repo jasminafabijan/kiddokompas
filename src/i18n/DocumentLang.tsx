@@ -1,12 +1,16 @@
 import { useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { getCategoryBySlug, getCategoryName } from '../data/categories'
-import { getSchoolBySlug, getSchoolName } from '../data/schools'
+import { getCategoryBySlug, getCategoryName, type Category } from '../data/categories'
+import { getCityByName, getCityBySlug, type City } from '../data/cities'
+import { getCategoryCitySchools, getSchoolBySlug, getSchoolName } from '../data/schools'
+import { categoryCityDescription, categoryCityPageTitle } from '../seo/categoryCityText'
 import { SITE_ORIGIN } from './config'
 import {
+  categoryCityPath,
   categoryPath,
   getCategoryQueryValue,
   isHomePath,
+  matchCategoryCity,
   matchCategorySlug,
   matchSchoolSlug,
   PAGE_PATHS,
@@ -66,6 +70,9 @@ const trimTrailingSlash = (pathname: string) =>
 const isPage = (pathname: string, name: PageName) =>
   pathname === PAGE_PATHS[name].sr || pathname === PAGE_PATHS[name].en
 
+const countCategoryCitySchools = (category: Category, city: City) =>
+  getCategoryCitySchools(category.id, city.name).length
+
 type PageSeo = {
   title: string
   description?: string
@@ -79,7 +86,7 @@ type PageSeo = {
  * Query URL rules:
  * - `/pretraga?…`: always noindex.
  * - `/mapa?…`: noindex; plain `/mapa` is indexable.
- * - `/kategorija/x?grad=…`: canonical `/kategorija/x` until city pages exist.
+ * - `/kategorija/x?grad=…`: canonical `/kategorija/x/grad` when that page exists, else `/kategorija/x`.
  * - `/skola/x?kategorija=…` and `?lokacija=…`: canonical `/skola/x`.
  * - Any other parameter (`utm_…`, `fbclid`): ignored by the canonical.
  */
@@ -124,13 +131,39 @@ const DocumentLang = () => {
         return { title: pageTitle(t('footer.privacy')), canonical: PAGE_PATHS.privacy[lang] }
       }
 
+      const categoryCity = matchCategoryCity(pathname)
+      if (categoryCity) {
+        const category = getCategoryBySlug(categoryCity.slug)
+        const city = getCityBySlug(categoryCity.citySlug)
+        const count = category && city ? countCategoryCitySchools(category, city) : 0
+
+        if (!category || !city || count === 0) {
+          return { title: pageTitle(t('notFound.title')), canonical: null }
+        }
+
+        return {
+          title: pageTitle(categoryCityPageTitle(category, city, count, lang)),
+          description: categoryCityDescription(category, city, count, lang),
+          canonical: categoryCityPath(lang, category.id, city.slug),
+        }
+      }
+
       const categorySlug = matchCategorySlug(pathname)
       if (categorySlug) {
         const category = getCategoryBySlug(categorySlug)
 
-        return category
-          ? { title: pageTitle(getCategoryName(category, lang)), canonical: categoryPath(lang, category.id) }
-          : { title: pageTitle(t('category.notFound')), canonical: null }
+        if (!category) {
+          return { title: pageTitle(t('category.notFound')), canonical: null }
+        }
+
+        const queryCity = params.get('grad') ?? params.get('city')
+        const city = queryCity ? (getCityByName(queryCity) ?? getCityBySlug(queryCity)) : undefined
+        const canonical =
+          city && countCategoryCitySchools(category, city) > 0
+            ? categoryCityPath(lang, category.id, city.slug)
+            : categoryPath(lang, category.id)
+
+        return { title: pageTitle(getCategoryName(category, lang)), canonical }
       }
 
       const schoolSlug = matchSchoolSlug(pathname)

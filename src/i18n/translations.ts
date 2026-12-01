@@ -184,6 +184,17 @@ export const translations = {
   category: {
     notFound: { sr: 'Kategorija nije pronađena.', en: 'Category not found.' },
     empty: { sr: 'Trenutno nema dostupnih škola u ovoj kategoriji.', en: 'There are no schools in this category yet.' },
+    cityHeading: { sr: '{category} za decu u {city}', en: '{category} for kids in {city}' },
+    cityTitleCount: { sr: '{heading}: {count}', en: '{heading}: {count}' },
+    cityDescriptionMany: {
+      sr: '{heading}: uporedi {count}, uzrast, lokacije i kontakt.',
+      en: '{heading}: compare {count}, ages, locations and contacts.',
+    },
+    cityDescriptionOne: {
+      sr: '{heading}: uzrast, lokacija i kontakt.',
+      en: '{heading}: ages, location and contact.',
+    },
+    byCity: { sr: 'Po gradovima', en: 'By city' },
   },
   common: {
     backHome: { sr: 'Nazad na početnu', en: 'Back to home' },

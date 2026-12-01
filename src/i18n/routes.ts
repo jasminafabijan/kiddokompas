@@ -35,6 +35,11 @@ export const CATEGORY_ROUTE_PATH = {
   en: `/en/${PATH_SEGMENT.category.en}/:slug`,
 } as const
 
+export const CATEGORY_CITY_ROUTE_PATH = {
+  sr: `/${PATH_SEGMENT.category.sr}/:slug/:city`,
+  en: `/en/${PATH_SEGMENT.category.en}/:slug/:city`,
+} as const
+
 export const SCHOOL_ROUTE_PATH = {
   sr: `/${PATH_SEGMENT.school.sr}/:slug`,
   en: `/en/${PATH_SEGMENT.school.en}/:slug`,
@@ -103,6 +108,11 @@ const CATEGORY_RE: Record<Lang, RegExp> = {
   en: /^\/en\/categories\/([^/]+)\/?$/,
 }
 
+const CATEGORY_CITY_RE: Record<Lang, RegExp> = {
+  sr: /^\/kategorija\/([^/]+)\/([^/]+)\/?$/,
+  en: /^\/en\/categories\/([^/]+)\/([^/]+)\/?$/,
+}
+
 const SCHOOL_RE: Record<Lang, RegExp> = {
   sr: /^\/skola\/([^/]+)\/?$/,
   en: /^\/en\/schools\/([^/]+)\/?$/,
@@ -113,7 +123,15 @@ export const matchCategorySlug = (pathname: string): string | null => {
   return pathname.match(CATEGORY_RE[lang])?.[1] ?? null
 }
 
-export const isCategoryPath = (pathname: string) => matchCategorySlug(pathname) != null
+/** `/kategorija/karate/novi-sad` → `{ slug: 'karate', citySlug: 'novi-sad' }`. */
+export const matchCategoryCity = (pathname: string): { slug: string; citySlug: string } | null => {
+  const lang = getLangFromPath(pathname)
+  const match = pathname.match(CATEGORY_CITY_RE[lang])
+  return match ? { slug: match[1], citySlug: match[2] } : null
+}
+
+export const isCategoryPath = (pathname: string) =>
+  matchCategorySlug(pathname) != null || matchCategoryCity(pathname) != null
 
 export const matchSchoolSlug = (pathname: string): string | null => {
   const lang = getLangFromPath(pathname)
@@ -189,6 +207,11 @@ export const getLocalizedRoute = (
     if (pathname === PAGE_PATHS[name][currentLang]) {
       return `${PAGE_PATHS[name][targetLang]}${mapSearch(search, targetLang)}${mapHash(hash, targetLang)}`
     }
+  }
+
+  const categoryCity = matchCategoryCity(pathname)
+  if (categoryCity) {
+    return `${categoryCityPath(targetLang, categoryCity.slug, categoryCity.citySlug)}${mapSearch(search, targetLang)}${mapHash(hash, targetLang)}`
   }
 
   const categorySlug = matchCategorySlug(pathname)

@@ -1300,6 +1300,23 @@
         color: var(--text-muted);
     }
 
+    .category-city-links {
+        @apply mt-5 flex flex-wrap items-center justify-center gap-2 text-sm;
+        color: var(--text-muted);
+    }
+
+    .category-city-links a {
+        @apply rounded-full border px-3 py-1 font-semibold;
+        border-color: color-mix(in srgb, var(--primary) 20%, transparent);
+        color: var(--primary);
+    }
+
+    .category-city-links a[aria-current='page'] {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+    }
+
     .map-page {
         display: flex;
         flex: 1;
