@@ -15,6 +15,7 @@ export const PAGE_PATHS = {
 export const PATH_SEGMENT = {
   category: { sr: 'kategorija', en: 'categories' },
   school: { sr: 'skola', en: 'schools' },
+  city: { sr: 'grad', en: 'city' },
 } as const
 
 export const HASH = {
@@ -76,6 +77,14 @@ export const categoryPath = (lang: Lang, slugOrId: string) => {
   const slug = localizeCategorySlug(slugOrId, lang)
   return lang === 'en' ? `/en/categories/${slug}` : `/kategorija/${slug}`
 }
+
+/** Category page for one city: `/kategorija/karate/novi-sad`. City slugs are the same in both languages. */
+export const categoryCityPath = (lang: Lang, slugOrId: string, citySlug: string) =>
+  `${categoryPath(lang, slugOrId)}/${citySlug}`
+
+/** City hub: `/grad/novi-sad`, `/en/city/novi-sad`. */
+export const cityPath = (lang: Lang, citySlug: string) =>
+  lang === 'en' ? `/en/${PATH_SEGMENT.city.en}/${citySlug}` : `/${PATH_SEGMENT.city.sr}/${citySlug}`
 
 export const schoolPath = (lang: Lang, slug: string, categoryId?: string) => {
   const base = lang === 'en' ? `/en/schools/${slug}` : `/skola/${slug}`

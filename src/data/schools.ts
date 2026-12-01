@@ -86,7 +86,8 @@ export const schools: School[] = [
 const isPubliclyListed = (school: School) =>
     !school.hidden && VERIFIED_SCHOOL_IDS.has(school.id)
 
-const getListedSchools = () => schools.filter(isPubliclyListed)
+/** Verified and not hidden: the only schools that appear on lists, in the sitemap or in prerendered pages. */
+export const getListedSchools = () => schools.filter(isPubliclyListed)
 
 /** Card listings: brand overview when no city is selected, city branches when a city is. */
 export const forCatalogCards = (list: School[], city: string) =>

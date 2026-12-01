@@ -1,33 +1,42 @@
 export type City = {
     name: string
+    /**
+     * URL slug for city pages (`/grad/novi-sad`, `/kategorija/karate/novi-sad`).
+     * Written by hand once and never changed, so URLs stay stable. Đ becomes dj.
+     */
+    slug: string
     locative: string
 }
 
 export const DEFAULT_CITY = 'Novi Sad'
 
 export const cities: City[] = [
-    { name: DEFAULT_CITY, locative: 'Novom Sadu' },
-    { name: 'Beograd', locative: 'Beogradu' },
-    { name: 'Beočin', locative: 'Beočinu' },
-    { name: 'Čačak', locative: 'Čačku' },
-    { name: 'Sombor', locative: 'Somboru' },
-    { name: 'Bajmok', locative: 'Bajmoku' },
-    { name: 'Bačka Palanka', locative: 'Bačkoj Palanci' },
-    { name: 'Inđija', locative: 'Inđiji' },
-    { name: 'Kladovo', locative: 'Kladovu' },
-    { name: 'Kragujevac', locative: 'Kragujevcu' },
-    { name: 'Kruševac', locative: 'Kruševcu' },
-    { name: 'Niš', locative: 'Nišu' },
-    { name: 'Nova Pazova', locative: 'Novoj Pazovi' },
-    { name: 'Pančevo', locative: 'Pančevu' },
-    { name: 'Sremska Mitrovica', locative: 'Sremskoj Mitrovici' },
-    { name: 'Subotica', locative: 'Subotici' },
-    { name: 'Šabac', locative: 'Šapcu' },
-    { name: 'Vršac', locative: 'Vršcu' },
-    { name: 'Aleksandrovac', locative: 'Aleksandrovcu' },
-    { name: 'Novi Kneževac', locative: 'Novom Kneževcu' },
-    { name: 'Velika Plana', locative: 'Velikoj Plani' },
+    { name: DEFAULT_CITY, slug: 'novi-sad', locative: 'Novom Sadu' },
+    { name: 'Beograd', slug: 'beograd', locative: 'Beogradu' },
+    { name: 'Beočin', slug: 'beocin', locative: 'Beočinu' },
+    { name: 'Čačak', slug: 'cacak', locative: 'Čačku' },
+    { name: 'Sombor', slug: 'sombor', locative: 'Somboru' },
+    { name: 'Bajmok', slug: 'bajmok', locative: 'Bajmoku' },
+    { name: 'Bačka Palanka', slug: 'backa-palanka', locative: 'Bačkoj Palanci' },
+    { name: 'Inđija', slug: 'indjija', locative: 'Inđiji' },
+    { name: 'Kladovo', slug: 'kladovo', locative: 'Kladovu' },
+    { name: 'Kragujevac', slug: 'kragujevac', locative: 'Kragujevcu' },
+    { name: 'Kruševac', slug: 'krusevac', locative: 'Kruševcu' },
+    { name: 'Niš', slug: 'nis', locative: 'Nišu' },
+    { name: 'Nova Pazova', slug: 'nova-pazova', locative: 'Novoj Pazovi' },
+    { name: 'Pančevo', slug: 'pancevo', locative: 'Pančevu' },
+    { name: 'Sremska Mitrovica', slug: 'sremska-mitrovica', locative: 'Sremskoj Mitrovici' },
+    { name: 'Subotica', slug: 'subotica', locative: 'Subotici' },
+    { name: 'Šabac', slug: 'sabac', locative: 'Šapcu' },
+    { name: 'Vršac', slug: 'vrsac', locative: 'Vršcu' },
+    { name: 'Aleksandrovac', slug: 'aleksandrovac', locative: 'Aleksandrovcu' },
+    { name: 'Novi Kneževac', slug: 'novi-knezevac', locative: 'Novom Kneževcu' },
+    { name: 'Velika Plana', slug: 'velika-plana', locative: 'Velikoj Plani' },
 ]
+
+export const getCityByName = (cityName: string) => cities.find((entry) => entry.name === cityName)
+
+export const getCityBySlug = (slug: string) => cities.find((entry) => entry.slug === slug)
 
 export const getCityLocative = (cityName: string) => {
     const city = cities.find((entry) => entry.name === cityName)
