@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 import {
   HOME_SCROLL_KEY,
@@ -9,6 +9,7 @@ import {
   shouldResetScroll,
 } from '../utils/scrollRestoration'
 import { isCategoriesHash, isHomePath } from '../i18n/routes'
+import { useIsomorphicLayoutEffect } from '../utils/useIsomorphicLayoutEffect'
 
 const persistScroll = (historyKey: string, pathname: string) => {
   saveScroll(historyKey)
@@ -28,11 +29,11 @@ const ScrollToTop = () => {
     keyRef.current = location.key
     pathRef.current = location.pathname
 
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         setManualScrollRestoration()
     }, [])
 
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         const onScroll = () => {
             persistScroll(keyRef.current, pathRef.current)
         }
@@ -52,7 +53,7 @@ const ScrollToTop = () => {
         }
     }, [])
 
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         const { key, pathname, hash, state } = location
         const prevPath = prevPathRef.current
         prevPathRef.current = pathname

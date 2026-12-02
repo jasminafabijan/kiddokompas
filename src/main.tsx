@@ -22,9 +22,19 @@ window.setTimeout(() => {
   sessionStorage.removeItem(preloadReloadKey)
 }, 10000)
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root')!
+const app = (
   <React.StrictMode>
     <App />
-  </React.StrictMode>,
+  </React.StrictMode>
 )
+
+// Prerendered pages are hydrated. A query string (filters, ?grad=…, utm_…) can change what the page shows,
+// so then the static HTML is replaced by a fresh render instead of being hydrated.
+if (rootElement.hasChildNodes() && !window.location.search) {
+  ReactDOM.hydrateRoot(rootElement, app)
+} else {
+  rootElement.textContent = ''
+  ReactDOM.createRoot(rootElement).render(app)
+}
 

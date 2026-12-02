@@ -128,6 +128,23 @@ const adminSchoolIdsDevApi = (): Plugin => ({
   },
 })
 
+/** Leaflet touches `window` on import. The prerender build never draws a map, so it gets a do-nothing stub. */
+const leafletSsrStub = (): Plugin => ({
+  name: 'leaflet-ssr-stub',
+  enforce: 'pre',
+  resolveId(id, _importer, options) {
+    return options?.ssr && id === 'leaflet' ? '\0leaflet-ssr-stub' : null
+  },
+  load(id) {
+    // Any property or call returns the same stub, so module-level calls like `L.divIcon({...})` still work.
+    return id === '\0leaflet-ssr-stub'
+      ? `const handler = { get: (_t, key) => (key === 'then' ? undefined : stub), apply: () => stub, construct: () => stub }
+const stub = new Proxy(function () {}, handler)
+export default stub`
+      : null
+  },
+})
+
 export default defineConfig({
-  plugins: [react(), omitAnalyticsInDev(), adminSchoolIdsDevApi()],
+  plugins: [react(), omitAnalyticsInDev(), adminSchoolIdsDevApi(), leafletSsrStub()],
 })

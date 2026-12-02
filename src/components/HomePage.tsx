@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { hasSavedScroll } from '../utils/scrollRestoration'
 import { jumpToCategories } from '../utils/scrollToElement'
@@ -17,6 +17,7 @@ import Hero from './Hero'
 import Navbar from './Navbar'
 import RecentlyAddedSection from './RecentlyAddedSection'
 import SupportSection from './SupportSection'
+import { useIsomorphicLayoutEffect } from '../utils/useIsomorphicLayoutEffect'
 
 const HomePage = () => {
   const navigate = useNavigate()
@@ -25,7 +26,7 @@ const HomePage = () => {
   const { lang, path } = useI18n()
   const [initialFilters] = useState(() => getInitialHomeFilters(location.state))
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!isCategoriesHash(location.hash)) {
       return
     }

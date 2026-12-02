@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import logo from '../assets/images/kiddokompas-logo.png'
 import { isCategoriesHash, isCategoryPath, isHomePath } from '../i18n/routes'
@@ -8,6 +8,7 @@ import { isHomeCategoriesSectionActive, scrollToCategories } from '../utils/scro
 import AddActivityModal from './AddActivityModal'
 import LanguageSwitcher from './LanguageSwitcher'
 import NavSearch from './NavSearch'
+import { useIsomorphicLayoutEffect } from '../utils/useIsomorphicLayoutEffect'
 
 const Navbar = () => {
     const [isAddActivityOpen, setIsAddActivityOpen] = useState(false)
@@ -26,7 +27,7 @@ const Navbar = () => {
         setIsMenuOpen(false)
     }, [location.pathname, location.hash])
 
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
         if (!isHomePath(location.pathname)) {
             setIsCategoriesSectionInView(false)
             return

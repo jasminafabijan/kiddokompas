@@ -525,7 +525,7 @@ export const searchSchoolsByWords = (query: string, lang: Lang, limit = 8) => {
 }
 
 /** Old school slugs that still open the current school page. */
-const SCHOOL_SLUG_ALIASES: Record<string, string> = {
+export const SCHOOL_SLUG_ALIASES: Record<string, string> = {
     'helen-doron-novi-beograd': 'helen-doron-beograd',
     'helen-doron-zemun': 'helen-doron-beograd',
 }

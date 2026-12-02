@@ -27,9 +27,10 @@ const AdminPage = import.meta.env.DEV
 
 const pageFallback = <div className="page-shell page-shell--fill" />
 
-function App() {
+/** Everything inside the router. The browser wraps it in BrowserRouter, the prerender in StaticRouter. */
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
       <DocumentLang />
       <ScrollToTop />
       <div className="app-shell">
@@ -63,6 +64,14 @@ function App() {
         </main>
         <Footer />
       </div>
+    </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   )
 }
