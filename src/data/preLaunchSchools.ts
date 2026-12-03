@@ -361,6 +361,7 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     name: 'Wild Dogs Novi Sad',
     categorySlugs: ['american-football'],
     website: 'https://www.instagram.com/wilddogs_ns/',
+    email: 'kafwilddogs@gmail.com',
   },
   {
     id: 'poletarac',
@@ -529,5 +530,23 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     name: 'Škola bazičnog fudbala Arena',
     categorySlugs: ['football'],
     website: 'https://www.facebook.com/skolabazicnogfudbala.arena',
+  },
+  {
+    id: 'guitarche',
+    name: 'Guitarche — radionice gitare i ukulele',
+    categorySlugs: ['music'],
+    website: 'https://www.facebook.com/p/Guitarche-Radionice-Gitara-i-Ukulele-61580027092057/',
+  },
+  {
+    id: 'soho',
+    name: 'Soho — centar stranih jezika',
+    categorySlugs: ['languages'],
+    website: 'https://www.facebook.com/soho.edu.rs/',
+  },
+  {
+    id: 'zfk-spartak',
+    name: 'Ženski fudbalski klub „Spartak” Subotica',
+    categorySlugs: ['football'],
+    website: 'https://www.facebook.com/ZFKSPARTAK/',
   },
 ]

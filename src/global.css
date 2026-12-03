@@ -656,41 +656,8 @@
         pointer-events: none;
     }
 
-    .search-field-select,
     .search-field-trigger {
-        @apply m-0 block h-5 w-full min-h-5 cursor-pointer border-0 bg-transparent p-0 text-sm font-semibold leading-5 text-primary outline-none;
-    }
-
-    .search-field-select {
-        @apply appearance-none;
-        background-image: none;
-    }
-
-    .search-field-native-select {
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        cursor: pointer;
-        opacity: 0;
-        font-size: 1rem;
-        border: 0;
-        background: transparent;
-    }
-
-    .search-field-trigger {
-        @apply min-w-0 truncate text-left;
-    }
-
-    .search-bar-panel .search-field-select::-ms-expand {
-        display: none;
-    }
-
-    .search-field-select option {
-        color: var(--text-muted);
-        font-weight: 500;
+        @apply m-0 block h-5 w-full min-h-5 min-w-0 cursor-pointer truncate border-0 bg-transparent p-0 text-left text-sm font-semibold leading-5 text-primary outline-none;
     }
 
     .search-field-dropdown {

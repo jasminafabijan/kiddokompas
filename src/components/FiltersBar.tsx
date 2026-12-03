@@ -6,7 +6,7 @@ import {
   type SchoolFilters,
 } from '../data/schools'
 import { getCityOptions } from '../data/cities'
-import { districtMatchesQuery, getDistrictName } from '../data/districts'
+import { districtMatchesQuery, getDistrictName, stripSerbianDiacritics } from '../data/districts'
 import { getDefaultFilters } from '../utils/searchFilters'
 import { useI18n } from '../i18n/useI18n'
 
@@ -23,6 +23,20 @@ const defaultFilters = getDefaultFilters()
 
 const isSearchMenuTarget = (target: EventTarget | null) =>
   target instanceof Element && Boolean(target.closest('.search-field-menu'))
+
+const cityMatchesQuery = (city: string, query: string) => {
+  const normalized = query.trim().toLocaleLowerCase('sr')
+
+  if (!normalized) {
+    return true
+  }
+
+  const name = city.toLocaleLowerCase('sr')
+  const strippedName = stripSerbianDiacritics(city).toLocaleLowerCase('en')
+  const strippedQuery = stripSerbianDiacritics(normalized).toLocaleLowerCase('en')
+
+  return name.includes(normalized) || strippedName.includes(strippedQuery)
+}
 
 const LocationIcon = () => (
   <svg
@@ -122,14 +136,18 @@ const FiltersBar = ({
     ...defaultFilters,
     ...initialFilters,
   }))
+  const [isCityOpen, setIsCityOpen] = useState(false)
   const [isPartsOpen, setIsPartsOpen] = useState(false)
   const [isAgeOpen, setIsAgeOpen] = useState(false)
   const [isActivityOpen, setIsActivityOpen] = useState(false)
+  const [cityQuery, setCityQuery] = useState('')
   const [partsQuery, setPartsQuery] = useState('')
   const [activitiesQuery, setActivitiesQuery] = useState('')
+  const cityDropdownRef = useRef<HTMLDivElement>(null)
   const partsDropdownRef = useRef<HTMLDivElement>(null)
   const ageDropdownRef = useRef<HTMLDivElement>(null)
   const activityDropdownRef = useRef<HTMLDivElement>(null)
+  const citySearchRef = useRef<HTMLInputElement>(null)
   const partsSearchRef = useRef<HTMLInputElement>(null)
   const activitiesSearchRef = useRef<HTMLInputElement>(null)
   const skipLiveApply = useRef(true)
@@ -148,10 +166,14 @@ const FiltersBar = ({
   }, [applyOnChange, filters, onFilterChange])
 
   useEffect(() => {
-    if (!isPartsOpen && !isAgeOpen && !isActivityOpen) return
+    if (!isCityOpen && !isPartsOpen && !isAgeOpen && !isActivityOpen) return
 
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node
+
+      if (isCityOpen && cityDropdownRef.current && !cityDropdownRef.current.contains(target)) {
+        setIsCityOpen(false)
+      }
 
       if (isPartsOpen && partsDropdownRef.current && !partsDropdownRef.current.contains(target)) {
         setIsPartsOpen(false)
@@ -172,6 +194,7 @@ const FiltersBar = ({
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        setIsCityOpen(false)
         setIsPartsOpen(false)
         setIsAgeOpen(false)
         setIsActivityOpen(false)
@@ -185,7 +208,16 @@ const FiltersBar = ({
       document.removeEventListener('mousedown', handleClickOutside)
       document.removeEventListener('keydown', handleEscape)
     }
-  }, [isPartsOpen, isAgeOpen, isActivityOpen])
+  }, [isCityOpen, isPartsOpen, isAgeOpen, isActivityOpen])
+
+  useEffect(() => {
+    if (!isCityOpen) {
+      setCityQuery('')
+      return
+    }
+
+    citySearchRef.current?.focus()
+  }, [isCityOpen])
 
   useEffect(() => {
     if (!isPartsOpen) {
@@ -218,7 +250,10 @@ const FiltersBar = ({
         partsOfCity: prev.partsOfCity.filter((part) => allowed.has(part)),
       }
     })
+    setIsCityOpen(false)
   }
+
+  const filteredCities = cities.filter((city) => cityMatchesQuery(city, cityQuery))
 
   const togglePartOfCity = (part: string) => {
     setFilters((prev) => {
@@ -305,6 +340,7 @@ const FiltersBar = ({
           .join(', ')
 
   const handleSearch = () => {
+    setIsCityOpen(false)
     setIsPartsOpen(false)
     setIsAgeOpen(false)
     setIsActivityOpen(false)
@@ -328,30 +364,74 @@ const FiltersBar = ({
     >
       <div className="search-bar-panel">
         <div className="search-bar-grid">
-          <div className="search-field">
+          <div
+            ref={cityDropdownRef}
+            className={`search-field search-field-dropdown ${isCityOpen ? 'search-field-dropdown-open' : ''}`}
+            onClick={(event) => {
+              if (isSearchMenuTarget(event.target)) {
+                return
+              }
+
+              setIsCityOpen((open) => !open)
+            }}
+          >
             <LocationIcon />
             <div className="search-field-content">
               <span id="city-label" className="search-field-label">
                 {t('filters.city')}
               </span>
-              <span className="search-field-select" aria-hidden="true">
+              <button
+                type="button"
+                id="city"
+                aria-labelledby="city-label"
+                aria-expanded={isCityOpen}
+                aria-controls="city-menu"
+                className="search-field-trigger"
+              >
                 {filters.city || t('filters.allCities')}
-              </span>
+              </button>
+
+              {isCityOpen && (
+                <div id="city-menu" className="search-field-menu" aria-labelledby="city-label">
+                  <div className="search-field-menu-search">
+                    <input
+                      ref={citySearchRef}
+                      type="search"
+                      value={cityQuery}
+                      onChange={(event) => setCityQuery(event.target.value)}
+                      placeholder={t('filters.citySearch')}
+                      className="search-field-menu-search-input"
+                      aria-label={t('filters.citySearch')}
+                    />
+                  </div>
+                  <div className="search-field-menu-options">
+                    {cityQuery.trim() ? null : (
+                      <button
+                        type="button"
+                        className={`search-field-option search-field-option-text ${filters.city === '' ? 'search-field-option-active' : ''}`}
+                        onClick={() => handleCityChange('')}
+                      >
+                        {t('filters.allCities')}
+                      </button>
+                    )}
+                    {filteredCities.length > 0 ? (
+                      filteredCities.map((city) => (
+                        <button
+                          key={city}
+                          type="button"
+                          className={`search-field-option search-field-option-text ${filters.city === city ? 'search-field-option-active' : ''}`}
+                          onClick={() => handleCityChange(city)}
+                        >
+                          {city}
+                        </button>
+                      ))
+                    ) : (
+                      <p className="search-field-menu-empty">{t('filters.noResults')}</p>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
-            <select
-              id="city"
-              aria-labelledby="city-label"
-              value={filters.city}
-              onChange={(e) => handleCityChange(e.target.value)}
-              className="search-field-native-select"
-            >
-              <option value="">{t('filters.allCities')}</option>
-              {cities.map((city) => (
-                <option key={city} value={city}>
-                  {city}
-                </option>
-              ))}
-            </select>
           </div>
 
           {showDistrict && (

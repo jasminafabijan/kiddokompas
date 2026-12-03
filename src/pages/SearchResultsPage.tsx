@@ -5,7 +5,6 @@ import SchoolCard from '../components/SchoolCard'
 import { getCategoryNameBySlug } from '../data/categories'
 import {
   filterSchools,
-  formatSchoolCategoryNames,
   forCatalogCards,
   categoryIdForSchoolLink,
   type School,
@@ -21,21 +20,19 @@ import {
   type HomeLocationState,
 } from '../utils/searchFilters'
 
-const getSchoolCategoryLabel = (school: School, filters: SchoolFilters, lang: Lang) => {
+const getSchoolCategoryLabels = (school: School, filters: SchoolFilters, lang: Lang) => {
   // One selected activity is already clear from the filter — no tag needed.
   if (filters.activities.length === 1) {
     return undefined
   }
 
-  if (filters.activities.length === 0) {
-    return formatSchoolCategoryNames(school, lang)
-  }
+  const slugs =
+    filters.activities.length === 0
+      ? school.categorySlugs
+      : filters.activities.filter((activity) => school.categorySlugs.includes(activity))
 
-  // Multiple activities selected — show which of them apply to this school.
-  return filters.activities
-    .filter((activity) => school.categorySlugs.includes(activity))
-    .map((slug) => getCategoryNameBySlug(slug, lang))
-    .join(', ')
+  const labels = slugs.map((slug) => getCategoryNameBySlug(slug, lang)).filter((label) => label.length > 0)
+  return labels.length > 0 ? labels : undefined
 }
 
 const SearchResultsPage = () => {
@@ -85,7 +82,7 @@ const SearchResultsPage = () => {
               <SchoolCard
                 key={school.id}
                 school={school}
-                categoryLabel={getSchoolCategoryLabel(school, filters, lang)}
+                categoryLabels={getSchoolCategoryLabels(school, filters, lang)}
                 categoryContext={categoryIdForSchoolLink(school.categorySlugs, filters.activities)}
               />
             ))}

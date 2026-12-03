@@ -543,8 +543,8 @@ export const languagesSchools: School[] = [
         city: 'Novi Sad',
         district: 'Stari Grad (Centar)',
         minAge: 4,
-        maxAge: 77,
-        ageLabel: '4–77 godina',
+        maxAge: null,
+        ageLabel: '4+ godina',
         imageWebp: scoolWebp,
         imageFallback: scoolPng,
         description: {

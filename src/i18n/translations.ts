@@ -69,6 +69,7 @@ export const translations = {
     ariaLabel: { sr: 'Pretraga aktivnosti', en: 'Search activities' },
     city: { sr: 'Grad / opština', en: 'City / municipality' },
     allCities: { sr: 'Svi gradovi', en: 'All cities' },
+    citySearch: { sr: 'Pretraži grad / opštinu...', en: 'Search cities / municipalities...' },
     district: { sr: 'Naselje / deo grada', en: 'Settlement / neighborhood' },
     districtPlaceholder: { sr: 'Izaberite naselje / deo grada', en: 'Choose a settlement / neighborhood' },
     districtSearch: { sr: 'Pretraži naselje / deo grada...', en: 'Search settlements / neighborhoods...' },

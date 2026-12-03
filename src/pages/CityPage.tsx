@@ -4,7 +4,8 @@ import CityActivityLinks from '../components/CityActivityLinks'
 import Navbar from '../components/Navbar'
 import SchoolCard from '../components/SchoolCard'
 import { getCityBySlug } from '../data/cities'
-import { categoryIdForSchoolLink, formatSchoolCategoryNames, getCitySchools } from '../data/schools'
+import { getCategoryNameBySlug } from '../data/categories'
+import { categoryIdForSchoolLink, getCitySchools } from '../data/schools'
 import { useI18n } from '../i18n/useI18n'
 import { cityHeading, citySubtitle } from '../seo/cityText'
 import { stashHomeFilters, type HomeLocationState } from '../utils/searchFilters'
@@ -64,7 +65,7 @@ const CityPage = () => {
             <SchoolCard
               key={school.id}
               school={school}
-              categoryLabel={formatSchoolCategoryNames(school, lang)}
+              categoryLabels={school.categorySlugs.map((slug) => getCategoryNameBySlug(slug, lang))}
               categoryContext={categoryIdForSchoolLink(school.categorySlugs, [])}
             />
           ))}
