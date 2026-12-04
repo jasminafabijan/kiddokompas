@@ -9,7 +9,7 @@ import dobrilaNovkovPng from '../../assets/images/schools/ballet/dobrila-novkov.
 import ludensWebp from '../../assets/images/schools/ballet/ludens.webp'
 import ludensJpg from '../../assets/images/schools/ballet/ludens.jpg'
 import baletskiStudioMWebp from '../../assets/images/schools/ballet/baletski-studio-m-beograd.webp'
-import baletskiStudioMJpg from '../../assets/images/schools/ballet/baletski-studio-m-bg.jpg'
+import baletskiStudioMPng from '../../assets/images/schools/ballet/baletski-studio-m-beograd.png'
 
 import type { School } from './types'
 
@@ -371,7 +371,7 @@ export const balletSchools: School[] = [
         maxAge: 12,
         ageLabel: '3–12 godina',
         imageWebp: baletskiStudioMWebp,
-        imageFallback: baletskiStudioMJpg,
+        imageFallback: baletskiStudioMPng,
         description: {
             sr: [
                 'Baletski studio M vodi baletske radionice za decu sa prethodnim iskustvom i za decu koja se tek upoznaju sa baletom.',
@@ -397,6 +397,8 @@ export const balletSchools: School[] = [
             },
         ],
         contact: {
+            phone: '060 404 41 13',
+            email: 'baletstudiom@gmail.com',
             instagram: 'https://www.instagram.com/baletskistudio_m_beograd/',
         },
     },
