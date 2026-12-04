@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
 import BackLink from '../components/BackLink'
 import CityActivityLinks from '../components/CityActivityLinks'
@@ -17,7 +18,19 @@ const CityPage = () => {
   const { lang, path, t } = useI18n()
   const city = citySlug ? getCityBySlug(citySlug) : undefined
   const schools = city ? getCitySchools(city.name) : []
+  const [selectedActivities, setSelectedActivities] = useState<string[]>([])
   const searchFilters = (location.state as HomeLocationState | null)?.filters
+
+  useEffect(() => {
+    setSelectedActivities([])
+  }, [citySlug])
+
+  const visibleSchools =
+    selectedActivities.length === 0
+      ? schools
+      : schools.filter((school) =>
+          selectedActivities.some((activity) => school.categorySlugs.includes(activity))
+        )
 
   const backLink = searchFilters ? (
     <BackLink
@@ -56,19 +69,34 @@ const CityPage = () => {
 
         <header className="category-page-header">
           <h1 className="category-page-title">{cityHeading(city, lang)}</h1>
-          <p className="category-page-subtitle">{citySubtitle(city, schools.length, lang)}</p>
-          <CityActivityLinks city={city} />
+          <p className="category-page-subtitle">{citySubtitle(city, visibleSchools.length, lang)}</p>
+          <CityActivityLinks
+            city={city}
+            selected={selectedActivities}
+            onChange={setSelectedActivities}
+          />
         </header>
 
         <div className="schools-grid">
-          {schools.map((school) => (
-            <SchoolCard
-              key={school.id}
-              school={school}
-              categoryLabels={school.categorySlugs.map((slug) => getCategoryNameBySlug(slug, lang))}
-              categoryContext={categoryIdForSchoolLink(school.categorySlugs, [])}
-            />
-          ))}
+          {visibleSchools.map((school) => {
+            const slugs =
+              selectedActivities.length === 0
+                ? school.categorySlugs
+                : selectedActivities.filter((activity) => school.categorySlugs.includes(activity))
+
+            return (
+              <SchoolCard
+                key={school.id}
+                school={school}
+                categoryLabels={
+                  selectedActivities.length === 1
+                    ? undefined
+                    : slugs.map((slug) => getCategoryNameBySlug(slug, lang))
+                }
+                categoryContext={categoryIdForSchoolLink(school.categorySlugs, selectedActivities)}
+              />
+            )
+          })}
         </div>
       </main>
     </div>

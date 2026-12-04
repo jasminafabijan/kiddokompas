@@ -10,15 +10,38 @@ export type LinkDropdownItem = {
 type LinkDropdownProps = {
   label: string
   items: LinkDropdownItem[]
+  /** When set, the open menu has a search field. Every link stays in the page for crawlers. */
+  searchPlaceholder?: string
+  searchLabel?: string
+  emptyLabel?: string
+  matchesQuery?: (label: string, query: string) => boolean
 }
 
 /**
  * Compact menu of real links (not a <select>), so search engines can follow every option.
  * The links stay in the page while the menu is closed.
  */
-const LinkDropdown = ({ label, items }: LinkDropdownProps) => {
+const LinkDropdown = ({
+  label,
+  items,
+  searchPlaceholder,
+  searchLabel,
+  emptyLabel,
+  matchesQuery,
+}: LinkDropdownProps) => {
   const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
   const ref = useRef<HTMLDetailsElement>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    if (!open) {
+      setQuery('')
+      return
+    }
+
+    searchRef.current?.focus()
+  }, [open])
 
   useEffect(() => {
     if (!open) {
@@ -50,6 +73,10 @@ const LinkDropdown = ({ label, items }: LinkDropdownProps) => {
     return null
   }
 
+  const visibleCount = searchPlaceholder
+    ? items.filter((item) => (matchesQuery ? matchesQuery(item.label, query) : true)).length
+    : items.length
+
   return (
     <details
       ref={ref}
@@ -64,11 +91,39 @@ const LinkDropdown = ({ label, items }: LinkDropdownProps) => {
         </svg>
       </summary>
       <div className="link-dropdown-menu">
-        {items.map((item) => (
-          <Link key={item.key} to={item.to} className="search-field-option" onClick={() => setOpen(false)}>
-            {item.label}
-          </Link>
-        ))}
+        {searchPlaceholder ? (
+          <div className="search-field-menu-search">
+            <input
+              ref={searchRef}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={searchPlaceholder}
+              className="search-field-menu-search-input"
+              aria-label={searchLabel ?? searchPlaceholder}
+            />
+          </div>
+        ) : null}
+        <div className="link-dropdown-options">
+          {searchPlaceholder && query.trim() && visibleCount === 0 ? (
+            <p className="search-field-menu-empty">{emptyLabel}</p>
+          ) : null}
+          {items.map((item) => {
+            const matches = !searchPlaceholder || !matchesQuery || matchesQuery(item.label, query)
+
+            return (
+              <Link
+                key={item.key}
+                to={item.to}
+                className="search-field-option"
+                hidden={!matches}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </Link>
+            )
+          })}
+        </div>
       </div>
     </details>
   )

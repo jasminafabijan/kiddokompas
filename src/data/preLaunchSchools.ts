@@ -549,4 +549,22 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     categorySlugs: ['football'],
     website: 'https://www.facebook.com/ZFKSPARTAK/',
   },
+  {
+    id: 'palic-bambino',
+    name: 'Fudbalski klub „Palić Bambino”',
+    categorySlugs: ['football'],
+    website: 'https://www.facebook.com/people/Palić-Bambino/100076207089943/',
+  },
+  {
+    id: 'baletski-studio-m-beograd',
+    name: 'Baletski studio M Beograd',
+    categorySlugs: ['ballet'],
+    website: 'https://www.instagram.com/baletskistudio_m_beograd/',
+  },
+  {
+    id: 'ansambl-vila',
+    name: 'Folklorni ansambl „Vila”',
+    categorySlugs: ['folklore'],
+    website: 'https://www.instagram.com/favilans/',
+  },
 ]

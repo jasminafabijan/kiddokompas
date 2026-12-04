@@ -5,8 +5,8 @@ import {
   getDistrictOptions,
   type SchoolFilters,
 } from '../data/schools'
-import { getCityOptions } from '../data/cities'
-import { districtMatchesQuery, getDistrictName, stripSerbianDiacritics } from '../data/districts'
+import { cityMatchesQuery, getCityOptions } from '../data/cities'
+import { districtMatchesQuery, getDistrictName } from '../data/districts'
 import { getDefaultFilters } from '../utils/searchFilters'
 import { useI18n } from '../i18n/useI18n'
 
@@ -23,20 +23,6 @@ const defaultFilters = getDefaultFilters()
 
 const isSearchMenuTarget = (target: EventTarget | null) =>
   target instanceof Element && Boolean(target.closest('.search-field-menu'))
-
-const cityMatchesQuery = (city: string, query: string) => {
-  const normalized = query.trim().toLocaleLowerCase('sr')
-
-  if (!normalized) {
-    return true
-  }
-
-  const name = city.toLocaleLowerCase('sr')
-  const strippedName = stripSerbianDiacritics(city).toLocaleLowerCase('en')
-  const strippedQuery = stripSerbianDiacritics(normalized).toLocaleLowerCase('en')
-
-  return name.includes(normalized) || strippedName.includes(strippedQuery)
-}
 
 const LocationIcon = () => (
   <svg

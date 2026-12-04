@@ -1,3 +1,5 @@
+import { stripSerbianDiacritics } from './districts'
+
 export type City = {
     name: string
     /**
@@ -46,6 +48,21 @@ export const getCityLocative = (cityName: string) => {
 
 export const getCityOptions = () =>
     cities.map((city) => city.name).sort((a, b) => a.localeCompare(b, 'sr-Latn'))
+
+/** Matches a city name with or without Serbian diacritics (Šabac / sabac). */
+export const cityMatchesQuery = (city: string, query: string) => {
+    const normalized = query.trim().toLocaleLowerCase('sr')
+
+    if (!normalized) {
+        return true
+    }
+
+    const name = city.toLocaleLowerCase('sr')
+    const strippedName = stripSerbianDiacritics(city).toLocaleLowerCase('en')
+    const strippedQuery = stripSerbianDiacritics(normalized).toLocaleLowerCase('en')
+
+    return name.includes(normalized) || strippedName.includes(strippedQuery)
+}
 
 /** Default catalog-map camera. Novi Sad stays framed on the city, not outlying settlements. */
 export const CITY_MAP_VIEWS: Record<string, { center: [number, number]; zoom: number }> = {

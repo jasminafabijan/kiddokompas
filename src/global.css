@@ -1272,8 +1272,13 @@
     }
 
     .link-dropdown-trigger {
-        @apply flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-base font-semibold text-primary;
+        @apply flex w-full cursor-pointer list-none items-center justify-between gap-3 rounded-xl border-0 px-4 py-3 text-left text-base font-semibold text-primary;
         background-color: var(--surface-muted);
+        font-family: inherit;
+    }
+
+    .link-dropdown-trigger-label {
+        @apply min-w-0 flex-1 truncate;
     }
 
     .link-dropdown-trigger::-webkit-details-marker {
@@ -1285,17 +1290,27 @@
         color: var(--text-gray);
     }
 
-    .link-dropdown[open] .link-dropdown-chevron {
+    .link-dropdown[open] .link-dropdown-chevron,
+    .link-dropdown.is-open .link-dropdown-chevron {
         transform: rotate(180deg);
     }
 
     .link-dropdown-menu {
-        @apply absolute left-0 right-0 top-[calc(100%+6px)] z-30 flex flex-col overflow-y-auto rounded-xl border bg-white p-1.5;
+        @apply absolute left-0 right-0 top-[calc(100%+6px)] z-30 flex flex-col overflow-hidden rounded-xl border bg-white p-1.5;
         max-height: 17.5rem;
         border-color: rgba(11, 26, 59, 0.08);
         box-shadow:
             0 12px 24px -8px rgba(11, 26, 59, 0.12),
             0 4px 8px -4px rgba(11, 26, 59, 0.08);
+    }
+
+    .link-dropdown-options {
+        @apply min-h-0 flex-1 overflow-y-auto;
+    }
+
+    /* `.search-field-option` sets display:flex, which overrides the hidden attribute. */
+    .link-dropdown-options > [hidden] {
+        display: none !important;
     }
 
     .map-page {
