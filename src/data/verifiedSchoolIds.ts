@@ -7,6 +7,7 @@ export const VERIFIED_SCHOOL_IDS = new Set<string>([
   'aikido-ikeda-dojo',
   'aikido-zemun',
   'arte-dance',
+  'baletski-studio-m-beograd',
   'beograd-roller-school',
   'bolesnikov',
   'daske-i-maske',

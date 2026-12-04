@@ -8,6 +8,8 @@ import dobrilaNovkovWebp from '../../assets/images/schools/ballet/dobrila-novkov
 import dobrilaNovkovPng from '../../assets/images/schools/ballet/dobrila-novkov.png'
 import ludensWebp from '../../assets/images/schools/ballet/ludens.webp'
 import ludensJpg from '../../assets/images/schools/ballet/ludens.jpg'
+import baletskiStudioMWebp from '../../assets/images/schools/ballet/baletski-studio-m-beograd.webp'
+import baletskiStudioMJpg from '../../assets/images/schools/ballet/baletski-studio-m-bg.jpg'
 
 import type { School } from './types'
 
@@ -353,6 +355,49 @@ export const balletSchools: School[] = [
             facebook: 'https://www.facebook.com/BaletskiStudioLudens/',
             facebookLabel: 'BaletskiStudioLudens',
             instagram: 'https://www.instagram.com/baletskistudioludens/',
+        },
+    },
+    {
+        id: 'baletski-studio-m-beograd',
+        slug: 'baletski-studio-m-beograd',
+        name: {
+            sr: 'Baletski studio M Beograd',
+            en: 'Ballet Studio M Belgrade',
+        },
+        categorySlugs: ['ballet'],
+        city: 'Beograd',
+        district: 'Novi Beograd',
+        minAge: 3,
+        maxAge: 12,
+        ageLabel: '3–12 godina',
+        imageWebp: baletskiStudioMWebp,
+        imageFallback: baletskiStudioMJpg,
+        description: {
+            sr: [
+                'Baletski studio M vodi baletske radionice za decu sa prethodnim iskustvom i za decu koja se tek upoznaju sa baletom.',
+                'Kroz muziku, bajku, igru i maštu deca uče osnovne baletske korake i ulaze u svet poznatih baletskih priča.',
+                'Radionice se iz meseca u mesec smenjuju kroz baletske bajke, kao što su Uspavana lepotica, Krcko Oraščić, Labudovo jezero i Pepeljuga.',
+                'Program vodi nastavnica baleta Maša Rodić. Na svakom susretu deca vežbaju korake i razvijaju maštu, kreativnost i ljubav prema umetnosti, uz igru i zabavu.',
+            ],
+            en: [
+                'Ballet Studio M runs ballet workshops for children who already have experience and for those just getting to know ballet.',
+                'Through music, fairy tales, play and imagination, children learn basic ballet steps and step into the world of well-known ballet stories.',
+                'From month to month the workshops move through ballet fairy tales, such as Sleeping Beauty, The Nutcracker, Swan Lake and Cinderella.',
+                'The program is led by ballet teacher Maša Rodić. At each session children practice steps and develop imagination, creativity and a love of art, with plenty of play and fun.',
+            ],
+        },
+        addresses: [
+            {
+                street: 'Beogradski igrački centar, Antifašističke borbe 71a',
+                city: 'Beograd',
+                district: 'Novi Beograd',
+                lat: 44.8090331,
+                lng: 20.4213353,
+                mapsUrl: 'https://www.google.com/maps?cid=11881172228884095639',
+            },
+        ],
+        contact: {
+            instagram: 'https://www.instagram.com/baletskistudio_m_beograd/',
         },
     },
 ]
