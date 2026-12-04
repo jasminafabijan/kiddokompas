@@ -38,7 +38,17 @@ const buildDocument = ({ seo, alternates, body }) => {
   const headTags = []
 
   if (seo.canonical) {
-    headTags.push(`<link rel="canonical" href="${SITE_ORIGIN}${seo.canonical}" />`)
+    const url = `${SITE_ORIGIN}${seo.canonical}`
+    headTags.push(`<link rel="canonical" href="${url}" />`)
+    // Link previews (WhatsApp, Viber, Facebook…). og:image stays the logo from index.html.
+    headTags.push(
+      `<meta property="og:type" content="website" />`,
+      `<meta property="og:site_name" content="KiddoKompas" />`,
+      `<meta property="og:locale" content="${seo.lang === 'en' ? 'en_US' : 'sr_RS'}" />`,
+      `<meta property="og:url" content="${url}" />`,
+      `<meta property="og:title" content="${escapeHtml(seo.title)}" />`,
+      `<meta property="og:description" content="${escapeHtml(seo.description)}" />`
+    )
   } else {
     headTags.push(`<meta name="robots" content="${NOINDEX}" />`)
   }

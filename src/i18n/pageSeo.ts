@@ -1,4 +1,10 @@
-import { getCategoryBySlug, getCategoryName, type Category } from '../data/categories'
+import {
+  formatCategorySubtitle,
+  getCategoryBySlug,
+  getCategoryName,
+  type Category,
+} from '../data/categories'
+import { toMetaDescription } from '../seo/metaDescription'
 import { getCityByName, getCityBySlug, type City } from '../data/cities'
 import { getCategoryCitySchools, getCitySchools, getSchoolBySlug, getSchoolName } from '../data/schools'
 import { categoryCityDescription, categoryCityPageTitle } from '../seo/categoryCityText'
@@ -140,7 +146,11 @@ export const resolvePageSeo = (rawPathname: string, search = ''): PageSeo => {
         ? categoryCityPath(lang, category.id, city.slug)
         : categoryPath(lang, category.id)
 
-    return { title: pageTitle(getCategoryName(category, lang)), canonical }
+    return {
+      title: pageTitle(getCategoryName(category, lang)),
+      description: toMetaDescription(formatCategorySubtitle(category, '', lang)),
+      canonical,
+    }
   }
 
   const schoolSlug = matchSchoolSlug(pathname)
@@ -156,8 +166,12 @@ export const resolvePageSeo = (rawPathname: string, search = ''): PageSeo => {
     const activeCategory =
       categoryId && school.categorySlugs.includes(categoryId) ? categoryId : undefined
 
+    // Overview text, not the ?kategorija= variant: the canonical URL is the same for both.
+    const intro = school.description?.[lang]?.find((paragraph) => paragraph.trim().length > 0)
+
     return {
       title: pageTitle(getSchoolName(school, lang, activeCategory)),
+      description: intro ? toMetaDescription(intro) : undefined,
       canonical: schoolPath(lang, school.slug),
     }
   }
