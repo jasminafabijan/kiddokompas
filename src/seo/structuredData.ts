@@ -43,14 +43,16 @@ const cityCrumb = (city: City, lang: Lang) => ({ name: city.name, path: cityPath
 const phones = (contact?: SchoolContact) =>
   contact?.phone ? (Array.isArray(contact.phone) ? contact.phone : [contact.phone]) : []
 
+const postalAddress = (address: SchoolAddress): JsonLd => ({
+  '@type': 'PostalAddress',
+  streetAddress: address.street,
+  addressLocality: address.city,
+  addressCountry: 'RS',
+})
+
 const place = (address: SchoolAddress): JsonLd => ({
   '@type': 'Place',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: address.street,
-    addressLocality: address.city,
-    addressCountry: 'RS',
-  },
+  address: postalAddress(address),
   ...(address.lat != null && address.lng != null
     ? { geo: { '@type': 'GeoCoordinates', latitude: address.lat, longitude: address.lng } }
     : {}),
@@ -77,7 +79,12 @@ const schoolOrganization = (school: School, path: string, lang: Lang): JsonLd =>
     ...(telephone.length > 0 ? { telephone: telephone.length === 1 ? telephone[0] : telephone } : {}),
     ...(contact?.email ? { email: contact.email } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
-    ...(locations.length > 0 ? { location: locations.map(place) } : {}),
+    ...(locations.length > 0
+      ? {
+          address: locations.length === 1 ? postalAddress(locations[0]) : locations.map(postalAddress),
+          location: locations.map(place),
+        }
+      : {}),
   }
 }
 
