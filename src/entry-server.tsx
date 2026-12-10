@@ -8,6 +8,7 @@ import { SITE_ORIGIN } from './i18n/config'
 import { NOINDEX, resolvePageSeo } from './i18n/pageSeo'
 import { PAGE_PATHS, schoolPath } from './i18n/routes'
 import { buildSiteRoutes } from './seo/siteRoutes'
+import { structuredDataTags } from './seo/structuredData'
 
 /**
  * Prerender entry (built with `vite build --ssr`, run by scripts/prerender.mjs).
@@ -64,4 +65,4 @@ export const buildRedirects = (): Array<[string, string]> => {
   return redirects
 }
 
-export { buildSiteRoutes, NOINDEX, resolvePageSeo, SITE_ORIGIN }
+export { buildSiteRoutes, NOINDEX, resolvePageSeo, SITE_ORIGIN, structuredDataTags }

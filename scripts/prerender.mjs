@@ -13,7 +13,16 @@ const root = process.cwd()
 const distDir = path.join(root, 'dist')
 const serverEntry = path.join(root, 'dist-ssr', 'entry-server.js')
 
-const { render, buildSiteRoutes, buildRedirects, resolvePageSeo, NOINDEX, SITE_ORIGIN, SHELL_PATHS } =
+const {
+  render,
+  buildSiteRoutes,
+  buildRedirects,
+  resolvePageSeo,
+  structuredDataTags,
+  NOINDEX,
+  SITE_ORIGIN,
+  SHELL_PATHS,
+} =
   await import(pathToFileURL(serverEntry).href)
 
 const NOT_FOUND_RENDER_PATH = '/__kiddokompas-not-found'
@@ -34,7 +43,7 @@ if (!template.includes('<div id="root"></div>')) {
 const fileForPath = (urlPath) => (urlPath === '/' ? 'index.html' : `${urlPath.slice(1)}.html`)
 
 /** Template with this page's head and (optionally) its rendered body. */
-const buildDocument = ({ seo, alternates, body }) => {
+const buildDocument = ({ seo, alternates, body, structuredData = [] }) => {
   const headTags = []
 
   if (seo.canonical) {
@@ -58,6 +67,8 @@ const buildDocument = ({ seo, alternates, body }) => {
     headTags.push(`<link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${alternates.en}" />`)
     headTags.push(`<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${alternates.sr}" />`)
   }
+
+  headTags.push(...structuredData)
 
   return template
     .replace(/<html lang="[^"]*">/, `<html lang="${seo.lang}">`)
@@ -97,7 +108,10 @@ for (const route of routes) {
     }
 
     const body = await render(urlPath)
-    writeFile(file, buildDocument({ seo, alternates: route.paths, body }))
+    writeFile(
+      file,
+      buildDocument({ seo, alternates: route.paths, body, structuredData: structuredDataTags(route, lang) })
+    )
     written.add(file)
     pageCount += 1
   }
