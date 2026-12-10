@@ -91,6 +91,7 @@ const adminSchoolIdsDevApi = (): Plugin => ({
   configureServer(server) {
     const verifiedFile = path.join(rootDir, 'src/data/verifiedSchoolIds.ts')
     const contactedFile = path.join(rootDir, 'src/data/contactedSchoolIds.ts')
+    const secondContactFile = path.join(rootDir, 'src/data/secondContactSchoolIds.ts')
 
     server.middlewares.use('/__dev/verified-schools', (req, res, next) => {
       handleJsonIdListPost(
@@ -122,6 +123,23 @@ const adminSchoolIdsDevApi = (): Plugin => ({
             ids
           ),
         'contacted-schools',
+        server.config.logger
+      )
+    })
+
+    server.middlewares.use('/__dev/second-contact-schools', (req, res, next) => {
+      handleJsonIdListPost(
+        req,
+        res,
+        next,
+        (ids) =>
+          writeIdSetFile(
+            secondContactFile,
+            'Pre-launch school ids marked Drugi put in admin. Written from `npm run dev` when the checkbox changes.',
+            'SECOND_CONTACT_SCHOOL_IDS',
+            ids
+          ),
+        'second-contact-schools',
         server.config.logger
       )
     })

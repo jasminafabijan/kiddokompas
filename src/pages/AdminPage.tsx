@@ -7,10 +7,13 @@ import { rejectedSchools } from '../data/rejectedSchools'
 import type { RejectedSchool } from '../data/rejectedSchools'
 import {
   CONTACTED_STORAGE_KEY,
+  SECOND_CONTACT_STORAGE_KEY,
   VERIFIED_STORAGE_KEY,
   loadContactedFlags,
+  loadSecondContactFlags,
   loadVerifiedFlags,
   persistContactedSchoolIds,
+  persistSecondContactSchoolIds,
   persistVerifiedSchoolIds,
   verifiedIdsFromFlags,
 } from '../data/adminStorage'
@@ -190,6 +193,7 @@ const AdminPage = () => {
   const [sportFilter, setSportFilter] = useState('')
   const [catalogSort, setCatalogSort] = useState<CatalogSort>('newest')
   const [contacted, setContacted] = useState<Record<string, boolean>>(loadContactedFlags)
+  const [secondContact, setSecondContact] = useState<Record<string, boolean>>(loadSecondContactFlags)
   const [verified, setVerified] = useState<Record<string, boolean>>(loadVerifiedFlags)
 
   useEffect(() => {
@@ -199,6 +203,10 @@ const AdminPage = () => {
       persistContactedSchoolIds(ids)
     }
   }, [contacted])
+
+  useEffect(() => {
+    localStorage.setItem(SECOND_CONTACT_STORAGE_KEY, JSON.stringify(secondContact))
+  }, [secondContact])
 
   useEffect(() => {
     localStorage.setItem(VERIFIED_STORAGE_KEY, JSON.stringify(verified))
@@ -278,7 +286,7 @@ const AdminPage = () => {
   const subtitle = isCatalog
     ? 'Označi koga si kontaktirala, pa red kada su podaci potvrđeni.'
     : isPrelaunch
-      ? 'Škole koje si pitala da se prikažu na sajtu. Nisu u katalogu — samo evidencija.'
+      ? 'Škole koje si pitala da se prikažu na sajtu. Označi one koje kontaktiraš po drugi put.'
       : 'Škole koje su bile u katalogu, a vlasnici su tražili uklanjanje. Ostaju samo kontakt podaci.'
 
   return (
@@ -388,7 +396,9 @@ const AdminPage = () => {
               <th scope="col">Škola</th>
               <th scope="col">Websajt</th>
               <th scope="col">Email</th>
-              <th scope="col">Telefon</th>
+              <th className={isPrelaunch ? 'admin-table-col-second' : undefined} scope="col">
+                {isPrelaunch ? 'Drugi put' : 'Telefon'}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -449,21 +459,40 @@ const AdminPage = () => {
                   )
                 })
               : isPrelaunch
-                ? prelaunchRows.map((school) => (
-                    <tr key={school.id}>
-                      <td>{formatCategorySlugs(school.categorySlugs)}</td>
-                      <td>{school.name}</td>
-                      <td>
-                        <AdminWebsiteCell website={school.website} />
-                      </td>
-                      <td>
-                        <AdminEmailCell email={school.email} />
-                      </td>
-                      <td>
-                        <AdminPhonesCell phones={getContactPhones(school.phone)} />
-                      </td>
-                    </tr>
-                  ))
+                ? prelaunchRows.map((school) => {
+                    const isSecondContact = Boolean(secondContact[school.id])
+
+                    return (
+                      <tr
+                        key={school.id}
+                        className={isSecondContact ? 'admin-table-row--contacted' : undefined}
+                      >
+                        <td>{formatCategorySlugs(school.categorySlugs)}</td>
+                        <td>{school.name}</td>
+                        <td>
+                          <AdminWebsiteCell website={school.website} />
+                        </td>
+                        <td>
+                          <AdminEmailCell email={school.email} />
+                        </td>
+                        <td className="admin-table-col-second">
+                          <input
+                            type="checkbox"
+                            className="admin-table-checkbox"
+                            checked={isSecondContact}
+                            onChange={() =>
+                              setSecondContact((current) => {
+                                const next = toggleFlag(school.id, current)
+                                persistSecondContactSchoolIds(verifiedIdsFromFlags(next))
+                                return next
+                              })
+                            }
+                            aria-label={`Drugi kontakt — ${school.name}`}
+                          />
+                        </td>
+                      </tr>
+                    )
+                  })
                 : rejectedRows.map((school) => (
                     <tr key={school.id}>
                       <td>{getCategoryNameBySlug(school.categorySlug, 'sr')}</td>

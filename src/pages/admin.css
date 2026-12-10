@@ -199,6 +199,12 @@
     white-space: nowrap;
 }
 
+.admin-table-col-second {
+    width: 7.5rem;
+    text-align: center;
+    white-space: nowrap;
+}
+
 .admin-table-checkbox {
     width: 1rem;
     height: 1rem;

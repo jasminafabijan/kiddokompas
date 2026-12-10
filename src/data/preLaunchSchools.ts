@@ -170,14 +170,6 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     website: 'https://www.facebook.com/profile.php?id=100089311495838',
   },
   {
-    id: 'helen-doron-ns1',
-    name: 'Helen Doron Novi Sad 1',
-    categorySlugs: ['languages'],
-    website: 'https://www.facebook.com/HelenDoronNoviSad1',
-    email: 'novisad1@helendoron.rs',
-    phone: ['021 302 92 29', '060 641 60 88'],
-  },
-  {
     id: 'partizan-2',
     name: 'Partizan 2',
     categorySlugs: ['kids-sports', 'developmental-gymnastics'],
@@ -560,5 +552,36 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     name: 'Folklorni ansambl „Vila”',
     categorySlugs: ['folklore'],
     website: 'https://www.instagram.com/favilans/',
+    email: 'ansambl.vila@gmail.com',
+  },
+  {
+    id: 'streljacki-klub-crvena-zvezda',
+    name: 'Streljački klub „Crvena zvezda”',
+    categorySlugs: ['shooting'],
+    website: 'https://www.facebook.com/StreljackiKlubcrvenaZvezda',
+  },
+  {
+    id: 'fk-radnicki-1905',
+    name: 'Fudbalski klub „Radnički 1905” Bajmok',
+    categorySlugs: ['football'],
+    website: 'https://www.facebook.com/fkradnicki1905/',
+  },
+  {
+    id: 'fk-spartak-subotica',
+    name: 'Fudbalski klub „Spartak” Subotica',
+    categorySlugs: ['football'],
+    website: 'https://www.facebook.com/FKSpartak/',
+  },
+  {
+    id: 'baletski-studio-sara-pavlovski',
+    name: 'Baletski studio „Sara Pavlovski”',
+    categorySlugs: ['ballet'],
+    website: 'https://www.facebook.com/p/Baletski-studioSara-Pavlovski-100034752146082/',
+  },
+  {
+    id: 'ok-mladost-novi-sad',
+    name: 'Odbojkaški klub „Mladost” Novi Sad',
+    categorySlugs: ['volleyball'],
+    website: 'https://www.instagram.com/okmladostnovisad/',
   },
 ]

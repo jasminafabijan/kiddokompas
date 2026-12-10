@@ -250,6 +250,14 @@ export const categories: Category[] = [
     unit: 'club',
   },
   {
+    id: 'shooting',
+    name: { sr: 'Streljaštvo', en: 'Shooting' },
+    slug: 'shooting',
+    slugs: { sr: 'streljastvo', en: 'shooting' },
+    subtitle: { sr: 'Streljački klubovi', en: 'Shooting clubs' },
+    unit: 'club',
+  },
+  {
     id: 'bowling',
     name: { sr: 'Kuglanje', en: 'Nine-pin bowling' },
     nameAccusative: 'kuglanje',
