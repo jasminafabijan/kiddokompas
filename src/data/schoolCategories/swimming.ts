@@ -1,10 +1,7 @@
-import pkNoviSadWebp from '../../assets/images/schools/swimming/pk-novi-sad.webp'
-import pkNoviSadJpg from '../../assets/images/schools/swimming/pk-novi-sad.jpg'
-import pkVojvodinaWebp from '../../assets/images/schools/swimming/pk-vojvodina.webp'
-import pkVojvodinaJpg from '../../assets/images/schools/swimming/pk-vojvodina.jpg'
-import plivanjeSpensJpg from '../../assets/images/schools/swimming/plivanje-spens.jpg'
-import pkNeptunWebp from '../../assets/images/schools/swimming/pk-neptun.webp'
-import pkNeptunPng from '../../assets/images/schools/swimming/pk-neptun.png'
+import pkNeptunImage from '../../assets/images/schools/swimming/pk-neptun.png?school'
+import pkNoviSadImage from '../../assets/images/schools/swimming/pk-novi-sad.jpg?school'
+import pkVojvodinaImage from '../../assets/images/schools/swimming/pk-vojvodina.webp?school'
+import plivanjeSpensImage from '../../assets/images/schools/swimming/plivanje-spens.jpg?school'
 
 import type { School } from './types'
 
@@ -22,8 +19,7 @@ export const swimmingSchools: School[] = [
         minAge: 5,
         maxAge: null,
         ageLabel: '5+ godina',
-        imageWebp: pkNoviSadWebp,
-        imageFallback: pkNoviSadJpg,
+        image: pkNoviSadImage,
         description: {
             sr: [
                 'Plivački klub Novi Sad vodi školu plivanja sa licenciranim trenerima Plivačkog saveza Srbije, uz učenje plivačkih veština i tehnika.',
@@ -76,8 +72,7 @@ export const swimmingSchools: School[] = [
         minAge: 5,
         maxAge: null,
         ageLabel: '5+ godina',
-        imageWebp: pkVojvodinaWebp,
-        imageFallback: pkVojvodinaJpg,
+        image: pkVojvodinaImage,
         description: {
             sr: [
                 'Plivački klub „Vojvodina”, sa tradicijom dugom više od 90 godina, generacijama dece pruža priliku da savladaju veštine plivanja i razviju ljubav prema ovom sportu.',
@@ -131,8 +126,7 @@ export const swimmingSchools: School[] = [
         minAge: 3,
         maxAge: 12,
         ageLabel: '3–12 godina',
-        imageWebp: plivanjeSpensJpg,
-        imageFallback: plivanjeSpensJpg,
+        image: plivanjeSpensImage,
         description: {
             sr: [
                 'Plivanje SPENS je školica sporta JP Sportskog i poslovnog centra Vojvodina. Časove vodi Pro akva 021 — osnovni kurs obuke neplivača, u grupama za predškolce i školarce.',
@@ -178,8 +172,7 @@ export const swimmingSchools: School[] = [
         minAge: 5,
         maxAge: null,
         ageLabel: '5+ godina',
-        imageWebp: pkNeptunWebp,
-        imageFallback: pkNeptunPng,
+        image: pkNeptunImage,
         description: {
             sr: [
                 'Plivački klub „Neptun” upisuje nove članove svakog meseca.',

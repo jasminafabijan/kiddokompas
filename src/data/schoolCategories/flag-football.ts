@@ -1,4 +1,4 @@
-import raptorsBajmokWebp from '../../assets/images/schools/flag-football/raptors-bajmok.webp'
+import raptorsBajmokImage from '../../assets/images/schools/flag-football/raptors-bajmok.webp?school'
 
 import type { School } from './types'
 
@@ -16,8 +16,7 @@ export const flagFootballSchools: School[] = [
         minAge: 8,
         maxAge: null,
         ageLabel: '8+ godina',
-        imageWebp: raptorsBajmokWebp,
-        imageFallback: raptorsBajmokWebp,
+        image: raptorsBajmokImage,
         description: {
             sr: [
                 'Raptors Bajmok je klub fleg fudbala. Fleg fudbal je bezkontaktna verzija američkog fudbala: umesto obaranja, cilj je skinuti zastavicu sa pojasa.',

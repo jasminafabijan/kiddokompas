@@ -1,5 +1,4 @@
-import dextersWebp from '../../assets/images/schools/programming/dexters.webp'
-import dextersJpg from '../../assets/images/schools/programming/dexters.jpg'
+import dextersImage from '../../assets/images/schools/programming/dexters.jpg?school'
 
 import type { School } from './types'
 
@@ -17,8 +16,7 @@ export const programmingSchools: School[] = [
         minAge: 6,
         maxAge: 17,
         ageLabel: '6–17 godina',
-        imageWebp: dextersWebp,
-        imageFallback: dextersJpg,
+        image: dextersImage,
         description: {
             sr: [
                 'Dexter\'s IT Laboratorija je prva škola programiranja za decu u Srbiji, osnovana 2016. godine u Novom Sadu. Kroz 100% praktičan rad deca prave igrice, robote, aplikacije i sajtove, razvijajući logiku, kreativnost i samopouzdanje.',

@@ -1,7 +1,5 @@
-import fiestaWebp from '../../assets/images/schools/dance-sport/fiesta.webp'
-import fiestaJpg from '../../assets/images/schools/dance-sport/fiesta.jpg'
-import neoDanceWebp from '../../assets/images/schools/dance-sport/neo-dance.webp'
-import neoDanceJpg from '../../assets/images/schools/dance-sport/neo-dance.jpg'
+import fiestaImage from '../../assets/images/schools/dance-sport/fiesta.jpg?school'
+import neoDanceImage from '../../assets/images/schools/dance-sport/neo-dance.jpg?school'
 
 import type { School } from './types'
 
@@ -19,8 +17,7 @@ export const danceSportSchools: School[] = [
         minAge: 3,
         maxAge: null,
         ageLabel: '3+ godina',
-        imageWebp: fiestaWebp,
-        imageFallback: fiestaJpg,
+        image: fiestaImage,
         description: {
             sr: [
                 'Plesna škola Fiesta u Novom Sadu nudi programe sportskog plesa, uključujući plesni vrtić, početne i srednje dečije grupe.',
@@ -65,8 +62,7 @@ export const danceSportSchools: School[] = [
         minAge: 4,
         maxAge: 16,
         ageLabel: '4–16 godina',
-        imageWebp: neoDanceWebp,
-        imageFallback: neoDanceJpg,
+        image: neoDanceImage,
         description: {
             sr: [
                 'Plesni klub Neo Dance osnovan je 2008. godine i član je Plesnog saveza Srbije, kao i vojvođanskog i novosadskog plesnog saveza.',

@@ -1,15 +1,9 @@
-import sportsWorldWebp from '../../assets/images/schools/basketball/sports-world.webp'
-import sportsWorldJpg from '../../assets/images/schools/basketball/sports-world.jpg'
-import kkLdWebp from '../../assets/images/schools/basketball/kk-ld.webp'
-import kkLdJpg from '../../assets/images/schools/basketball/kk-ld.jpg'
-import kkStarWebp from '../../assets/images/schools/basketball/kk-star.webp'
-import kkStarJpg from '../../assets/images/schools/basketball/kk-star.jpg'
-import sportKeyWebp from '../../assets/images/schools/basketball/sport-key.webp'
-import sportKeyJpg from '../../assets/images/schools/basketball/sport-key.jpg'
-import kkKadetWebp from '../../assets/images/schools/basketball/kadet.webp'
-import kkKadetJpg from '../../assets/images/schools/basketball/kadet.jpg'
-import kkDanubiusWebp from '../../assets/images/schools/basketball/kk-danubius.webp'
-import kkDanubiusJpg from '../../assets/images/schools/basketball/kk-danubius.jpg'
+import kkDanubiusImage from '../../assets/images/schools/basketball/kk-danubius.jpg?school'
+import kkKadetImage from '../../assets/images/schools/basketball/kadet.jpg?school'
+import kkLdImage from '../../assets/images/schools/basketball/kk-ld.jpg?school'
+import kkStarImage from '../../assets/images/schools/basketball/kk-star.jpg?school'
+import sportKeyImage from '../../assets/images/schools/basketball/sport-key.jpg?school'
+import sportsWorldImage from '../../assets/images/schools/basketball/sports-world.jpg?school'
 
 import type { School } from './types'
 
@@ -27,8 +21,7 @@ export const basketballSchools: School[] = [
         minAge: 6,
         maxAge: 16,
         ageLabel: '6–16 godina',
-        imageWebp: sportsWorldWebp,
-        imageFallback: sportsWorldJpg,
+        image: sportsWorldImage,
         description: {
             sr: [
                 "Košarkaški klub Sport's World postoji više od 35 godina i specijalizovan je za rad sa mlađim kategorijama.",
@@ -82,8 +75,7 @@ export const basketballSchools: School[] = [
         minAge: 6,
         maxAge: 16,
         ageLabel: '6–16 godina',
-        imageWebp: kkLdWebp,
-        imageFallback: kkLdJpg,
+        image: kkLdImage,
         description: {
             sr: [
                 'Košarkaški klub LD osnovan je 2011. godine u Novom Sadu, sa ciljem da privuče i usmeri decu ka bavljenju košarkom.',
@@ -138,8 +130,7 @@ export const basketballSchools: School[] = [
         minAge: 6,
         maxAge: null,
         ageLabel: '6+ godina',
-        imageWebp: kkStarWebp,
-        imageFallback: kkStarJpg,
+        image: kkStarImage,
         description: {
             sr: [
                 'Košarkaški klub Star iz Novog Sada osnovan je 2004. godine i okuplja decu i mlade kroz školu košarke i rad mlađih kategorija.',
@@ -184,8 +175,7 @@ export const basketballSchools: School[] = [
         minAge: 6,
         maxAge: null,
         ageLabel: '6+ godina',
-        imageWebp: sportKeyWebp,
-        imageFallback: sportKeyJpg,
+        image: sportKeyImage,
         description: {
             sr: [
                 'KK Sport-Key je škola košarke i košarkaški klub u Novom Sadu, sa dugom tradicijom rada sa decom i mladima.',
@@ -229,8 +219,7 @@ export const basketballSchools: School[] = [
         minAge: 8,
         maxAge: 15,
         ageLabel: '8–15 godina',
-        imageWebp: kkKadetWebp,
-        imageFallback: kkKadetJpg,
+        image: kkKadetImage,
         description: {
             sr: [
                 'Košarkaški klub Kadet okuplja decu kroz igru i druženje, uz košarkaško obrazovanje i vaspitanje u timu — častan i drugarski odnos u ekipi.',
@@ -290,8 +279,7 @@ export const basketballSchools: School[] = [
         minAge: 6,
         maxAge: null,
         ageLabel: '6+ godina',
-        imageWebp: kkDanubiusWebp,
-        imageFallback: kkDanubiusJpg,
+        image: kkDanubiusImage,
         description: {
             sr: [
                 'Košarkaški klub Danubius osnovan je 2000. godine, a osnivač je trener Nebojša Zeković. Nakon prvih sezona klub se okrenuo isključivo radu sa mlađim kategorijama — i ta koncepcija važi i danas.',

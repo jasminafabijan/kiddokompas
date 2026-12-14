@@ -1,5 +1,4 @@
-import jkPartizanNsWebp from '../../assets/images/schools/judo/jk-partizan-ns.webp'
-import jkPartizanNsJpeg from '../../assets/images/schools/judo/jk-partizan-ns.avif.jpeg'
+import jkPartizanNsImage from '../../assets/images/schools/judo/jk-partizan-ns.webp?school'
 
 import type { School } from './types'
 
@@ -17,8 +16,7 @@ export const judoSchools: School[] = [
         minAge: 5,
         maxAge: 14,
         ageLabel: '5–14 godina',
-        imageWebp: jkPartizanNsWebp,
-        imageFallback: jkPartizanNsJpeg,
+        image: jkPartizanNsImage,
         description: {
             sr: [
                 'Džudo klub Partizan osnovan je 1961. godine i predstavlja jedan od sportskih kolektiva sa dugom tradicijom u Novom Sadu. Klub se nalazi na Telepu i posvećen je razvoju i popularizaciji džudo sporta, posebno među decom i mladima.',

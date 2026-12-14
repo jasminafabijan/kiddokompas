@@ -1,9 +1,6 @@
-import okVojvodinaWebp from '../../assets/images/schools/volleyball/ok-vojvodina.webp'
-import okVojvodinaJpg from '../../assets/images/schools/volleyball/ok-vojvodina.jpg'
-import nsTimWebp from '../../assets/images/schools/volleyball/ns-tim.webp'
-import nsTimJpg from '../../assets/images/schools/volleyball/ns-tim.jpg'
-import zokNoviSadWebp from '../../assets/images/schools/volleyball/zok-novi-sad.webp'
-import zokNoviSadJpg from '../../assets/images/schools/volleyball/zok-novi-sad.jpg'
+import nsTimImage from '../../assets/images/schools/volleyball/ns-tim.jpg?school'
+import okVojvodinaImage from '../../assets/images/schools/volleyball/ok-vojvodina.jpg?school'
+import zokNoviSadImage from '../../assets/images/schools/volleyball/zok-novi-sad.jpg?school'
 
 import type { School } from './types'
 
@@ -21,8 +18,7 @@ export const volleyballSchools: School[] = [
         minAge: 8,
         maxAge: 14,
         ageLabel: '8–14 godina',
-        imageWebp: okVojvodinaWebp,
-        imageFallback: okVojvodinaJpg,
+        image: okVojvodinaImage,
         description: {
             sr: [
                 'Akademija odbojke Vojvodina radi pod okriljem Odbojkaškog kluba Vojvodina, sa ciljem da unapredi rad sa najmlađima i pripremi polaznike za starije uzrasne kategorije.',
@@ -76,8 +72,7 @@ export const volleyballSchools: School[] = [
         minAge: 7,
         maxAge: 15,
         ageLabel: '7–15 godina',
-        imageWebp: nsTimWebp,
-        imageFallback: nsTimJpg,
+        image: nsTimImage,
         description: {
             sr: [
                 'Škola odbojke „Kosta Trifković” odbojkaškog kluba NS-TIM jedna je od škola odbojke u Novom Sadu sa najdužom tradicijom — neprekidno radi više od dve decenije u istoimenoj osnovnoj školi.',
@@ -130,8 +125,7 @@ export const volleyballSchools: School[] = [
         minAge: 7,
         maxAge: null,
         ageLabel: '7+ godina',
-        imageWebp: zokNoviSadWebp,
-        imageFallback: zokNoviSadJpg,
+        image: zokNoviSadImage,
         description: {
             sr: [
                 'Ženski odbojkaški klub Novi Sad osnovan je 1999. i od početka je prepoznatljiv po radu sa mlađim kategorijama — kroz klub je prošlo više od 2000 devojčica.',

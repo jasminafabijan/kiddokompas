@@ -1,8 +1,6 @@
-import sportisimoWebp from '../../assets/images/schools/athletics/sportisimo.webp'
-import sportisimoJpg from '../../assets/images/schools/athletics/sportisimo.jpg'
-import zverkoWebp from '../../assets/images/schools/kids-sports/zverko.webp'
-import zverkoPng from '../../assets/images/schools/kids-sports/zverko.png'
-import sportskaDruzinaWebp from '../../assets/images/schools/kids-sports/sportska-druzina.webp'
+import sportisimoImage from '../../assets/images/schools/athletics/sportisimo.jpg?school'
+import sportskaDruzinaImage from '../../assets/images/schools/kids-sports/sportska-druzina.webp?school'
+import zverkoImage from '../../assets/images/schools/kids-sports/zverko.png?school'
 
 import type { School } from './types'
 
@@ -20,8 +18,7 @@ export const kidsSportsSchools: School[] = [
         minAge: 3,
         maxAge: 6,
         ageLabel: '3–6 godina',
-        imageWebp: sportisimoWebp,
-        imageFallback: sportisimoJpg,
+        image: sportisimoImage,
         description: {
             sr: [
                 'Školica sporta namenjena je deci od 3 do 6 godina, raspoređenoj u dve uzrasne grupe: 3–4 i 4–6 godina.',
@@ -65,8 +62,7 @@ export const kidsSportsSchools: School[] = [
         minAge: 3,
         maxAge: 7,
         ageLabel: '3–7 godina',
-        imageWebp: zverkoWebp,
-        imageFallback: zverkoPng,
+        image: zverkoImage,
         description: {
             sr: [
                 'Školica sporta namenjena uzrastu od 3 - 7 godina. Mesto gde deca uživaju u sportu.',
@@ -106,8 +102,7 @@ export const kidsSportsSchools: School[] = [
         agesByCategory: {
             'kids-sports': { minAge: 3, maxAge: 6, ageLabel: '3–6 godina' },
         },
-        imageWebp: sportskaDruzinaWebp,
-        imageFallback: sportskaDruzinaWebp,
+        image: sportskaDruzinaImage,
         description: {
             sr: [
                 'Školica sporta za decu, udruženje otvoreno 2024, licencirani treneri i studenti sporta i fizičkog vaspitanja.',

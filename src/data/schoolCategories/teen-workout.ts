@@ -1,5 +1,4 @@
-import sportisimoWebp from '../../assets/images/schools/athletics/sportisimo.webp'
-import sportisimoJpg from '../../assets/images/schools/athletics/sportisimo.jpg'
+import sportisimoImage from '../../assets/images/schools/athletics/sportisimo.jpg?school'
 
 import type { School } from './types'
 
@@ -17,8 +16,7 @@ export const teenWorkoutSchools: School[] = [
         minAge: 11,
         maxAge: 15,
         ageLabel: '11–15 godina',
-        imageWebp: sportisimoWebp,
-        imageFallback: sportisimoJpg,
+        image: sportisimoImage,
         description: {
             sr: [
                 'Trening koji ne liči na još jednu obavezu.',

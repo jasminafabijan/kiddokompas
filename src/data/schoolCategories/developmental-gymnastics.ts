@@ -1,7 +1,5 @@
-import sportisimoWebp from '../../assets/images/schools/athletics/sportisimo.webp'
-import sportisimoJpg from '../../assets/images/schools/athletics/sportisimo.jpg'
-import partizan2Webp from '../../assets/images/schools/developmental-gymnastics/partizan2.webp'
-import partizan2Png from '../../assets/images/schools/developmental-gymnastics/partizan2.png'
+import partizan2Image from '../../assets/images/schools/developmental-gymnastics/partizan2.png?school'
+import sportisimoImage from '../../assets/images/schools/athletics/sportisimo.jpg?school'
 
 import type { School } from './types'
 
@@ -19,8 +17,7 @@ export const developmentalGymnasticsSchools: School[] = [
         minAge: 7,
         maxAge: 10,
         ageLabel: '7–10 godina',
-        imageWebp: sportisimoWebp,
-        imageFallback: sportisimoJpg,
+        image: sportisimoImage,
         description: {
             sr: [
                 'Sa polaskom u školu menja se i svakodnevica deteta — više vremena provodi sedeći, a telo nastavlja brzo da raste. Zato mu je i dalje potrebno mnogo različitog kretanja.',
@@ -64,8 +61,7 @@ export const developmentalGymnasticsSchools: School[] = [
         minAge: 4,
         maxAge: 10,
         ageLabel: '4–10 godina',
-        imageWebp: partizan2Webp,
-        imageFallback: partizan2Png,
+        image: partizan2Image,
         description: {
             sr: [
                 'Razvojna gimnastika u Društvu sport za sve Partizan 2 je bazični sport: telo se jača u celini, a dete dobija dobru osnovu za kasniji izbor discipline.',

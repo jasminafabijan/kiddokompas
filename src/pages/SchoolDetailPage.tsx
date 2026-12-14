@@ -29,7 +29,9 @@ import {
   getSchoolName,
   usesLocationPicker,
 } from '../data/schools'
-import { isWebpSrc } from '../utils/schoolImage'
+
+/** School photo width: full screen on small screens, at most ~680 px next to the contact column. */
+const DETAIL_IMAGE_SIZES = '(max-width: 767px) 100vw, 680px'
 
 const UsersIcon = () => (
   <svg
@@ -287,11 +289,9 @@ const SchoolDetailPage = () => {
                 <span aria-hidden="true" className="school-detail-deco school-detail-deco--square" />
                 <div className="school-detail-image-wrap">
                   <picture>
-                    {isWebpSrc(school.imageWebp) && (
-                      <source srcSet={school.imageWebp} type="image/webp" />
-                    )}
+                    <source srcSet={school.image.webpSrcSet} sizes={DETAIL_IMAGE_SIZES} type="image/webp" />
                     <img
-                      src={school.imageFallback}
+                      src={school.image.src}
                       alt={getSchoolName(school, lang, activeCategorySlug)}
                       loading="eager"
                       decoding="async"

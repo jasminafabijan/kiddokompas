@@ -1,5 +1,4 @@
-import stkNoviSadWebp from '../../assets/images/schools/table-tennis/stk-novi-sad.webp'
-import stkNoviSadJpg from '../../assets/images/schools/table-tennis/stk-novi-sad.jpg'
+import stkNoviSadImage from '../../assets/images/schools/table-tennis/stk-novi-sad.jpg?school'
 
 import type { School } from './types'
 
@@ -17,8 +16,7 @@ export const tableTennisSchools: School[] = [
         minAge: 6,
         maxAge: null,
         ageLabel: '6+ godina',
-        imageWebp: stkNoviSadWebp,
-        imageFallback: stkNoviSadJpg,
+        image: stkNoviSadImage,
         description: {
             sr: [
                 'Omladinska škola Stonoteniskog kluba Novi Sad zvanično je najbrojnija stonoteniska škola u Srbiji — oko sto članova i oko sedamdeset registrovanih takmičara.',

@@ -64,7 +64,7 @@ const schoolOrganization = (school: School, path: string, lang: Lang): JsonLd =>
     (url): url is string => Boolean(url && /^https?:\/\//.test(url))
   )
   const intro = school.description?.[lang]?.find((paragraph) => paragraph.trim().length > 0)
-  const image = school.imageFallback?.startsWith('/') ? absolute(school.imageFallback) : undefined
+  const image = school.image.src.startsWith('/') ? absolute(school.image.src) : undefined
   const telephone = phones(contact)
   const locations = (school.addresses ?? []).filter((address) => address.street.trim().length > 0)
 

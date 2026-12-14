@@ -1,7 +1,5 @@
-import dramaStudioWebp from '../../assets/images/schools/acting/drama-studio.webp'
-import dramaStudioJpg from '../../assets/images/schools/acting/drama-studio.jpg'
-import daskeWebp from '../../assets/images/schools/acting/daske-i-maske.webp'
-import daskeJpeg from '../../assets/images/schools/acting/daske-i-maske.jpeg'
+import daskeImage from '../../assets/images/schools/acting/daske-i-maske.jpeg?school'
+import dramaStudioImage from '../../assets/images/schools/acting/drama-studio.jpg?school'
 
 import type { School } from './types'
 
@@ -19,8 +17,7 @@ export const actingSchools: School[] = [
         minAge: 7,
         maxAge: null,
         ageLabel: '7+ godina',
-        imageWebp: dramaStudioWebp,
-        imageFallback: dramaStudioJpg,
+        image: dramaStudioImage,
         description: {
             sr: [
                 'Drama Studio je najtraženija škola glume u Srbiji, sa timom vrhunskih predavača i mentora iz sveta pozorišta i filma.',
@@ -67,8 +64,7 @@ export const actingSchools: School[] = [
         minAge: 6,
         maxAge: 18,
         ageLabel: '6–18 godina',
-        imageWebp: daskeWebp,
-        imageFallback: daskeJpeg,
+        image: daskeImage,
         description: {
             sr: [
                 'Dramski studio „Daske & Maske” nastao je iz ljubavi prema glumi, pozorištu i radu sa decom i mladima.',

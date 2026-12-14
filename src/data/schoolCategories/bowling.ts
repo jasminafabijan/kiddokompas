@@ -1,5 +1,4 @@
-import backaWebp from '../../assets/images/schools/nine-pin-bowling/kk-backa.webp'
-import backaPng from '../../assets/images/schools/nine-pin-bowling/kk-backa.png'
+import backaImage from '../../assets/images/schools/nine-pin-bowling/kk-backa.png?school'
 
 import type { School } from './types'
 
@@ -17,8 +16,7 @@ export const bowlingSchools: School[] = [
         minAge: 10,
         maxAge: null,
         ageLabel: '10+ godina',
-        imageWebp: backaWebp,
-        imageFallback: backaPng,
+        image: backaImage,
         description: {
             sr: [
                 'Kuglaški klub „Bačka” iz Novog Sada treninge i domaće utakmice igra u kuglani Sportskog i poslovnog centra Vojvodina, na SPENS-u. Klub ima sopstvenu školu kuglanja, iz koje u ženski tim dolaze takmičarke čiji prosek godina jedva prelazi dvadesetu.',

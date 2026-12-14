@@ -2,7 +2,9 @@ import { Link, useLocation } from 'react-router-dom'
 import { formatSchoolLocationLabel, getSchoolName, type School } from '../data/schools'
 import { schoolAgeLabel } from '../i18n/helpers'
 import { useI18n } from '../i18n/useI18n'
-import { isWebpSrc } from '../utils/schoolImage'
+
+/** Card image width: full screen on phones, at most ~400 px in the grid (see .school-card-image-wrap). */
+const CARD_IMAGE_SIZES = '(max-width: 639px) 100vw, 400px'
 
 const LocationIcon = () => (
   <svg
@@ -67,11 +69,9 @@ const SchoolCard = ({ school, categoryLabel, categoryLabels, categoryContext }: 
           </span>
         )}
         <picture>
-          {isWebpSrc(school.imageWebp) && (
-            <source srcSet={school.imageWebp} type="image/webp" />
-          )}
+          <source srcSet={school.image.webpSrcSet} sizes={CARD_IMAGE_SIZES} type="image/webp" />
           <img
-            src={school.imageFallback}
+            src={school.image.src}
             alt={getSchoolName(school, lang, categoryContext)}
             loading="lazy"
             decoding="async"

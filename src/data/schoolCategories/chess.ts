@@ -1,7 +1,5 @@
-import bubamaraWebp from '../../assets/images/schools/chess/bubamara.webp'
-import bubamaraJpg from '../../assets/images/schools/chess/bubamara.jpg'
-import korifejWebp from '../../assets/images/schools/chess/korifej.webp'
-import korifejJpg from '../../assets/images/schools/chess/korifej.jpg'
+import bubamaraImage from '../../assets/images/schools/chess/bubamara.jpg?school'
+import korifejImage from '../../assets/images/schools/chess/korifej.jpg?school'
 
 import type { School } from './types'
 
@@ -19,8 +17,7 @@ export const chessSchools: School[] = [
         minAge: 5,
         maxAge: 18,
         ageLabel: '5–18 godina',
-        imageWebp: bubamaraWebp,
-        imageFallback: bubamaraJpg,
+        image: bubamaraImage,
         description: {
             sr: [
                 'Šahovski klub Bubamara od 1993. godine vodi dečiju školu šaha, sa naglaskom na strpljenje, koncentraciju i strateško razmišljanje.',
@@ -64,8 +61,7 @@ export const chessSchools: School[] = [
         minAge: 5,
         maxAge: 16,
         ageLabel: '5–16 godina',
-        imageWebp: korifejWebp,
-        imageFallback: korifejJpg,
+        image: korifejImage,
         description: {
             sr: [
                 'Šahovski klub Korifej nudi deci okruženje za razvoj logičkog razmišljanja, strpljenja i koncentracije kroz igru šaha.',

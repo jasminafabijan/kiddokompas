@@ -1,17 +1,10 @@
-import masterDanceWebp from '../../assets/images/schools/dance/master-dance.webp'
-import masterDanceJpg from '../../assets/images/schools/dance/master-dance.jpg'
-import impulsWebp from '../../assets/images/schools/dance/impuls.webp'
-import impulsJpg from '../../assets/images/schools/dance/impuls.png'
-import laJazzWebp from '../../assets/images/schools/dance/la-jazz.webp'
-import laJazzJpg from '../../assets/images/schools/dance/la-jazz.jpg'
-import nsdkcWebp from '../../assets/images/schools/dance/nsdkc-savremeni-ples.webp'
-import nsdkcJpg from '../../assets/images/schools/dance/nsdkc-savremeni-ples.jpg'
-import sportisimoWebp from '../../assets/images/schools/athletics/sportisimo.webp'
-import sportisimoJpg from '../../assets/images/schools/athletics/sportisimo.jpg'
-import partizan2Webp from '../../assets/images/schools/developmental-gymnastics/partizan2.webp'
-import partizan2Png from '../../assets/images/schools/developmental-gymnastics/partizan2.png'
-import arteDanceWebp from '../../assets/images/schools/dance/arte-dance.webp'
-import arteDanceJpg from '../../assets/images/schools/dance/arte-dance.jpg'
+import arteDanceImage from '../../assets/images/schools/dance/arte-dance.jpg?school'
+import impulsImage from '../../assets/images/schools/dance/impuls.png?school'
+import laJazzImage from '../../assets/images/schools/dance/la-jazz.jpg?school'
+import masterDanceImage from '../../assets/images/schools/dance/master-dance.jpg?school'
+import nsdkcImage from '../../assets/images/schools/dance/nsdkc-savremeni-ples.jpg?school'
+import partizan2Image from '../../assets/images/schools/developmental-gymnastics/partizan2.png?school'
+import sportisimoImage from '../../assets/images/schools/athletics/sportisimo.jpg?school'
 
 import type { School } from './types'
 
@@ -29,8 +22,7 @@ export const jazzBalletSchools: School[] = [
         minAge: 3,
         maxAge: 15,
         ageLabel: '3–15 godina',
-        imageWebp: masterDanceWebp,
-        imageFallback: masterDanceJpg,
+        image: masterDanceImage,
         description: {
             sr: [
                 'Plesni klub "Master dance" okuplja decu koja kroz ples razvijaju talent, samopouzdanje i ljubav prema pokretu.',
@@ -78,8 +70,7 @@ export const jazzBalletSchools: School[] = [
         minAge: 4,
         maxAge: null,
         ageLabel: '4+ godina',
-        imageWebp: impulsWebp,
-        imageFallback: impulsJpg,
+        image: impulsImage,
         description: {
             sr: [
                 'Plesni studio Impuls radi više od tri decenije i poznat je po džez baletu, modernom baletu i show dance programima.',
@@ -138,8 +129,7 @@ export const jazzBalletSchools: School[] = [
         minAge: 3,
         maxAge: null,
         ageLabel: '3+ godina',
-        imageWebp: laJazzWebp,
-        imageFallback: laJazzJpg,
+        image: laJazzImage,
         description: {
             sr: [
                 'Plesni studio La Jazz vodi časove jazz baleta, show dance-a i modernog plesa, uz osnove klasične tehnike i gimnastike.',
@@ -195,8 +185,7 @@ export const jazzBalletSchools: School[] = [
         minAge: 7,
         maxAge: 16,
         ageLabel: '7–16 godina',
-        imageWebp: nsdkcWebp,
-        imageFallback: nsdkcJpg,
+        image: nsdkcImage,
         description: {
             sr: [
                 'Radionice savremenog plesa u NSDKC-u otvaraju deci prostor da istražuju pokret, ritam, telo i muziku kroz različite plesne tehnike.',
@@ -242,8 +231,7 @@ export const jazzBalletSchools: School[] = [
         minAge: 4,
         maxAge: 6,
         ageLabel: '4–6 godina',
-        imageWebp: sportisimoWebp,
-        imageFallback: sportisimoJpg,
+        image: sportisimoImage,
         description: {
             sr: [
                 'Jazz balet je spoj muzike, ritma, plesa i igre prilagođen predškolskom uzrastu.',
@@ -287,8 +275,7 @@ export const jazzBalletSchools: School[] = [
         minAge: 3,
         maxAge: null,
         ageLabel: '3+ godina',
-        imageWebp: partizan2Webp,
-        imageFallback: partizan2Png,
+        image: partizan2Image,
         description: {
             sr: [
                 'Plesni klub Partizan 2 vodi časove modernog plesa — jazz dance, show dance, moderan balet i savremeni plesni pokret.',
@@ -336,8 +323,7 @@ export const jazzBalletSchools: School[] = [
         minAge: 3,
         maxAge: 20,
         ageLabel: '3–20 godina',
-        imageWebp: arteDanceWebp,
-        imageFallback: arteDanceJpg,
+        image: arteDanceImage,
         description: {
             sr: [
                 'Arte Dance je baletski studio, osnovan 2006. godine, sa željom da deci pruži prostor u kojem će kroz ples, muziku i pokret razvijati ljubav prema baletu.',

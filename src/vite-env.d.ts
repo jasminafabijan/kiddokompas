@@ -7,3 +7,8 @@ interface ImportMetaEnv {
   readonly VITE_CARTO_API_KEY?: string
 }
 
+
+declare module '*?school' {
+  const image: import('./data/schoolCategories/types').SchoolImage
+  export default image
+}

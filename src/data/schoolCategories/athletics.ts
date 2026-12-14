@@ -1,5 +1,4 @@
-import sportisimoWebp from '../../assets/images/schools/athletics/sportisimo.webp'
-import sportisimoJpg from '../../assets/images/schools/athletics/sportisimo.jpg'
+import sportisimoImage from '../../assets/images/schools/athletics/sportisimo.jpg?school'
 
 import type { School } from './types'
 
@@ -17,8 +16,7 @@ export const athleticsSchools: School[] = [
         minAge: 5,
         maxAge: 8,
         ageLabel: '5–8 godina',
-        imageWebp: sportisimoWebp,
-        imageFallback: sportisimoJpg,
+        image: sportisimoImage,
         description: {
             sr: [
                 'Na Atletici učimo ono što deca već vole da rade — da trče, skaču i bacaju — ali kroz nove zadatke i pravilnije izvođenje.',

@@ -1,5 +1,4 @@
-import kapueraAkademijaWebp from '../../assets/images/schools/capoeira/kapuera-akademija-ns.webp'
-import kapueraAkademijaJpg from '../../assets/images/schools/capoeira/kapuera-akademija-ns.jpg'
+import kapueraAkademijaImage from '../../assets/images/schools/capoeira/kapuera-akademija-ns.jpg?school'
 
 import type { School } from './types'
 
@@ -17,8 +16,7 @@ export const capoeiraSchools: School[] = [
         minAge: 4,
         maxAge: null,
         ageLabel: '4+ godina',
-        imageWebp: kapueraAkademijaWebp,
-        imageFallback: kapueraAkademijaJpg,
+        image: kapueraAkademijaImage,
         description: {
             sr: [
                 'Kapuera akademija radi u okviru Capoeira asocijacije Srbije — uz poštovanje, disciplinu, radost i zajedništvo.',

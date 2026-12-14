@@ -1,5 +1,4 @@
-import petarMisicWebp from '../../assets/images/schools/tennis/petar-misic.webp'
-import petarMisicJpg from '../../assets/images/schools/tennis/petar-misic.jpg'
+import petarMisicImage from '../../assets/images/schools/tennis/petar-misic.jpg?school'
 
 import type { School } from './types'
 
@@ -17,8 +16,7 @@ export const tennisSchools: School[] = [
         minAge: 3,
         maxAge: 14,
         ageLabel: '3,5–14 godina',
-        imageWebp: petarMisicWebp,
-        imageFallback: petarMisicJpg,
+        image: petarMisicImage,
         description: {
             sr: [
                 'Teniski klub Petar Mišić nastavlja porodičnu tenisku priču koju je započeo šampion SFRJ i dugogodišnji teniski stručnjak Petar Mišić.',

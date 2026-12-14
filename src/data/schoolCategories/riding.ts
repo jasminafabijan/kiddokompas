@@ -1,7 +1,5 @@
-import granicarWebp from '../../assets/images/schools/riding/granicar.webp'
-import granicarJpg from '../../assets/images/schools/riding/granicar.jpg'
-import sumskaStalaWebp from '../../assets/images/schools/riding/sumska-stala.webp'
-import sumskaStalaJpg from '../../assets/images/schools/riding/sumska-stala.jpg'
+import granicarImage from '../../assets/images/schools/riding/granicar.jpg?school'
+import sumskaStalaImage from '../../assets/images/schools/riding/sumska-stala.jpg?school'
 
 import type { School } from './types'
 
@@ -19,8 +17,7 @@ export const ridingSchools: School[] = [
         minAge: 7,
         maxAge: null,
         ageLabel: '7+ godina',
-        imageWebp: granicarWebp,
-        imageFallback: granicarJpg,
+        image: granicarImage,
         description: {
             sr: [
                 'Konjički klub Graničar osnovan je 1953. godine i jedan je od najstarijih konjičkih klubova u zemlji.',
@@ -68,8 +65,7 @@ export const ridingSchools: School[] = [
         minAge: 10,
         maxAge: null,
         ageLabel: '10+ godina',
-        imageWebp: sumskaStalaWebp,
-        imageFallback: sumskaStalaJpg,
+        image: sumskaStalaImage,
         description: {
             sr: [
                 'Šumska štala vodi školu jahanja za početnike i za jahače koji već imaju iskustvo. Časovi su u malim grupama, po tri do četiri jahača, i prilagođavaju se svakom polazniku. Čas traje 45 do 60 minuta.',

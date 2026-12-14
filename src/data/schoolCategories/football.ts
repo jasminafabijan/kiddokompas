@@ -1,16 +1,10 @@
-import soccerTeamWebp from '../../assets/images/schools/football/soccerteam.webp'
-import soccerTeamJpeg from '../../assets/images/schools/football/soccerteam.jpeg'
-import sinisaMihajlovicWebp from '../../assets/images/schools/football/fk-sinisa-mihajlovic.webp'
-import sinisaMihajlovicJpg from '../../assets/images/schools/football/fk-sinisa-mihajlovic.jpg'
-import vojvodinaWebp from '../../assets/images/schools/football/fk-vojvodina.webp'
-import vojvodinaPng from '../../assets/images/schools/football/fk-vojvodina.png'
-import rfkWebp from '../../assets/images/schools/football/rfk.webp'
-import rfkJpg from '../../assets/images/schools/football/rfk.jpg'
-import mladostGatWebp from '../../assets/images/schools/football/fk-mladost-gat.webp'
-import mladostGatJpg from '../../assets/images/schools/football/fk-mladost-gat.jpg'
-import bolesnikovJpg from '../../assets/images/schools/football/bolesnikov.jpg'
-import bistrica05Webp from '../../assets/images/schools/football/fk-bistrica-05.webp'
-import bistrica05Jpg from '../../assets/images/schools/football/fk-bistrica-05.jpg'
+import bistrica05Image from '../../assets/images/schools/football/fk-bistrica-05.jpg?school'
+import bolesnikovImage from '../../assets/images/schools/football/bolesnikov.jpg?school'
+import mladostGatImage from '../../assets/images/schools/football/fk-mladost-gat.jpg?school'
+import rfkImage from '../../assets/images/schools/football/rfk.jpg?school'
+import sinisaMihajlovicImage from '../../assets/images/schools/football/fk-sinisa-mihajlovic.jpg?school'
+import soccerTeamImage from '../../assets/images/schools/football/soccerteam.jpeg?school'
+import vojvodinaImage from '../../assets/images/schools/football/fk-vojvodina.png?school'
 
 import type { School } from './types'
 
@@ -28,8 +22,7 @@ export const footballSchools: School[] = [
         minAge: 5,
         maxAge: 10,
         ageLabel: '5–10 godina',
-        imageWebp: mladostGatWebp,
-        imageFallback: mladostGatJpg,
+        image: mladostGatImage,
         description: {
             sr: [
                 'Škola fudbala Mladost GAT Novi Sad je sportska akademija posvećena razvoju mladih fudbalera.',
@@ -76,8 +69,7 @@ export const footballSchools: School[] = [
         minAge: 6,
         maxAge: 18,
         ageLabel: '6–18 godina',
-        imageWebp: vojvodinaWebp,
-        imageFallback: vojvodinaPng,
+        image: vojvodinaImage,
         description: {
             sr: [
                 'Škola fudbala FK Vojvodina deo je omladinske škole „Ilija Pantelić” i predstavlja jednu od najpoznatijih fudbalskih akademija u regionu.',
@@ -122,8 +114,7 @@ export const footballSchools: School[] = [
         minAge: 6,
         maxAge: 14,
         ageLabel: '6–14 godina',
-        imageWebp: rfkWebp,
-        imageFallback: rfkJpg,
+        image: rfkImage,
         description: {
             sr: [
                 'Omladinska škola RFK Novi Sad mesto je gde deca ne dolaze samo da uče fudbal, već i da rastu kao sportisti i kao ljudi.',
@@ -167,8 +158,7 @@ export const footballSchools: School[] = [
         minAge: 5,
         maxAge: 16,
         ageLabel: '5–16 godina',
-        imageWebp: sinisaMihajlovicWebp,
-        imageFallback: sinisaMihajlovicJpg,
+        image: sinisaMihajlovicImage,
         description: {
             sr: [
                 'Škola fudbala „Siniša Mihajlović” nalazi se na SPENS-u i bavi se sportskom edukacijom dece koja žele da se amaterski ili profesionalno bave fudbalom.',
@@ -214,8 +204,7 @@ export const footballSchools: School[] = [
         minAge: 6,
         maxAge: 14,
         ageLabel: '6–14 godina',
-        imageWebp: soccerTeamWebp,
-        imageFallback: soccerTeamJpeg,
+        image: soccerTeamImage,
         description: {
             sr: [
                 'Škola fudbala „Soccer Team” osnovana je 2013. godine i sa velikim uspehom funkcioniše na izuzetno visokom nivou.',
@@ -270,8 +259,7 @@ export const footballSchools: School[] = [
         minAge: 5,
         maxAge: 13,
         ageLabel: '5–13 godina',
-        imageWebp: bolesnikovJpg,
-        imageFallback: bolesnikovJpg,
+        image: bolesnikovImage,
         description: {
             sr: [
                 'Fudbalski klub „Prof. Bolesnikov” osnovan je 2005. godine i danas okuplja više od 200 članova — dečaka i devojčica u školi fudbala.',
@@ -317,8 +305,7 @@ export const footballSchools: School[] = [
         minAge: 4,
         maxAge: 13,
         ageLabel: '4–13 godina',
-        imageWebp: bistrica05Webp,
-        imageFallback: bistrica05Jpg,
+        image: bistrica05Image,
         description: {
             sr: [
                 'FK Bistrica 05 pomaže deci da razviju talenat, disciplinu i sportski duh.',

@@ -1,7 +1,6 @@
-import aikidoZemunWebp from '../../assets/images/schools/aikido/aikido-zemun.webp'
-import ikedaDojoWebp from '../../assets/images/schools/aikido/ikeda-dojo.webp'
-import ikedaDojoJpg from '../../assets/images/schools/aikido/ikeda-dojo.jpg'
-import kraSpensWebp from '../../assets/images/schools/aikido/kra-spens.webp'
+import aikidoZemunImage from '../../assets/images/schools/aikido/aikido-zemun.webp?school'
+import ikedaDojoImage from '../../assets/images/schools/aikido/ikeda-dojo.jpg?school'
+import kraSpensImage from '../../assets/images/schools/aikido/kra-spens.webp?school'
 
 import type { School } from './types'
 
@@ -19,8 +18,7 @@ export const aikidoSchools: School[] = [
         minAge: 5,
         maxAge: null,
         ageLabel: '5+ godina',
-        imageWebp: ikedaDojoWebp,
-        imageFallback: ikedaDojoJpg,
+        image: ikedaDojoImage,
         description: {
             sr: [
                 'Aikido Ikeda Dojo u Novom Sadu radi već tri decenije. Danas klub vode učitelji Strahinja Bubulj i Damir Kostovski, obojica 3. dan.',
@@ -66,8 +64,7 @@ export const aikidoSchools: School[] = [
         minAge: 4,
         maxAge: null,
         ageLabel: '4+ godina',
-        imageWebp: aikidoZemunWebp,
-        imageFallback: aikidoZemunWebp,
+        image: aikidoZemunImage,
         description: {
             sr: [
                 'Aikido klub za borilačke veštine i rekreaciju „Zemun“ vodi Dejan Žuža, viši trener aikidoa i nosilac 7. dana.',
@@ -114,8 +111,7 @@ export const aikidoSchools: School[] = [
         minAge: 5,
         maxAge: null,
         ageLabel: '5+ godina',
-        imageWebp: kraSpensWebp,
-        imageFallback: kraSpensWebp,
+        image: kraSpensImage,
         description: {
             sr: [
                 'KRA Spens - Realni Aikido u Novom Sadu radi punih 8 godina. Trener je Jelena Berić - Diplomirani profesor Sporta i fizičkog vaspitanja.',

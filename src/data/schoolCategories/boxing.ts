@@ -1,8 +1,6 @@
-import mementoMoriWebp from '../../assets/images/schools/boxing/memento-mori.webp'
-import mementoMoriJpg from '../../assets/images/schools/boxing/memento-mori.jpg'
-import bkVojvodinaWebp from '../../assets/images/schools/boxing/bk-vojvodina.webp'
-import bkVojvodinaJpg from '../../assets/images/schools/boxing/bk-vojvodina.jpg'
-import industrijaBoksaJpeg from '../../assets/images/schools/boxing/industrija-boksa.jpeg'
+import bkVojvodinaImage from '../../assets/images/schools/boxing/bk-vojvodina.jpg?school'
+import industrijaBoksaImage from '../../assets/images/schools/boxing/industrija-boksa.jpeg?school'
+import mementoMoriImage from '../../assets/images/schools/boxing/memento-mori.jpg?school'
 
 import type { School } from './types'
 
@@ -20,8 +18,7 @@ export const boxingSchools: School[] = [
         minAge: 6,
         maxAge: null,
         ageLabel: '6+ godina',
-        imageWebp: mementoMoriWebp,
-        imageFallback: mementoMoriJpg,
+        image: mementoMoriImage,
         description: {
             sr: [
                 'Dečija škola boksa u klubu Memento Mori sportsko-pedagoški je program usmeren na fizički i mentalni razvoj kroz osnove bokserske veštine.',
@@ -68,8 +65,7 @@ export const boxingSchools: School[] = [
         minAge: 8,
         maxAge: null,
         ageLabel: '8+ godina',
-        imageWebp: bkVojvodinaWebp,
-        imageFallback: bkVojvodinaJpg,
+        image: bkVojvodinaImage,
         description: {
             sr: [
                 'Bokserski klub Vojvodina jedan je od najtrofejnijih bokserskih kolektiva u Novom Sadu, sa školom boksa za početnike i radom kroz pionirske, kadetske i omladinske selekcije.',
@@ -114,8 +110,7 @@ export const boxingSchools: School[] = [
         minAge: 3,
         maxAge: null,
         ageLabel: '3+ godina',
-        imageWebp: industrijaBoksaJpeg,
-        imageFallback: industrijaBoksaJpeg,
+        image: industrijaBoksaImage,
         description: {
             sr: [
                 'Industrija boksa je Centar za rekreativni boks u Novom Sadu. Pored programa za odrasle rekreativce, nudimo i programe za decu svih uzrasta i to:',

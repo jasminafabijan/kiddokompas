@@ -1,5 +1,5 @@
-import tinkerLabsWebp from '../../assets/images/schools/science/tinker-labs.webp'
-import ntcNaukaWebp from '../../assets/images/schools/science/ntc-nauka.webp'
+import ntcNaukaImage from '../../assets/images/schools/science/ntc-nauka.webp?school'
+import tinkerLabsImage from '../../assets/images/schools/science/tinker-labs.webp?school'
 
 import type { LocalizedText } from '../../i18n/types'
 import type { School, SchoolAddress, SchoolContact } from './types'
@@ -35,12 +35,11 @@ const tinkerLabsPage = {
     minAge: 3,
     maxAge: 14,
     ageLabel: '3–14 godina',
-    imageWebp: tinkerLabsWebp,
-    imageFallback: tinkerLabsWebp,
+    image: tinkerLabsImage,
     description: tinkerLabsDescription,
 } satisfies Pick<
     School,
-    'categorySlugs' | 'minAge' | 'maxAge' | 'ageLabel' | 'imageWebp' | 'imageFallback' | 'description'
+    'categorySlugs' | 'minAge' | 'maxAge' | 'ageLabel' | 'image' | 'description'
 >
 
 const tinkerLabsBranch = {
@@ -105,8 +104,7 @@ const ntcNaukaPage = {
     minAge: 10,
     maxAge: 12,
     ageLabel: '10–12 godina',
-    imageWebp: ntcNaukaWebp,
-    imageFallback: ntcNaukaWebp,
+    image: ntcNaukaImage,
     description: ntcNaukaDescription,
 }
 

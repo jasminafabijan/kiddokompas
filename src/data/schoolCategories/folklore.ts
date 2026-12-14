@@ -1,8 +1,6 @@
-import kudNeraWebp from '../../assets/images/schools/folklore/kud-nera.webp'
-import kudNeraJpg from '../../assets/images/schools/folklore/kud-nera.jpg'
-import folklorikaWebp from '../../assets/images/schools/folklore/folklorika.webp'
-import folklorikaJpg from '../../assets/images/schools/folklore/folklorika.png'
-import velikoKoloJpg from '../../assets/images/schools/folklore/veliko-kolo.jpg'
+import folklorikaImage from '../../assets/images/schools/folklore/folklorika.png?school'
+import kudNeraImage from '../../assets/images/schools/folklore/kud-nera.jpg?school'
+import velikoKoloImage from '../../assets/images/schools/folklore/veliko-kolo.jpg?school'
 
 import type { LocalizedText } from '../../i18n/types'
 import type { School, SchoolAddress, SchoolContact } from './types'
@@ -83,11 +81,10 @@ const velikoKoloCityPage = {
     minAge: 4,
     maxAge: null,
     ageLabel: '4+ godina',
-    imageWebp: velikoKoloJpg,
-    imageFallback: velikoKoloJpg,
+    image: velikoKoloImage,
 } satisfies Pick<
     School,
-    'categorySlugs' | 'minAge' | 'maxAge' | 'ageLabel' | 'imageWebp' | 'imageFallback'
+    'categorySlugs' | 'minAge' | 'maxAge' | 'ageLabel' | 'image'
 >
 
 const velikoKoloBranchPage = {
@@ -198,8 +195,7 @@ export const folkloreSchools: School[] = [
         minAge: 4,
         maxAge: null,
         ageLabel: '4+ godina',
-        imageWebp: kudNeraWebp,
-        imageFallback: kudNeraJpg,
+        image: kudNeraImage,
         description: {
             sr: [
                 'Kulturno-umetničko društvo Nera iz Novog Sada neguje folklor kroz dečiji, rekreativni i veteranski sastav.',
@@ -246,8 +242,7 @@ export const folkloreSchools: School[] = [
         minAge: 3,
         maxAge: null,
         ageLabel: '3+ godina',
-        imageWebp: folklorikaWebp,
-        imageFallback: folklorikaJpg,
+        image: folklorikaImage,
         description: {
             sr: [
                 'Udruženje Folklorika osnovano je 2016. godine u Novom Sadu, sa ciljem da afirmiše decu i mlade za narodno stvaralaštvo i tradiciju.',

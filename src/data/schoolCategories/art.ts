@@ -1,4 +1,4 @@
-import decijiAteljeWebp from '../../assets/images/schools/art/deciji-atelje.jpg.webp'
+import decijiAteljeImage from '../../assets/images/schools/art/deciji-atelje.jpg.webp?school'
 
 import type { School } from './types'
 
@@ -16,8 +16,7 @@ export const artSchools: School[] = [
         minAge: 4,
         maxAge: null,
         ageLabel: '4+ godina',
-        imageWebp: decijiAteljeWebp,
-        imageFallback: decijiAteljeWebp,
+        image: decijiAteljeImage,
         description: {
             sr: [
                 'Dečiji atelje je likovni atelje za crtanje, slikanje i vajanje.',

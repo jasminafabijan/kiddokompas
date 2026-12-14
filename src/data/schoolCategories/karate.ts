@@ -1,9 +1,7 @@
-import mawashiWebp from '../../assets/images/schools/karate/mawashi.webp'
-import mawashiJpg from '../../assets/images/schools/karate/mawashi.jpg'
-import sokoWebp from '../../assets/images/schools/karate/soko.webp'
-import sokoJpg from '../../assets/images/schools/karate/soko.jpg'
-import karateKlubNoviSadJpg from '../../assets/images/schools/karate/karate-klub-novi-sad.jpg'
-import nokaciJpg from '../../assets/images/schools/karate/kk-nokaci.jpg'
+import karateKlubNoviSadImage from '../../assets/images/schools/karate/karate-klub-novi-sad.jpg?school'
+import mawashiImage from '../../assets/images/schools/karate/mawashi.jpg?school'
+import nokaciImage from '../../assets/images/schools/karate/kk-nokaci.jpg?school'
+import sokoImage from '../../assets/images/schools/karate/soko.jpg?school'
 
 import type { School } from './types'
 
@@ -21,8 +19,7 @@ export const karateSchools: School[] = [
         minAge: 3,
         maxAge: null,
         ageLabel: '3+ godina',
-        imageWebp: mawashiWebp,
-        imageFallback: mawashiJpg,
+        image: mawashiImage,
         description: {
             sr: [
                 'Karate klub „Mawashi” osnovan je 2006. godine i danas je jedan od najmasovnijih i najuspešnijih karate kolektiva u Novom Sadu.',
@@ -75,8 +72,7 @@ export const karateSchools: School[] = [
         minAge: 3,
         maxAge: null,
         ageLabel: '3+ godina',
-        imageWebp: sokoWebp,
-        imageFallback: sokoJpg,
+        image: sokoImage,
         description: {
             sr: [
                 'Karate klub Soko osnovan je 1978. godine i predstavlja klub sa najdužom tradicijom karatea u Novom Sadu.',
@@ -120,8 +116,7 @@ export const karateSchools: School[] = [
         minAge: 5,
         maxAge: null,
         ageLabel: '5+ godina',
-        imageWebp: karateKlubNoviSadJpg,
-        imageFallback: karateKlubNoviSadJpg,
+        image: karateKlubNoviSadImage,
         description: {
             sr: [
                 'Karate klub Novi Sad vodi školu karatea u autentičnom japanskom dođou, uz program koji spaja tradicionalnu veštinu, samoodbranu i olimpijski sport.',
@@ -165,8 +160,7 @@ export const karateSchools: School[] = [
         minAge: 5,
         maxAge: null,
         ageLabel: '5+ godina',
-        imageWebp: nokaciJpg,
-        imageFallback: nokaciJpg,
+        image: nokaciImage,
         description: {
             sr: [
                 'Od 2001. godine klub je registrovan pod imenom „Nokači”. Od tada pa do danas on broji oko 1000 članova. Kod nas treniraju deca starosti od pet godina pa naviše, takođe i odrasli sa kojima vežbamo osim šotokan karatea i „gošin” karate (primena karatea u samoodbrani). Radimo karate za decu, sportsko-školski karate po WKF (World Karate Federation) sistemu (takmičarskog karaktera).',

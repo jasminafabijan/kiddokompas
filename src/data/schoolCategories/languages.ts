@@ -1,12 +1,8 @@
-import eltisiJpg from '../../assets/images/schools/languages/eltisi.jpg'
-import helenDoronWebp from '../../assets/images/schools/languages/helen-doron.webp'
-import helenDoronJpg from '../../assets/images/schools/languages/helen-doron.jpg'
-import academyWebp from '../../assets/images/schools/languages/academy.webp'
-import academyJpg from '../../assets/images/schools/languages/academy.jpg'
-import nskrugWebp from '../../assets/images/schools/languages/ns-krug.webp'
-import nskrugFallback from '../../assets/images/schools/languages/ns-krug.jpg'
-import scoolWebp from '../../assets/images/schools/languages/scool.webp'
-import scoolPng from '../../assets/images/schools/languages/scool.png'
+import academyImage from '../../assets/images/schools/languages/academy.jpg?school'
+import eltisiImage from '../../assets/images/schools/languages/eltisi.jpg?school'
+import helenDoronImage from '../../assets/images/schools/languages/helen-doron.jpg?school'
+import nskrugFallbackImage from '../../assets/images/schools/languages/ns-krug.jpg?school'
+import scoolImage from '../../assets/images/schools/languages/scool.png?school'
 
 import type { LocalizedText } from '../../i18n/types'
 import type { School, SchoolAddress, SchoolContact } from './types'
@@ -49,12 +45,11 @@ const helenDoronCityPage = {
     minAge: 0,
     maxAge: 19,
     ageLabel: '0–19 godina',
-    imageWebp: helenDoronWebp,
-    imageFallback: helenDoronJpg,
+    image: helenDoronImage,
     description: helenDoronDescription,
 } satisfies Pick<
     School,
-    'categorySlugs' | 'minAge' | 'maxAge' | 'ageLabel' | 'imageWebp' | 'imageFallback' | 'description'
+    'categorySlugs' | 'minAge' | 'maxAge' | 'ageLabel' | 'image' | 'description'
 >
 
 const helenDoronBranchPage = {
@@ -327,8 +322,7 @@ export const languagesSchools: School[] = [
         minAge: 5,
         maxAge: null,
         ageLabel: '5+ godina',
-        imageWebp: eltisiJpg,
-        imageFallback: eltisiJpg,
+        image: eltisiImage,
         description: {
             sr: [
                 'Škola stranih jezika ELTISI vodi dečije kurseve engleskog kroz igru, pesmu, priče i glumu, uz TPR metodu koja spaja govor i pokret.',
@@ -375,8 +369,7 @@ export const languagesSchools: School[] = [
         maxAge: null,
         ageLabel: '6+ godina',
         hidden: true,
-        imageWebp: academyWebp,
-        imageFallback: academyJpg,
+        image: academyImage,
         description: {
             sr: [
                 'Academy radi od 1995. godine kao centar stranih jezika, sa kursevima engleskog, nemačkog i ruskog.',
@@ -422,8 +415,7 @@ export const languagesSchools: School[] = [
         minAge: 5,
         maxAge: null,
         ageLabel: '5+ godina',
-        imageWebp: nskrugWebp,
-        imageFallback: nskrugFallback,
+        image: nskrugFallbackImage,
         description: {
             sr: [
                 'U ponudi su strani jezici, podrška školskom gradivu, programiranje za decu i kreativno pisanje — u malim grupama ili individualno, uz pristup prilagođen uzrastu.',
@@ -545,8 +537,7 @@ export const languagesSchools: School[] = [
         minAge: 4,
         maxAge: null,
         ageLabel: '4+ godina',
-        imageWebp: scoolWebp,
-        imageFallback: scoolPng,
+        image: scoolImage,
         description: {
             sr: [
                 'Scool nudi engleski kroz Project-Based Learning, srpski za strance, podršku školskom gradivu i malu maturu, kao i časove klavira i solfeđa — uživo i online.',

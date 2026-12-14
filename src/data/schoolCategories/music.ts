@@ -1,8 +1,7 @@
-import andjeliJpg from '../../assets/images/schools/music/andjeli.jpg'
-import milicevicWebp from '../../assets/images/schools/music/milicevic.webp'
-import starcevicWebp from '../../assets/images/schools/music/starcevic.webp'
-import odgajanjeSaMuzikomWebp from '../../assets/images/schools/music/odgajanje-sa-muzikom.webp'
-import odgajanjeSaMuzikomPng from '../../assets/images/schools/music/odgajanje-sa-muzikom.png'
+import andjeliImage from '../../assets/images/schools/music/andjeli.jpg?school'
+import milicevicImage from '../../assets/images/schools/music/milicevic.webp?school'
+import odgajanjeSaMuzikomImage from '../../assets/images/schools/music/odgajanje-sa-muzikom.png?school'
+import starcevicImage from '../../assets/images/schools/music/starcevic.webp?school'
 
 import type { School } from './types'
 
@@ -20,8 +19,7 @@ export const musicSchools: School[] = [
         minAge: 0,
         maxAge: 6,
         ageLabel: '0–6 godina',
-        imageWebp: odgajanjeSaMuzikomWebp,
-        imageFallback: odgajanjeSaMuzikomPng,
+        image: odgajanjeSaMuzikomImage,
         description: {
             sr: [
                 'Odgajanje sa muzikom je program koji kroz muziku, igru i pokret podstiče razvoj i stvaranje pozitivnog odnosa prema muzici od najranijeg uzrasta.',
@@ -67,8 +65,7 @@ export const musicSchools: School[] = [
         minAge: 1,
         maxAge: null,
         ageLabel: '1+ godina',
-        imageWebp: andjeliJpg,
-        imageFallback: andjeliJpg,
+        image: andjeliImage,
         description: {
             sr: [
                 'U ponudi su časovi pevanja, solfeđa, klavira i violine, i razvoj govora kroz muzikoterapiju i likovnu terapiju.',
@@ -150,8 +147,7 @@ export const musicSchools: School[] = [
         minAge: 6,
         maxAge: null,
         ageLabel: '6+ godina',
-        imageWebp: milicevicWebp,
-        imageFallback: milicevicWebp,
+        image: milicevicImage,
         description: {
             sr: [
                 'Muzička škola Milićević namenjena je deci, tinejdžerima i odraslima koji žele da nauče da sviraju gitaru ili unaprede svoje postojeće znanje.',
@@ -199,8 +195,7 @@ export const musicSchools: School[] = [
         minAge: 5,
         maxAge: null,
         ageLabel: '5+ godina',
-        imageWebp: starcevicWebp,
-        imageFallback: starcevicWebp,
+        image: starcevicImage,
         description: {
             sr: [
                 'Škola gitare Starčević radi od 2016. Program je osmislio Nikola Starčević, gitarista i kompozitor, koji i vodi nastavu.',

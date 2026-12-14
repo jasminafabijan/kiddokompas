@@ -1,5 +1,4 @@
-import sportisimoWebp from '../../assets/images/schools/mini-sports/sportisimo.webp'
-import sportisimoJpg from '../../assets/images/schools/mini-sports/sportisimo.jpg'
+import sportisimoImage from '../../assets/images/schools/mini-sports/sportisimo.jpg?school'
 
 import type { School } from './types'
 
@@ -17,8 +16,7 @@ export const miniSportsSchools: School[] = [
         minAge: 2,
         maxAge: 3,
         ageLabel: '2–3 godine',
-        imageWebp: sportisimoWebp,
-        imageFallback: sportisimoJpg,
+        image: sportisimoImage,
         description: {
             sr: [
                 'Sportić je program namenjen najmlađima i njihovim prvim samostalnim treninzima.',

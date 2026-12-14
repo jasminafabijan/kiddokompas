@@ -34,6 +34,19 @@ export type SchoolAddress = {
     contact?: SchoolContact
 }
 
+/**
+ * Built from one original photo by vite-school-images.ts: WebP in several widths plus one JPEG fallback.
+ */
+export type SchoolImage = {
+    /** WebP files with their widths, for `<source srcSet>`. */
+    webpSrcSet: string
+    /** JPEG up to 1360 px wide: `<img src>`, Google Images and structured data. */
+    src: string
+    /** Size of the original photo. */
+    width: number
+    height: number
+}
+
 export type School = {
     id: string
     slug: string
@@ -53,8 +66,8 @@ export type School = {
     agesByCategory?: Partial<
         Record<string, { minAge: number; maxAge: number | null; ageLabel: string }>
     >
-    imageWebp: string
-    imageFallback: string
+    /** One photo per school: `import xImage from '../../assets/images/schools/…/x.jpg?school'`. */
+    image: SchoolImage
     description?: LocalizedParagraphs
     /** Optional override when the school is opened from a specific category. */
     descriptionsByCategory?: Partial<Record<string, LocalizedParagraphs>>

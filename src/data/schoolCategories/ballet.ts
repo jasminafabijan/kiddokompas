@@ -1,15 +1,9 @@
-import ntcBaletWebp from '../../assets/images/schools/ballet/ntc-balet.webp'
-import ntcBaletPng from '../../assets/images/schools/ballet/ntc-balet.png'
-import reveransWebp from '../../assets/images/schools/ballet/reverans.webp'
-import reveransJpg from '../../assets/images/schools/ballet/reverans.jpg'
-import pointeDanceWebp from '../../assets/images/schools/ballet/pointe-dance.webp'
-import pointeDancePng from '../../assets/images/schools/ballet/pointe-dance.png'
-import dobrilaNovkovWebp from '../../assets/images/schools/ballet/dobrila-novkov.webp'
-import dobrilaNovkovPng from '../../assets/images/schools/ballet/dobrila-novkov.png'
-import ludensWebp from '../../assets/images/schools/ballet/ludens.webp'
-import ludensJpg from '../../assets/images/schools/ballet/ludens.jpg'
-import baletskiStudioMWebp from '../../assets/images/schools/ballet/baletski-studio-m-beograd.webp'
-import baletskiStudioMPng from '../../assets/images/schools/ballet/baletski-studio-m-beograd.png'
+import baletskiStudioMImage from '../../assets/images/schools/ballet/baletski-studio-m-beograd.png?school'
+import dobrilaNovkovImage from '../../assets/images/schools/ballet/dobrila-novkov.png?school'
+import ludensImage from '../../assets/images/schools/ballet/ludens.jpg?school'
+import ntcBaletImage from '../../assets/images/schools/ballet/ntc-balet.png?school'
+import pointeDanceImage from '../../assets/images/schools/ballet/pointe-dance.png?school'
+import reveransImage from '../../assets/images/schools/ballet/reverans.jpg?school'
 
 import type { School } from './types'
 
@@ -45,8 +39,7 @@ const ntcBaletCityPage = {
     minAge: 3,
     maxAge: 9,
     ageLabel: '3–9 godina',
-    imageWebp: ntcBaletWebp,
-    imageFallback: ntcBaletPng,
+    image: ntcBaletImage,
     description: ntcBaletDescription,
     contact: ntcBaletContact,
 } satisfies Pick<
@@ -55,8 +48,7 @@ const ntcBaletCityPage = {
     | 'minAge'
     | 'maxAge'
     | 'ageLabel'
-    | 'imageWebp'
-    | 'imageFallback'
+    | 'image'
     | 'description'
     | 'contact'
 >
@@ -80,8 +72,7 @@ export const balletSchools: School[] = [
         minAge: 3,
         maxAge: null,
         ageLabel: '3+ godina',
-        imageWebp: dobrilaNovkovWebp,
-        imageFallback: dobrilaNovkovPng,
+        image: dobrilaNovkovImage,
         description: {
             sr: [
                 'Privatna baletska škola Dobrile Novkov „La Sylphide“ u Novom Sadu više od tri decenije nudi klasično baletsko obrazovanje.',
@@ -129,8 +120,7 @@ export const balletSchools: School[] = [
         minAge: 3,
         maxAge: 7,
         ageLabel: '3–7 godina',
-        imageWebp: reveransWebp,
-        imageFallback: reveransJpg,
+        image: reveransImage,
         description: {
             sr: [
                 'Baletski studio "Reverans" osnovan je 2017. godine i posluje u Novom Sadu i Kikindi.',
@@ -280,8 +270,7 @@ export const balletSchools: School[] = [
         minAge: 3,
         maxAge: null,
         ageLabel: '3+ godina',
-        imageWebp: pointeDanceWebp,
-        imageFallback: pointeDancePng,
+        image: pointeDanceImage,
         description: {
             sr: [
                 'Pointe Dance Serbia okuplja decu koja kroz ples razvijaju koordinaciju, muzikalnost i samopouzdanje u podržavajućem okruženju.',
@@ -323,8 +312,7 @@ export const balletSchools: School[] = [
         minAge: 3,
         maxAge: null,
         ageLabel: '3+ godina',
-        imageWebp: ludensWebp,
-        imageFallback: ludensJpg,
+        image: ludensImage,
         description: {
             sr: [
                 'Baletski studio Ludens osnovala je 1994. Mira Ruškuc, solistkinja baleta SNP-a u penziji, i od tada vodi klasičan program za decu i odrasle.',
@@ -370,8 +358,7 @@ export const balletSchools: School[] = [
         minAge: 3,
         maxAge: 12,
         ageLabel: '3–12 godina',
-        imageWebp: baletskiStudioMWebp,
-        imageFallback: baletskiStudioMPng,
+        image: baletskiStudioMImage,
         description: {
             sr: [
                 'Baletski studio M vodi baletske radionice za decu sa prethodnim iskustvom i za decu koja se tek upoznaju sa baletom.',

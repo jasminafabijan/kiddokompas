@@ -1,7 +1,5 @@
-import rollerSchoolWebp from '../../assets/images/schools/inline-skates/novi-sad-rollerschool.webp'
-import rollerSchoolPng from '../../assets/images/schools/inline-skates/novi-sad-rollerschool.png'
-import beogradRollerWebp from '../../assets/images/schools/inline-skates/beograd-rollerschool.webp'
-import beogradRollerPng from '../../assets/images/schools/inline-skates/beograd-rollerschool.png'
+import beogradRollerImage from '../../assets/images/schools/inline-skates/beograd-rollerschool.png?school'
+import rollerSchoolImage from '../../assets/images/schools/inline-skates/novi-sad-rollerschool.png?school'
 
 import type { School } from './types'
 
@@ -19,8 +17,7 @@ export const rollerSkatingSchools: School[] = [
         minAge: 4,
         maxAge: null,
         ageLabel: '4+ godina',
-        imageWebp: rollerSchoolWebp,
-        imageFallback: rollerSchoolPng,
+        image: rollerSchoolImage,
         description: {
             sr: [
                 'Novi Sad Roller School postoji od decembra 2023. godine. Školu je osnovao Aleksandar Babii, trener rolera.',
@@ -87,8 +84,7 @@ export const rollerSkatingSchools: School[] = [
         minAge: 4,
         maxAge: null,
         ageLabel: '4+ godina',
-        imageWebp: beogradRollerWebp,
-        imageFallback: beogradRollerPng,
+        image: beogradRollerImage,
         description: {
             sr: [
                 'Beograd Roller School organizuje treninge rolera za decu i odrasle, od početnika do onih koji već imaju iskustva u vožnji.',

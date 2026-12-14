@@ -1,5 +1,4 @@
-import youngEngineersWebp from '../../assets/images/schools/robotics/young-engineers.webp'
-import youngEngineersPng from '../../assets/images/schools/robotics/young-engineers.png'
+import youngEngineersImage from '../../assets/images/schools/robotics/young-engineers.png?school'
 
 import type { School } from './types'
 
@@ -17,8 +16,7 @@ export const roboticsSchools: School[] = [
         minAge: 6,
         maxAge: 11,
         ageLabel: '6–11 godina',
-        imageWebp: youngEngineersWebp,
-        imageFallback: youngEngineersPng,
+        image: youngEngineersImage,
         description: {
             sr: [
                 'Young Engineers nudi STEM programe Bricks Challenge i Galileo Technic — deo međunarodne franšize prisutne u više od 50 zemalja, sa preko 30.000 polaznika.',

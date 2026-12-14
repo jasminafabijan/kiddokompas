@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { schoolImages } from './vite-school-images'
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
@@ -164,5 +165,5 @@ export default stub`
 })
 
 export default defineConfig({
-  plugins: [react(), omitAnalyticsInDev(), adminSchoolIdsDevApi(), leafletSsrStub()],
+  plugins: [react(), schoolImages(), omitAnalyticsInDev(), adminSchoolIdsDevApi(), leafletSsrStub()],
 })
