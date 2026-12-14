@@ -43,7 +43,7 @@ if (!template.includes('<div id="root"></div>')) {
 const fileForPath = (urlPath) => (urlPath === '/' ? 'index.html' : `${urlPath.slice(1)}.html`)
 
 /** Template with this page's head and (optionally) its rendered body. */
-const buildDocument = ({ seo, alternates, body, structuredData = [] }) => {
+const buildDocument = ({ seo, alternates, body, structuredData = [], clientRender = false }) => {
   const headTags = []
 
   if (seo.canonical) {
@@ -78,7 +78,10 @@ const buildDocument = ({ seo, alternates, body, structuredData = [] }) => {
       `<meta name="description" content="${escapeHtml(seo.description)}" />`
     )
     .replace('</head>', `    ${headTags.join('\n    ')}\n</head>`)
-    .replace('<div id="root"></div>', `<div id="root">${body ?? ''}</div>`)
+    .replace(
+      '<div id="root"></div>',
+      `<div id="root"${clientRender ? ' data-client-render' : ''}>${body ?? ''}</div>`
+    )
 }
 
 const writeFile = (relativePath, contents) => {
@@ -121,9 +124,16 @@ for (const urlPath of SHELL_PATHS) {
   writeFile(fileForPath(urlPath), buildDocument({ seo: resolvePageSeo(urlPath) }))
 }
 
+// 404.html is served for any unknown URL, so its HTML (rendered for one placeholder path) never matches what
+// the app renders for the real URL (language link, "school not found" vs "page not found"). It is shown at once
+// and then replaced by a client render instead of being hydrated.
 writeFile(
   '404.html',
-  buildDocument({ seo: resolvePageSeo(NOT_FOUND_RENDER_PATH), body: await render(NOT_FOUND_RENDER_PATH) })
+  buildDocument({
+    seo: resolvePageSeo(NOT_FOUND_RENDER_PATH),
+    body: await render(NOT_FOUND_RENDER_PATH),
+    clientRender: true,
+  })
 )
 
 const sitemapUrls = routes.flatMap((route) =>

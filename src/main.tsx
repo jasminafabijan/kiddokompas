@@ -30,8 +30,9 @@ const app = (
 )
 
 // Prerendered pages are hydrated. A query string (filters, ?grad=…, utm_…) can change what the page shows,
-// so then the static HTML is replaced by a fresh render instead of being hydrated.
-if (rootElement.hasChildNodes() && !window.location.search) {
+// so then the static HTML is replaced by a fresh render instead of being hydrated. 404.html is marked
+// `data-client-render`: it is served for many URLs, so it is never hydrated either.
+if (rootElement.hasChildNodes() && !window.location.search && !rootElement.hasAttribute('data-client-render')) {
   ReactDOM.hydrateRoot(rootElement, app)
 } else {
   rootElement.textContent = ''
