@@ -584,4 +584,22 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     categorySlugs: ['volleyball'],
     website: 'https://www.instagram.com/okmladostnovisad/',
   },
+  {
+    id: 'united-subotica',
+    name: 'Fudbalska akademija „United” Subotica',
+    categorySlugs: ['football'],
+    website: 'https://www.facebook.com/united.subotica/',
+  },
+  {
+    id: 'ok-respekt',
+    name: 'Odbojkaški klub „Respekt”',
+    categorySlugs: ['volleyball'],
+    website: 'https://www.facebook.com/stojisic.velibor/',
+  },
+  {
+    id: 'kud-svetozar-markovic',
+    name: 'KUD „Svetozar Marković” Novi Sad',
+    categorySlugs: ['folklore'],
+    website: 'https://www.facebook.com/kudsvetozarmarkovic/',
+  },
 ]
