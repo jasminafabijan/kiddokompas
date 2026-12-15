@@ -6,7 +6,14 @@ import {
 } from '../data/categories'
 import { toMetaDescription } from '../seo/metaDescription'
 import { getCityByName, getCityBySlug, type City } from '../data/cities'
-import { getCategoryCitySchools, getCitySchools, getSchoolBySlug, getSchoolName } from '../data/schools'
+import {
+  getCategoryCitySchools,
+  getCitySchools,
+  getListedSchools,
+  getSchoolBySlug,
+  getSchoolName,
+  type School,
+} from '../data/schools'
 import { categoryCityDescription, categoryCityPageTitle } from '../seo/categoryCityText'
 import { cityHeading, citySubtitle } from '../seo/cityText'
 import { getLangFromPath } from './helpers'
@@ -46,6 +53,31 @@ export type PageSeo = {
   canonical: string | null
 }
 
+/**
+ * School name for the `<title>`, made unique where several pages would share it:
+ * - a city branch of a brand gets its city ("Tinker Labs Niš"); the brand overview keeps the plain name;
+ * - other schools that share a name with another listed school get their activity ("Sportisimo: Atletika").
+ * The page itself (h1) keeps the plain name.
+ */
+const schoolTitleName = (school: School, lang: Lang, categoryId?: string) => {
+  const name = getSchoolName(school, lang, categoryId)
+
+  if (school.brandOverview) {
+    return name
+  }
+
+  if (school.brandSchoolId) {
+    return name.includes(school.city) ? name : `${name} ${school.city}`
+  }
+
+  const sharesName = getListedSchools().some(
+    (other) => other.id !== school.id && getSchoolName(other, lang) === getSchoolName(school, lang)
+  )
+  const category = getCategoryBySlug(categoryId ?? school.categorySlugs[0] ?? '')
+
+  return sharesName && category ? `${name}: ${getCategoryName(category, lang)}` : name
+}
+
 type ResolvedSeo = Omit<PageSeo, 'lang' | 'description'> & { description?: string }
 
 /**
@@ -78,12 +110,17 @@ export const resolvePageSeo = (rawPathname: string, search = ''): PageSeo => {
   if (isPage(pathname, 'map')) {
     return {
       title: pageTitle(t('map.title')),
+      description: t('seo.mapDescription'),
       canonical: params.toString() ? null : PAGE_PATHS.map[lang],
     }
   }
 
   if (isPage(pathname, 'about')) {
-    return { title: pageTitle(t('nav.about')), canonical: PAGE_PATHS.about[lang] }
+    return {
+      title: pageTitle(t('nav.about')),
+      description: toMetaDescription(t('about.p1')),
+      canonical: PAGE_PATHS.about[lang],
+    }
   }
 
   if (isPage(pathname, 'contact')) {
@@ -95,7 +132,12 @@ export const resolvePageSeo = (rawPathname: string, search = ''): PageSeo => {
   }
 
   if (isPage(pathname, 'privacy')) {
-    return { title: pageTitle(t('footer.privacy')), canonical: PAGE_PATHS.privacy[lang] }
+    return {
+      title: pageTitle(t('footer.privacy')),
+      // First sentence only: the next one names the site owner and is cut off mid-way.
+      description: toMetaDescription(`${t('privacy.intro').split('. ')[0]}.`),
+      canonical: PAGE_PATHS.privacy[lang],
+    }
   }
 
   const citySlug = matchCitySlug(pathname)
@@ -170,7 +212,7 @@ export const resolvePageSeo = (rawPathname: string, search = ''): PageSeo => {
     const intro = school.description?.[lang]?.find((paragraph) => paragraph.trim().length > 0)
 
     return {
-      title: pageTitle(getSchoolName(school, lang, activeCategory)),
+      title: pageTitle(schoolTitleName(school, lang, activeCategory)),
       description: intro ? toMetaDescription(intro) : undefined,
       canonical: schoolPath(lang, school.slug),
     }

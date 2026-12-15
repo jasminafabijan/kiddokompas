@@ -466,6 +466,10 @@ export const translations = {
   },
   seo: {
     homeTitle: { sr: 'KiddoKompas — Aktivnosti za decu', en: 'KiddoKompas — Kids’ activities' },
+    mapDescription: {
+      sr: 'Mapa aktivnosti za decu: pogledajte škole, klubove i radionice na mapi i pronađite aktivnost u svom kraju.',
+      en: 'Kids’ activities map: see schools, clubs and workshops on the map and find an activity near you.',
+    },
     homeDescription: {
       sr: 'KiddoKompas pomaže roditeljima da brže pronađu aktivnosti za decu u svom gradu — škole, klubove i radionice po uzrastu, lokaciji i interesovanjima.',
       en: 'KiddoKompas helps parents quickly find kids’ activities in their city — schools, clubs and workshops by age, location and interests.',
