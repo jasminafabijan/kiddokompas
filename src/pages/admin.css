@@ -143,6 +143,10 @@
     box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0b1a3b;
 }
 
+.admin-filter-search {
+    min-width: 16rem;
+}
+
 .admin-table-wrap {
     max-width: 80rem;
     margin: 0 auto;
@@ -219,6 +223,12 @@
     font-weight: 500;
     color: #0b1a3b;
     text-decoration: none;
+}
+
+.admin-table-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
 }
 
 .admin-table-phones {

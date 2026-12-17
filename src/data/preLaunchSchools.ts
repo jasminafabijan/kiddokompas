@@ -2,7 +2,7 @@ export type PreLaunchSchool = {
   id: string
   name: string
   categorySlugs: string[]
-  website?: string
+  website?: string | string[]
   email?: string
   phone?: string | string[]
 }
@@ -601,5 +601,62 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     name: 'KUD „Svetozar Marković” Novi Sad',
     categorySlugs: ['folklore'],
     website: 'https://www.facebook.com/kudsvetozarmarkovic/',
+  },
+  {
+    id: 'skola-tenisa-zoran-necak',
+    name: 'Škola tenisa Zoran Nećak',
+    categorySlugs: ['tennis'],
+    website: 'https://www.instagram.com/zorannecak/',
+  },
+  {
+    id: 'skola-fudbala-meridiana',
+    name: 'Škola fudbala Meridiana',
+    categorySlugs: ['football'],
+    website: [
+      'https://www.facebook.com/p/Škola-fudbala-Meridiana-61559076541167/',
+      'https://www.instagram.com/skola_fudbalameridiana/',
+    ],
+  },
+  {
+    id: 'fk-fruskogorac',
+    name: 'Fudbalski klub „Fruškogorac”',
+    categorySlugs: ['football'],
+    website: 'https://www.instagram.com/fk_fruskogorac/',
+  },
+  {
+    id: 'ok-proleter',
+    name: 'Odbojkaški klub „Proleter” Zrenjanin',
+    categorySlugs: ['volleyball'],
+    website: 'https://www.facebook.com/okproleter/',
+  },
+  {
+    id: 'akud-sonja-marinkovic',
+    name: 'AKUD „Sonja Marinković” Novi Sad',
+    categorySlugs: ['folklore'],
+    website: 'https://www.instagram.com/akudunssonja/',
+  },
+  {
+    id: 'skola-fudbala-primera',
+    name: 'Škola fudbala Primera',
+    categorySlugs: ['football'],
+    website: 'https://www.facebook.com/p/Škola-fudbala-Primera-100086634496369/',
+  },
+  {
+    id: 'skola-atletike',
+    name: 'Škola atletike',
+    categorySlugs: ['athletics'],
+    website: 'https://www.facebook.com/skolaatletike/',
+  },
+  {
+    id: 'centar-muzika',
+    name: 'Centar za muzičko obrazovanje „Muzika”',
+    categorySlugs: ['music'],
+    website: 'https://www.facebook.com/casovimuzikenovisad/',
+  },
+  {
+    id: 'kamerton',
+    name: 'Kamerton',
+    categorySlugs: ['music'],
+    website: 'https://www.instagram.com/kamerton.rs/',
   },
 ]

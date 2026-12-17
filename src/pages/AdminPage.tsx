@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getCategoryNameBySlug } from '../data/categories'
+import { stripSerbianDiacritics } from '../data/districts'
 import { preLaunchSchools } from '../data/preLaunchSchools'
 import type { PreLaunchSchool } from '../data/preLaunchSchools'
 import { rejectedSchools } from '../data/rejectedSchools'
@@ -106,6 +107,19 @@ const sortRejectedSchools = (list: RejectedSchool[]) =>
     return a.name.localeCompare(b.name, 'sr')
   })
 
+const normalizeAdminSearch = (value: string) =>
+  stripSerbianDiacritics(value).toLocaleLowerCase('sr').replace(/\s+/g, '')
+
+const matchesAdminSearch = (query: string, parts: Array<string | undefined>) => {
+  const needle = normalizeAdminSearch(query)
+
+  if (!needle) {
+    return true
+  }
+
+  return parts.some((part) => part != null && normalizeAdminSearch(part).includes(needle))
+}
+
 const sportOptionsFromSlugs = (slugs: string[]) =>
   [...new Set(slugs)]
     .map((slug) => ({ slug, name: getCategoryNameBySlug(slug, 'sr') }))
@@ -113,15 +127,21 @@ const sportOptionsFromSlugs = (slugs: string[]) =>
 
 const displayWebsite = (website: string) => website.replace(/^https?:\/\/(www\.)?/, '')
 
-const AdminWebsiteCell = ({ website }: { website?: string }) => {
-  if (!website) {
+const AdminWebsiteCell = ({ website }: { website?: string | string[] }) => {
+  const links = (Array.isArray(website) ? website : website ? [website] : []).filter(Boolean)
+
+  if (links.length === 0) {
     return <span className="admin-table-empty">—</span>
   }
 
   return (
-    <a href={website} className="admin-table-link" target="_blank" rel="noreferrer">
-      {displayWebsite(website)}
-    </a>
+    <span className="admin-table-links">
+      {links.map((link) => (
+        <a key={link} href={link} className="admin-table-link" target="_blank" rel="noreferrer">
+          {displayWebsite(link)}
+        </a>
+      ))}
+    </span>
   )
 }
 
@@ -191,6 +211,7 @@ const AdminCheckboxes = ({
 const AdminPage = () => {
   const [tab, setTab] = useState<AdminTab>('catalog')
   const [sportFilter, setSportFilter] = useState('')
+  const [query, setQuery] = useState('')
   const [catalogSort, setCatalogSort] = useState<CatalogSort>('newest')
   const [contacted, setContacted] = useState<Record<string, boolean>>(loadContactedFlags)
   const [secondContact, setSecondContact] = useState<Record<string, boolean>>(loadSecondContactFlags)
@@ -232,32 +253,54 @@ const AdminPage = () => {
       : rejectedSportOptions
 
   const catalogRows = useMemo(() => {
-    const listed = schools.filter((school) => !school.brandSchoolId)
-    const filtered =
-      sportFilter === ''
-        ? listed
-        : listed.filter((school) => school.categorySlugs.includes(sportFilter))
+    const listed = schools.filter(
+      (school) =>
+        !school.brandSchoolId &&
+        (sportFilter === '' || school.categorySlugs.includes(sportFilter)) &&
+        matchesAdminSearch(query, [
+          getSchoolNameSr(school),
+          school.name.en,
+          formatSchoolCategoryNames(school),
+          getSchoolWebsite(school),
+          getSchoolEmail(school),
+          ...collectSchoolPhones(school),
+        ])
+    )
 
-    return sortAdminSchools(filtered, catalogSort)
-  }, [sportFilter, catalogSort])
+    return sortAdminSchools(listed, catalogSort)
+  }, [sportFilter, catalogSort, query])
 
   const prelaunchRows = useMemo(() => {
-    const filtered =
-      sportFilter === ''
-        ? preLaunchSchools
-        : preLaunchSchools.filter((school) => school.categorySlugs.includes(sportFilter))
+    const filtered = preLaunchSchools.filter(
+      (school) =>
+        (sportFilter === '' || school.categorySlugs.includes(sportFilter)) &&
+        matchesAdminSearch(query, [
+          school.name,
+          formatCategorySlugs(school.categorySlugs),
+          ...(Array.isArray(school.website) ? school.website : [school.website]),
+          school.email,
+          ...getContactPhones(school.phone),
+        ])
+    )
 
     return sortPreLaunchSchools(filtered)
-  }, [sportFilter])
+  }, [sportFilter, query])
 
   const rejectedRows = useMemo(() => {
-    const filtered =
-      sportFilter === ''
-        ? rejectedSchools
-        : rejectedSchools.filter((school) => school.categorySlug === sportFilter)
+    const filtered = rejectedSchools.filter(
+      (school) =>
+        (sportFilter === '' || school.categorySlug === sportFilter) &&
+        matchesAdminSearch(query, [
+          school.name,
+          getCategoryNameBySlug(school.categorySlug, 'sr'),
+          school.website,
+          school.email,
+          school.phone,
+        ])
+    )
 
     return sortRejectedSchools(filtered)
-  }, [sportFilter])
+  }, [sportFilter, query])
 
   const contactedCount = catalogRows.filter((school) => contacted[school.id]).length
   const verifiedCount = catalogRows.filter((school) => verified[school.id]).length
@@ -268,6 +311,10 @@ const AdminPage = () => {
       : rejectedRows.length
 
   const emptyState = (() => {
+    if (query.trim()) {
+      return 'Nema rezultata za tu reč.'
+    }
+
     if (isCatalog) {
       return 'Nema škola za izabrani sport.'
     }
@@ -343,6 +390,16 @@ const AdminPage = () => {
       </div>
 
       <div className="admin-page-toolbar">
+        <label className="admin-filter">
+          <input
+            className="admin-filter-select admin-filter-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Pretraži..."
+            aria-label="Pretraga"
+          />
+        </label>
         <label className="admin-filter">
           <select
             className="admin-filter-select"
