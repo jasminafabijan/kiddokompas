@@ -1,4 +1,5 @@
 import nsTimImage from '../../assets/images/schools/volleyball/ns-tim.jpg?school'
+import okMladostNsImage from '../../assets/images/schools/volleyball/ok-mladost-ns.webp?school'
 import okVojvodinaImage from '../../assets/images/schools/volleyball/ok-vojvodina.jpg?school'
 import zokNoviSadImage from '../../assets/images/schools/volleyball/zok-novi-sad.jpg?school'
 
@@ -154,6 +155,67 @@ export const volleyballSchools: School[] = [
             email: 'zoknovisad@yahoo.com',
             website: 'https://zoknovisad.org.rs/',
             instagram: 'https://www.instagram.com/zoknovisad/',
+        },
+    },
+    {
+        id: 'ok-mladost-novi-sad',
+        slug: 'ok-mladost-novi-sad',
+        name: {
+            sr: 'Odbojkaški klub „Mladost” Novi Sad',
+            en: 'Mladost Novi Sad Volleyball Club',
+        },
+        categorySlugs: ['volleyball'],
+        city: 'Novi Sad',
+        district: 'Klisa',
+        minAge: 7,
+        maxAge: 14,
+        ageLabel: '7–14 godina',
+        image: okMladostNsImage,
+        description: {
+            sr: [
+                'Odbojkaški klub Mladost Novi Sad osnovan je 2009. godine, na inicijativu glavnog trenera Borislava Vajagića.',
+                'Kroz odbojku deca razvijaju sportski duh, disciplinu, timski rad, samopouzdanje i ljubav prema sportu.',
+                'Treninzi se odvijaju uz stručan rad iskusnih trenera, u grupama i terminima koji omogućavaju deci da usklade sportske i školske obaveze.',
+                'Pored osnovnih odbojkaških veština, članovi nastupaju na takmičenjima. Mlađe selekcije igraju u gradskim ligama, a prva ekipa u Prvoj vojvođanskoj ligi.',
+            ],
+            en: [
+                'Volleyball club Mladost Novi Sad was founded in 2009 on the initiative of head coach Borislav Vajagić.',
+                'Through volleyball, children develop a sporting spirit, discipline, teamwork, confidence and a love of sport.',
+                'Experienced coaches lead training, in groups and time slots that let children balance sport and school.',
+                'Along with basic volleyball skills, members compete. Younger selections play in city leagues, and the first team plays in the First Vojvodina League.',
+            ],
+        },
+        addresses: [
+            {
+                street: 'OŠ „Dušan Radović”, Velebitska bb',
+                city: 'Novi Sad',
+                district: 'Klisa',
+                lat: 45.2957958,
+                lng: 19.8260973,
+                mapsUrl: 'https://www.google.com/maps?cid=1893689309335666334',
+            },
+            {
+                street: 'Srednja mašinska škola, Bulevar kralja Petra I 38',
+                city: 'Novi Sad',
+                district: 'Banatić',
+                lat: 45.2600074,
+                lng: 19.8282574,
+                mapsUrl: 'https://www.google.com/maps?cid=2692201951014810688',
+            },
+            {
+                street: 'OŠ „Prva vojvođanska brigada”, Seljačkih buna 51a',
+                city: 'Novi Sad',
+                district: 'Novo naselje',
+                lat: 45.2539015,
+                lng: 19.7978639,
+                mapsUrl: 'https://www.google.com/maps?cid=13761690802352322257',
+            },
+        ],
+        contact: {
+            phone: '064 615 80 80',
+            email: 'borislavvajagic@gmail.com',
+            facebook: 'https://www.facebook.com/okmladostnovisad/',
+            instagram: 'https://www.instagram.com/okmladostnovisad/',
         },
     },
 ]

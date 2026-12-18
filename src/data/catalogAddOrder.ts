@@ -73,4 +73,5 @@ export const CATALOG_ADD_ORDER = [
   'skola-gitare-starcevic',
   'klub-realnog-aikida-spens',
   'baletski-studio-m-beograd',
+  'ok-mladost-novi-sad',
 ] as const

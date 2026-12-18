@@ -46,6 +46,8 @@ const STREET_LABELS: Record<string, string> = {
     'Sports Center MarUK (BINS), Novosadskog sajma 37',
   'OŠ „Prva vojvođanska brigada”, Seljačkih buna 51a':
     'Primary School “Prva vojvođanska brigada”, Seljačkih buna 51a',
+  'Srednja mašinska škola, Bulevar kralja Petra I 38':
+    'Mechanical High School, Bulevar kralja Petra I 38',
   'OŠ „Miloš Crnjanski”, Anđe Ranković 2':
     'Primary School “Miloš Crnjanski”, Anđe Ranković 2',
   'OŠ „Dušan Radović”, Velebitska bb':
@@ -98,7 +100,7 @@ const STREET_LABELS: Record<string, string> = {
 }
 
 const SERBIAN_VENUE_PHRASE =
-  /sala u dvorištu|OŠ |Fakultet sporta|Sala na |Fudbalski centar|Sportski centar|Mesna zajednica|Bazeni |Tehnička škola|Kod autoputa|igralište|TC /i
+  /sala u dvorištu|OŠ |Srednja |Fakultet sporta|Sala na |Fudbalski centar|Sportski centar|Mesna zajednica|Bazeni |Tehnička škola|Kod autoputa|igralište|TC /i
 
 export const getStreetName = (street: string, lang: Lang): string => {
   if (lang !== 'en') {

@@ -51,6 +51,7 @@ export const VERIFIED_SCHOOL_IDS = new Set<string>([
   'ntc-nauka-pancevo',
   'ntc-nauka-velika-plana',
   'odgajanje-sa-muzikom',
+  'ok-mladost-novi-sad',
   'ok-vojvodina-akademija',
   'partizan-2-plesni-klub',
   'partizan-2-razvojna-gimnastika',

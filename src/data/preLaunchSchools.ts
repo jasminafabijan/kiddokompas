@@ -579,12 +579,6 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     website: 'https://www.facebook.com/p/Baletski-studioSara-Pavlovski-100034752146082/',
   },
   {
-    id: 'ok-mladost-novi-sad',
-    name: 'Odbojkaški klub „Mladost” Novi Sad',
-    categorySlugs: ['volleyball'],
-    website: 'https://www.instagram.com/okmladostnovisad/',
-  },
-  {
     id: 'united-subotica',
     name: 'Fudbalska akademija „United” Subotica',
     categorySlugs: ['football'],
@@ -658,5 +652,23 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     name: 'Kamerton',
     categorySlugs: ['music'],
     website: 'https://www.instagram.com/kamerton.rs/',
+  },
+  {
+    id: 'teatar-titanija',
+    name: 'Teatar Titanija',
+    categorySlugs: ['acting'],
+    website: 'https://www.instagram.com/teatar_titanija/',
+  },
+  {
+    id: 'bushido-kids',
+    name: 'Školica sporta Bushido Kids',
+    categorySlugs: ['kids-sports'],
+    website: 'https://www.instagram.com/bushido_kids/',
+  },
+  {
+    id: 'pk-aligator',
+    name: 'Plivački klub „Aligator”',
+    categorySlugs: ['swimming'],
+    website: 'https://www.instagram.com/pkaligator/',
   },
 ]
