@@ -74,4 +74,7 @@ export const CATALOG_ADD_ORDER = [
   'klub-realnog-aikida-spens',
   'baletski-studio-m-beograd',
   'ok-mladost-novi-sad',
+  'bushido-kids',
+  'bushido-kids-beograd',
+  'bushido-kids-pancevo',
 ] as const

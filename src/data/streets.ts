@@ -97,10 +97,16 @@ const STREET_LABELS: Record<string, string> = {
   'Muzički studio, Kestenova 6': 'Music Studio, Kestenova 6',
   'OŠ „Milan Rakić”, Vojvođanska 62':
     'Primary School “Milan Rakić”, Vojvođanska 62',
+  'Trening centar „Bushido”, Gandijeva 106b':
+    'Training Center “Bushido”, Gandijeva 106b',
+  'SC „11. April”, Autoput za Zagreb 2':
+    'SC “11. April”, Autoput za Zagreb 2',
+  'Gradski bazen Pančevo, Radivoja Koraća bb':
+    'Pančevo City Pool, Radivoja Koraća bb',
 }
 
 const SERBIAN_VENUE_PHRASE =
-  /sala u dvorištu|OŠ |Srednja |Fakultet sporta|Sala na |Fudbalski centar|Sportski centar|Mesna zajednica|Bazeni |Tehnička škola|Kod autoputa|igralište|TC /i
+  /sala u dvorištu|OŠ |Srednja |Fakultet sporta|Sala na |Fudbalski centar|Sportski centar|Trening centar|Gradski bazen|Mesna zajednica|Bazeni |Tehnička škola|Kod autoputa|igralište|TC /i
 
 export const getStreetName = (street: string, lang: Lang): string => {
   if (lang !== 'en') {

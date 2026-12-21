@@ -40,11 +40,17 @@ export const expandLocationsForSelectedActivities = (
   }
 
   return locations.flatMap((location) => {
-    const categories = location.school.categorySlugs.filter((slug) =>
-      selectedActivities.includes(slug)
+    const categories = location.school.categorySlugs.filter(
+      (slug) =>
+        selectedActivities.includes(slug) &&
+        (!location.address.categorySlugs || location.address.categorySlugs.includes(slug))
     )
 
-    if (categories.length <= 1) {
+    if (categories.length === 0) {
+      return []
+    }
+
+    if (categories.length === 1) {
       return [{ ...location, pinCategory: categories[0] }]
     }
 

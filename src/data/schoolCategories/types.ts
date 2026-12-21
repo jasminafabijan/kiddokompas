@@ -32,6 +32,8 @@ export type SchoolAddress = {
     areaLabel?: LocalizedText
     /** Per-venue phone, email, website and socials. */
     contact?: SchoolContact
+    /** When set, this hall is shown only for these categories. */
+    categorySlugs?: string[]
 }
 
 /**
@@ -73,6 +75,8 @@ export type School = {
     descriptionsByCategory?: Partial<Record<string, LocalizedParagraphs>>
     /** Optional website override when opened from a specific category. */
     websitesByCategory?: Partial<Record<string, string>>
+    /** Contact override when the school is opened from a specific category. */
+    contactsByCategory?: Partial<Record<string, SchoolContact>>
     addresses?: SchoolAddress[]
     contact?: SchoolContact
     /** Brand landing page: shown when no city is selected; omitted from the map. */

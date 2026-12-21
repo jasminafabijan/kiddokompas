@@ -660,15 +660,27 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     website: 'https://www.instagram.com/teatar_titanija/',
   },
   {
-    id: 'bushido-kids',
-    name: 'Školica sporta Bushido Kids',
-    categorySlugs: ['kids-sports'],
-    website: 'https://www.instagram.com/bushido_kids/',
-  },
-  {
     id: 'pk-aligator',
     name: 'Plivački klub „Aligator”',
     categorySlugs: ['swimming'],
     website: 'https://www.instagram.com/pkaligator/',
+  },
+  {
+    id: 'ns-stars',
+    name: 'Hokej klub „NS Stars”',
+    categorySlugs: ['ice-hockey'],
+    website: 'https://www.facebook.com/nsstarshockey/',
+  },
+  {
+    id: 'aksel',
+    name: 'Sportsko udruženje „Aksel”',
+    categorySlugs: ['figure-skating'],
+    website: 'https://www.instagram.com/aksel.ns/',
+  },
+  {
+    id: 'heart-dance-team',
+    name: 'Plesni klub „Heart Dance Team”',
+    categorySlugs: ['ballet', 'jazz-ballet'],
+    website: 'https://www.facebook.com/heartdanceteam/',
   },
 ]

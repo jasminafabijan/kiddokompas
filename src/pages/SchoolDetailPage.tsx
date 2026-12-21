@@ -232,17 +232,30 @@ const SchoolDetailPage = () => {
     )
   }
 
+  const categoryContact = activeCategorySlug
+    ? school.contactsByCategory?.[activeCategorySlug]
+    : undefined
   const contactForCategory = {
     ...school.contact,
+    ...categoryContact,
     website:
       (activeCategorySlug && school.websitesByCategory?.[activeCategorySlug]) ||
+      categoryContact?.website ||
       school.contact?.website,
   }
   const contactLinks = buildContactLinks(contactForCategory)
-  const showLocationPicker = usesLocationPicker(school.addresses)
-  const mapAddresses =
-    school.addresses?.filter((address) => address.lat != null && address.lng != null) ?? []
-  const showSimpleLocations = Boolean(school.addresses?.length || mapAddresses.length > 0)
+  const visibleAddresses =
+    school.addresses?.filter(
+      (address) =>
+        !activeCategorySlug ||
+        !address.categorySlugs ||
+        address.categorySlugs.includes(activeCategorySlug)
+    ) ?? []
+  const showLocationPicker = !categoryContact && usesLocationPicker(visibleAddresses)
+  const mapAddresses = visibleAddresses.filter(
+    (address) => address.lat != null && address.lng != null
+  )
+  const showSimpleLocations = Boolean(visibleAddresses.length || mapAddresses.length > 0)
   const descriptionSource =
     (activeCategorySlug && school.descriptionsByCategory?.[activeCategorySlug]) || school.description
   const descriptionParagraphs = descriptionSource
@@ -375,14 +388,14 @@ const SchoolDetailPage = () => {
             </div>
 
             <aside className="school-detail-sidebar">
-              {showLocationPicker && school.addresses ? (
+              {showLocationPicker && visibleAddresses.length > 0 ? (
                 <section className="school-detail-section" aria-labelledby="school-contact">
                   <h2 id="school-contact" className="school-detail-section-title">
                     {t('school.contact')}
                   </h2>
                   <SchoolLocations
                     key={`${school.id}-${locationIndex ?? 'none'}`}
-                    addresses={school.addresses}
+                    addresses={visibleAddresses}
                     initialSelectedIndex={locationIndex}
                   />
                 </section>
@@ -398,13 +411,13 @@ const SchoolDetailPage = () => {
               {showSimpleLocations ? (
                 <section className="school-detail-section" aria-labelledby="school-location">
                   <h2 id="school-location" className="school-detail-section-title">
-                    {(school.addresses?.length ?? 0) > 1
+                    {visibleAddresses.length > 1
                       ? t('school.locations')
                       : t('school.location')}
                   </h2>
-                  {school.addresses && school.addresses.length > 0 && (
+                  {visibleAddresses.length > 0 && (
                     <div className="school-detail-contact mb-4">
-                      {school.addresses.map((address) => {
+                      {visibleAddresses.map((address) => {
                         const label = formatSchoolAddress(address, lang)
 
                         if (address.schoolSlug) {

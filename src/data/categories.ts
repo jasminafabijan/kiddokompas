@@ -175,6 +175,21 @@ export const categories: Category[] = [
     },
   },
   {
+    id: 'ice-hockey',
+    name: { sr: 'Hokej na ledu', en: 'Ice hockey' },
+    slug: 'ice-hockey',
+    slugs: { sr: 'hokej-na-ledu', en: 'ice-hockey' },
+    subtitle: { sr: 'Hokejaški klubovi', en: 'Ice hockey clubs' },
+    unit: 'club',
+  },
+  {
+    id: 'figure-skating',
+    name: { sr: 'Umetničko klizanje', en: 'Figure skating' },
+    slug: 'figure-skating',
+    slugs: { sr: 'umetnicko-klizanje', en: 'figure-skating' },
+    subtitle: { sr: 'Škole umetničkog klizanja', en: 'Figure skating schools' },
+  },
+  {
     id: 'karate',
     name: { sr: 'Karate', en: 'Karate' },
     slug: 'karate',

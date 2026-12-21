@@ -1,8 +1,105 @@
+import bushidoKidsImage from '../../assets/images/schools/kids-sports/bushido-kids.webp?school'
 import sportisimoImage from '../../assets/images/schools/athletics/sportisimo.jpg?school'
 import sportskaDruzinaImage from '../../assets/images/schools/kids-sports/sportska-druzina.webp?school'
 import zverkoImage from '../../assets/images/schools/kids-sports/zverko.png?school'
 
 import type { School } from './types'
+
+const bushidoKidsDescription = {
+    sr: [
+        'Školica sporta Bushido Kids razvija motoriku i koordinaciju kroz igru. Program obuhvata bazične sportove, osnove sportova sa loptom, ritmiku, ples i korektivnu gimnastiku.',
+        'Prednost programa je svestranost: dete dobija širinu pokreta, umesto ranog usmeravanja u jednu sportsku disciplinu. U radu je zastupljen metod igre.',
+        'Škola plivanja prima neplivače, poluplivače i plivače. Radi se na učenju i usavršavanju tehnike sva četiri stila: kraul, prsno, leđno i delfin.',
+        'Obuku plivanja vode profesori fizičkog vaspitanja i treneri sa dugogodišnjim iskustvom u plivačkim klubovima. Godišnji ciklus traje od septembra do juna.',
+    ],
+    en: [
+        'Bushido Kids develops motor skills and coordination through play. The program covers basic sports, the basics of ball sports, rhythm, dance and corrective gymnastics.',
+        'The advantage of the program is versatility: a child gains a wide range of movement, instead of an early focus on one sport. The work uses play.',
+        'The swimming school takes non-swimmers, partial swimmers and swimmers. Children learn and improve technique in all four strokes: crawl, breaststroke, backstroke and butterfly.',
+        'Swimming is taught by physical education teachers and coaches with many years of experience in swimming clubs. The yearly cycle runs from September to June.',
+    ],
+}
+
+const bushidoKidsContact = {
+    phone: ['069 405 76 08', '069 229 78 85', '063 779 92 45'],
+    email: 'bushido.educentar@gmail.com',
+    website: 'https://www.bushidokids.rs/',
+    facebook: 'https://www.facebook.com/bushidokids/',
+    instagram: 'https://www.instagram.com/bushido_kids/',
+}
+
+const bushidoKidsVenueContact = (phone: string | string[]) => ({
+    ...bushidoKidsContact,
+    phone,
+})
+
+const bushidoKidsPage = {
+    categorySlugs: ['kids-sports', 'swimming'],
+    minAge: 2,
+    maxAge: 12,
+    ageLabel: '2–12 godina',
+    agesByCategory: {
+        'kids-sports': { minAge: 2, maxAge: 10, ageLabel: '2–10 godina' },
+        swimming: { minAge: 4, maxAge: 12, ageLabel: '4–12 godina' },
+    },
+    image: bushidoKidsImage,
+    description: bushidoKidsDescription,
+    descriptionsByCategory: {
+        'kids-sports': {
+            sr: [
+                'Školica sporta Bushido Kids razvija motoriku i koordinaciju kroz igru. Program obuhvata bazične sportove, osnove sportova sa loptom, ritmiku, ples i korektivnu gimnastiku.',
+                'Časovi su usmereni na razvoj motorike i koordinacije, a aktivnosti su prilagođene sposobnostima dece.',
+                'Prednost programa je svestranost: dete dobija širinu pokreta, umesto ranog usmeravanja u jednu sportsku disciplinu.',
+                'Godišnji ciklus traje od septembra do juna.',
+            ],
+            en: [
+                'Bushido Kids develops motor skills and coordination through play. The program covers basic sports, the basics of ball sports, rhythm, dance and corrective gymnastics.',
+                'Classes focus on motor skills and coordination, and activities are adapted to each child’s abilities.',
+                'The advantage of the program is versatility: a child gains a wide range of movement, instead of an early focus on one sport.',
+                'The yearly cycle runs from September to June.',
+            ],
+        },
+        swimming: {
+            sr: [
+                'Škola plivanja prima neplivače, poluplivače i plivače. Radi se na učenju i usavršavanju tehnike sva četiri stila: kraul, prsno, leđno i delfin.',
+                'Obuku vode profesori fizičkog vaspitanja i treneri sa dugogodišnjim iskustvom u plivačkim klubovima.',
+                'Obuka traje od septembra do juna.',
+            ],
+            en: [
+                'The swimming school takes non-swimmers, partial swimmers and swimmers. Children learn and improve technique in all four strokes: crawl, breaststroke, backstroke and butterfly.',
+                'Swimming is taught by physical education teachers and coaches with many years of experience in swimming clubs.',
+                'Lessons run from September to June.',
+            ],
+        },
+    },
+    websitesByCategory: {
+        'kids-sports': 'https://www.bushidokids.rs/skolica-sporta-bushido/',
+        swimming: 'https://www.bushidokids.rs/obuka-plivanja/',
+    },
+    contactsByCategory: {
+        'kids-sports': { phone: ['069 405 76 08', '063 779 92 45'] },
+        swimming: { phone: '069 229 78 85' },
+    },
+    contact: bushidoKidsContact,
+} satisfies Pick<
+    School,
+    | 'categorySlugs'
+    | 'minAge'
+    | 'maxAge'
+    | 'ageLabel'
+    | 'agesByCategory'
+    | 'image'
+    | 'description'
+    | 'descriptionsByCategory'
+    | 'websitesByCategory'
+    | 'contactsByCategory'
+    | 'contact'
+>
+
+const bushidoKidsBranchPage = {
+    ...bushidoKidsPage,
+    brandSchoolId: 'bushido-kids',
+}
 
 export const kidsSportsSchools: School[] = [
     {
@@ -207,5 +304,124 @@ export const kidsSportsSchools: School[] = [
             facebookLabel: 'Sportska Družina',
             instagram: 'https://www.instagram.com/sportska_druzina/',
         },
+    },
+    {
+        id: 'bushido-kids',
+        slug: 'bushido-kids',
+        name: {
+            sr: 'Školica sporta Bushido Kids',
+            en: 'Bushido Kids',
+        },
+        ...bushidoKidsPage,
+        contact: {
+            ...bushidoKidsContact,
+            phone: '069 405 76 08',
+        },
+        brandOverview: true,
+        city: 'Beograd',
+        district: '',
+        addresses: [
+            {
+                street: '',
+                city: 'Beograd',
+                lat: 44.805,
+                lng: 20.45,
+                schoolSlug: 'bushido-kids-beograd',
+            },
+            {
+                street: '',
+                city: 'Pančevo',
+                lat: 44.871,
+                lng: 20.64,
+                schoolSlug: 'bushido-kids-pancevo',
+            },
+        ],
+    },
+    {
+        id: 'bushido-kids-beograd',
+        slug: 'bushido-kids-beograd',
+        name: {
+            sr: 'Školica sporta Bushido Kids',
+            en: 'Bushido Kids',
+        },
+        ...bushidoKidsBranchPage,
+        city: 'Beograd',
+        district: 'Novi Beograd',
+        contact: {
+            ...bushidoKidsContact,
+            phone: '069 405 76 08',
+        },
+        contactsByCategory: {
+            'kids-sports': { phone: '069 405 76 08' },
+            swimming: { phone: '069 229 78 85' },
+        },
+        addresses: [
+            {
+                street: 'Trening centar „Bushido”, Gandijeva 106b',
+                city: 'Beograd',
+                district: 'Novi Beograd',
+                lat: 44.8048563,
+                lng: 20.3866434,
+                mapsUrl: 'https://www.google.com/maps?cid=7011631555256239292',
+                categorySlugs: ['kids-sports'],
+            },
+            {
+                street: 'SC „11. April”, Autoput za Zagreb 2',
+                city: 'Beograd',
+                district: 'Novi Beograd',
+                lat: 44.8261366,
+                lng: 20.3943111,
+                mapsUrl: 'https://www.google.com/maps?cid=494324601149561876',
+                categorySlugs: ['kids-sports', 'swimming'],
+            },
+            {
+                street: 'Sjenička 1',
+                city: 'Beograd',
+                district: 'Vračar',
+                lat: 44.799309,
+                lng: 20.4834986,
+                mapsUrl: 'https://www.google.com/maps?cid=1128195147990978379',
+                categorySlugs: ['kids-sports'],
+            },
+        ],
+    },
+    {
+        id: 'bushido-kids-pancevo',
+        slug: 'bushido-kids-pancevo',
+        name: {
+            sr: 'Školica sporta Bushido Kids',
+            en: 'Bushido Kids',
+        },
+        ...bushidoKidsBranchPage,
+        city: 'Pančevo',
+        district: '',
+        contact: {
+            ...bushidoKidsContact,
+            phone: ['063 779 92 45', '069 229 78 85'],
+        },
+        contactsByCategory: {
+            'kids-sports': { phone: '063 779 92 45' },
+            swimming: { phone: '069 229 78 85' },
+        },
+        addresses: [
+            {
+                street: 'Maksima Gorkog 31',
+                city: 'Pančevo',
+                lat: 44.8660963,
+                lng: 20.6458633,
+                mapsUrl: 'https://www.google.com/maps?cid=13094568140528238751',
+                categorySlugs: ['kids-sports'],
+                contact: bushidoKidsVenueContact('063 779 92 45'),
+            },
+            {
+                street: 'Gradski bazen Pančevo, Radivoja Koraća bb',
+                city: 'Pančevo',
+                lat: 44.8613963,
+                lng: 20.6603767,
+                mapsUrl: 'https://www.google.com/maps?cid=10741400193519058815',
+                categorySlugs: ['swimming'],
+                contact: bushidoKidsVenueContact('069 229 78 85'),
+            },
+        ],
     },
 ]
