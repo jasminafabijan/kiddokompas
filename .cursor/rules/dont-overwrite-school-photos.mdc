@@ -12,4 +12,4 @@ Before downloading, exporting, or writing any school card image:
 2. Check for files that already match the school (`<id>`, `<slug>`, or a clear name like `danubius`, `kadet`).
 3. If jpg/webp/png **already exist**, use those. Do not replace them with a logo, a scrape from the website, or a re-export.
 
-Never write over an existing image path. If optimization is needed, ask first or save under a new filename and leave the original in place.
+Never write over an existing image path. No manual optimization is needed: the build makes all sizes from the original (see `school-photo-display.mdc`).

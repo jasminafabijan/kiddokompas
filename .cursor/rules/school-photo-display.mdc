@@ -1,21 +1,57 @@
 ---
-description: For new schools, serve the smaller photo at similar quality (WebP or JPEG)
-globs: src/assets/images/schools/**/*,src/data/schoolCategories/**/*.ts
+description: School photos — one original per school, the build makes every size (WebP + JPEG) automatically
+globs: src/assets/images/schools/**/*,src/data/schoolCategories/**/*.ts,vite-school-images.ts
 alwaysApply: true
 ---
 
-# Which school photo to display
+# School photos: one original, sizes are generated at build
 
-Applies to **new** schools only. Do not re-encode or rewire existing photos.
+Since December 2026 school photos are **not** prepared by hand in two formats. Each school has **one
+original photo**, and the build (`vite-school-images.ts`, using `sharp`) makes all versions from it.
 
-Cards prefer `imageWebp` via `<picture>`. That is the file most browsers download. `imageFallback` is JPEG/PNG backup.
+## Adding a photo for a new school
 
-Before wiring a new school:
+1. Put **one** photo in `src/assets/images/schools/<category>/<name>.<jpg|jpeg|png|webp>`.
+   Any of these formats is fine. Use the best-quality file you have (at least ~1200 px wide if possible).
+   Do **not** also add a `.webp` copy of the same photo — that is a duplicate.
+2. In the category file (`src/data/schoolCategories/<category>.ts`) import it with `?school`:
 
-1. Check sizes: `wc -c src/assets/images/schools/<category>/<name>.*`
-2. Compare at **similar visual quality**, not KB alone.
-3. If WebP is larger, re-export it smaller (same look) **only as a new filename** if originals already exist — never overwrite.
-4. Wire `imageWebp` only to a real `.webp` that is **smaller or equal** to the fallback at similar quality.
-5. If JPEG/PNG is smaller and looks the same, use that file as `imageFallback`. Point `imageWebp` at the same smaller file (do not put JPEG in a fake WebP source on purpose — `<picture>` skips a WebP `<source>` unless the URL is `.webp`).
+   ```ts
+   import okMladostNsImage from '../../assets/images/schools/volleyball/ok-mladost-ns.webp?school'
+   ```
 
-Do not pick the smaller file if it looks worse (blocky, muddy, oversharpened).
+3. On the school object use the single field `image`:
+
+   ```ts
+   image: okMladostNsImage,
+   ```
+
+That is all. Do **not** use the old fields `imageWebp` / `imageFallback` — they no longer exist and the
+build fails (TypeScript error) if they are used.
+
+## What the build makes from the original
+
+- WebP at **400, 800 and 1360 px** wide (never wider than the original) — cards and the school page
+  use `srcset` + `sizes`, so the browser downloads only the size the screen needs.
+- One **JPEG** up to 1360 px — fallback for old browsers, Google Images and structured data (JSON-LD).
+- Files are written to `dist/assets/` (on Cloudflare during deploy) with names like
+  `ok-mladost-ns-800-<hash>.webp`. They are **not** committed to git.
+- Converted files are cached in `node_modules/.cache/school-images/`, so unchanged photos are not
+  converted again. The cache can be deleted safely.
+- `npm run dev` shows the original file for every size (nothing is converted while editing).
+
+## Do not
+
+- Do not re-encode, resize or compress the original by hand to "optimize" it — the build already does
+  that. Keep the original as good as possible.
+- Do not create extra size variants (`-small`, `-card`, `.webp` copies) in `src/assets/images/schools/`.
+- Do not overwrite an existing photo (see `dont-overwrite-school-photos.mdc`).
+- Do not change the sizes or quality in `vite-school-images.ts` without checking how cards and the
+  school page look on phone and desktop.
+
+## Where the photo is shown
+
+- `src/components/SchoolCard.tsx` — card on lists (`sizes`: full width on phones, ~400 px in the grid).
+- `src/pages/SchoolDetailPage.tsx` — school page (`sizes`: full width on small screens, ~680 px).
+- `src/seo/structuredData.ts` — `image` in JSON-LD uses the JPEG (`school.image.src`).
+- Type: `SchoolImage` in `src/data/schoolCategories/types.ts`.
