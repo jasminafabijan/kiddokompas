@@ -2,6 +2,7 @@ import baletskiStudioMImage from '../../assets/images/schools/ballet/baletski-st
 import dobrilaNovkovImage from '../../assets/images/schools/ballet/dobrila-novkov.png?school'
 import ludensImage from '../../assets/images/schools/ballet/ludens.jpg?school'
 import ntcBaletImage from '../../assets/images/schools/ballet/ntc-balet.png?school'
+import heartDanceTeamImage from '../../assets/images/schools/dance-sport/heart-dance-team.jpg?school'
 import pointeDanceImage from '../../assets/images/schools/ballet/pointe-dance.png?school'
 import reveransImage from '../../assets/images/schools/ballet/reverans.jpg?school'
 
@@ -387,6 +388,57 @@ export const balletSchools: School[] = [
             phone: '060 404 41 13',
             email: 'baletstudiom@gmail.com',
             instagram: 'https://www.instagram.com/baletskistudio_m_beograd/',
+        },
+    },
+    {
+        id: 'heart-dance-team',
+        slug: 'heart-dance-team',
+        name: {
+            sr: 'Heart Dance Team',
+            en: 'Heart Dance Team',
+        },
+        categorySlugs: ['ballet', 'jazz-ballet'],
+        city: 'Novi Sad',
+        district: 'Savina',
+        minAge: 3,
+        maxAge: null,
+        ageLabel: '3+ godina',
+        image: heartDanceTeamImage,
+        description: {
+            sr: [
+                'U Heart Dance Team-u verujemo da ples nije samo učenje koraka i stvaranje koreografija, već mnogo više od toga – prilika da deca razvijaju svoje sposobnosti, samopouzdanje, disciplinu, kreativnost i osećaj pripadnosti timu.',
+                'Naš rad zasnivamo na stručnom, individualnom i pedagoški prilagođenom pristupu, uz programe koji odgovaraju uzrastu, mogućnostima i razvojnim potrebama svakog deteta.',
+                'Heart Dance Team je član Plesnog saveza Srbije i aktivno učestvuje na takmičenjima u organizaciji Saveza, kao i na domaćim i međunarodnim plesnim festivalima. Pored takmičarskih aktivnosti, organizujemo plesne radionice, nastupe, druženja i putovanja koja deci pružaju priliku da stiču nova iskustva, upoznaju vršnjake i razvijaju timski duh.',
+                'Naš cilj nije samo da stvaramo dobre plesače i uspešne koreografije, već da kroz ples podstičemo zdrav razvoj, stvaralaštvo, zajedništvo i ljubav prema pokretu.',
+                'Heart Dance Team – mesto gde ples postaje mnogo više od igre.',
+                'Stručni tim čine diplomirani profesori fizičkog vaspitanja i plesači sa pedagoškim iskustvom. Radoslava Savin Vještica, diplomirani profesor fizičkog vaspitanja i plesni trener, zajedno sa Jerinom, koja poseduje baletsko obrazovanje i studira pedagogiju na Filozofskom fakultetu, posvećena je stvaranju podsticajnog i kreativnog okruženja za razvoj mladih plesača. U timu su i mladi, uspešni plesač i koreograf Nastja Vještica koja svoje znanje, iskustvo i kreativnost prenose na nove generacije.',
+                'Kroz savremeni ples, contemporary, jazz dance i baletske osnove, deca razvijaju koordinaciju, fleksibilnost, snagu, pravilno držanje tela, muzikalnost i scenski izraz. Programi su pažljivo osmišljeni i prilagođeni različitim uzrastima i nivoima plesnog iskustva.',
+            ],
+            en: [
+                'At Heart Dance Team we believe dance is not only learning steps and creating choreography, but much more than that: a chance for children to develop their abilities, confidence, discipline, creativity and a sense of belonging to a team.',
+                'Our work is based on a professional, individual and pedagogically adapted approach, with programs that match each child’s age, abilities and developmental needs.',
+                'Heart Dance Team is a member of the Dance Association of Serbia and takes part in competitions organized by the Association, as well as in national and international dance festivals. Alongside competitive activities, we organize dance workshops, performances, gatherings and trips that give children a chance to gain new experiences, meet peers and develop team spirit.',
+                'Our goal is not only to create good dancers and successful choreography, but through dance to encourage healthy development, creativity, togetherness and a love of movement.',
+                'Heart Dance Team – a place where dance becomes much more than play.',
+                'The professional team is made up of graduate physical education teachers and dancers with teaching experience. Radoslava Savin Vještica, a graduate physical education teacher and dance coach, together with Jerina, who has ballet training and studies pedagogy at the Faculty of Philosophy, is dedicated to creating a supportive and creative environment for young dancers. The team also includes Nastja Vještica, a young and successful dancer and choreographer who passes on her knowledge, experience and creativity to new generations.',
+                'Through modern dance, contemporary, jazz dance and ballet basics, children develop coordination, flexibility, strength, good posture, musicality and stage expression. The programs are carefully designed and adapted to different ages and levels of dance experience.',
+            ],
+        },
+        addresses: [
+            {
+                street: 'Svetozara Ćorovića 26',
+                city: 'Novi Sad',
+                district: 'Savina',
+                lat: 45.249535,
+                lng: 19.8043501,
+                mapsUrl: 'https://www.google.com/maps?cid=6161422657024342782',
+            },
+        ],
+        contact: {
+            phone: '065 526 25 52',
+            email: 'heart.dance.team@gmail.com',
+            facebook: 'https://www.facebook.com/heartdanceteam/',
+            instagram: 'https://www.instagram.com/heart.dance.team/',
         },
     },
 ]

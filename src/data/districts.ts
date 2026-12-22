@@ -28,6 +28,7 @@ export const DISTRICT_LABELS: Record<string, LocalizedText> = {
   Rakovica: { sr: 'Rakovica', en: 'Rakovica' },
   Rotkvarija: { sr: 'Rotkvarija', en: 'Rotkvarija' },
   Sajmište: { sr: 'Sajmište', en: 'Sajmište' },
+  Savina: { sr: 'Savina', en: 'Savina' },
   Salajka: { sr: 'Salajka', en: 'Salajka' },
   'Slana bara': { sr: 'Slana bara', en: 'Slana bara' },
   Satelit: { sr: 'Satelit', en: 'Satelit' },
