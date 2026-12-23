@@ -327,7 +327,7 @@ const SchoolDetailPage = () => {
                         block.type === 'list' ? (
                           <div key={`list-${index}`} className="school-detail-description-group">
                             {block.heading ? (
-                              <p className="school-detail-description-heading">{block.heading}</p>
+                              <p>{block.heading}:</p>
                             ) : null}
                             <ul className="school-detail-description-list">
                               {block.items.map((item) => (

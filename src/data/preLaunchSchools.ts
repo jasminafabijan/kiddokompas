@@ -678,12 +678,6 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     website: 'https://www.instagram.com/aksel.ns/',
   },
   {
-    id: 'skillton',
-    name: 'Skillton škola stranih jezika',
-    categorySlugs: ['languages'],
-    website: 'https://www.instagram.com/skillton_skola_stranih_jezika/',
-  },
-  {
     id: 'plesni-klub-play',
     name: 'Plesni klub Play',
     categorySlugs: ['dance'],
@@ -694,5 +688,17 @@ export const preLaunchSchools: PreLaunchSchool[] = [
     name: 'City Dance Studio',
     categorySlugs: ['dance'],
     website: 'https://www.facebook.com/CityDanceStudio/',
+  },
+  {
+    id: 'first-class-dance-team',
+    name: 'First Class Dance Team',
+    categorySlugs: ['dance'],
+    website: 'https://www.facebook.com/profile.php?id=61578977354268',
+  },
+  {
+    id: 'i-dance-company',
+    name: 'I DANCE COMPANY',
+    categorySlugs: ['dance'],
+    website: 'https://www.instagram.com/idancecompany.idc/',
   },
 ]

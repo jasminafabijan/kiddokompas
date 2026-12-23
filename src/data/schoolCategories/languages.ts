@@ -3,9 +3,33 @@ import eltisiImage from '../../assets/images/schools/languages/eltisi.jpg?school
 import helenDoronImage from '../../assets/images/schools/languages/helen-doron.jpg?school'
 import nskrugFallbackImage from '../../assets/images/schools/languages/ns-krug.jpg?school'
 import scoolImage from '../../assets/images/schools/languages/scool.png?school'
+import skilltonImage from '../../assets/images/schools/languages/skillton.webp?school'
 
 import type { LocalizedText } from '../../i18n/types'
 import type { School, SchoolAddress, SchoolContact } from './types'
+
+const skilltonDescription = {
+    sr: [
+        'Skillton je škola stranih jezika koja nudi kurseve za decu, tinejdžere i odrasle. Naš cilj je da polaznici ne uče samo gramatiku i reči, već da kroz praktičnu primenu steknu sigurnost u komunikaciji i nauče„jezik za život, a ne za školu“. Pored redovnih kurseva jezika, za najmlađe organizujemo i jezičke kampove, kreativne časove, radionice, pripreme za kontrolne zadatke itd.',
+        'Sa skoro decenijom iskustva, radimo u malim grupama uz individualan pristup svakom detetu, i fokusiramo se na živu konverzaciju. Koristimo najmodernije udžbenike kako bi polaznici zavoleli jezik i progovorili bez treme.',
+        'Roditelji nam ukazuju poverenje jer kod nas deca napreduju vidljivo, u podsticajnoj atmosferi koja ih motiviše da jedva čekaju svaki sledeći čas.',
+        'Jezici i programi za decu i mlade:',
+        '- Kursevi za decu i tinejdžere (uživo i online)',
+        '- Jezički kampovi za decu',
+        '- Priprema za prijemni i međunarodni ispiti',
+        '- U ponudi imamo čak 15 jezika (engleski, nemački, francuski, ruski, španski, italijanski, švedski, norveški, turski, grčki, kineski, japanski, češki, latinski i srpski za strance)',
+    ],
+    en: [
+        'Skillton is a foreign language school offering courses for children, teenagers and adults. Our goal is for students not only to learn grammar and words, but through practical use to gain confidence in communication and learn “language for life, not for school.” Alongside regular language courses, for the youngest we also organize language camps, creative classes, workshops, test preparation and more.',
+        'With nearly a decade of experience, we work in small groups with an individual approach to each child, and we focus on live conversation. We use the most modern textbooks so students grow to love the language and speak without fear.',
+        'Parents trust us because children make visible progress here, in a supportive atmosphere that motivates them to look forward to every next class.',
+        'Languages and programs for children and young people:',
+        '- Courses for children and teenagers (in person and online)',
+        '- Language camps for children',
+        '- Preparation for entrance and international exams',
+        '- We offer as many as 15 languages (English, German, French, Russian, Spanish, Italian, Swedish, Norwegian, Turkish, Greek, Chinese, Japanese, Czech, Latin and Serbian for foreigners)',
+    ],
+}
 
 const helenDoronDescription = {
     sr: [
@@ -735,6 +759,113 @@ export const languagesSchools: School[] = [
             facebook: 'https://www.facebook.com/profile.php?id=61574665184386',
             facebookLabel: 'Helen Doron Čačak',
             instagram: 'https://www.instagram.com/helendoron_cacak/',
+        },
+    },
+    {
+        id: 'skillton',
+        slug: 'skillton',
+        name: {
+            sr: 'Skillton škola stranih jezika',
+            en: 'Skillton Language School',
+        },
+        categorySlugs: ['languages'],
+        minAge: 4,
+        maxAge: null,
+        ageLabel: '4+ godina',
+        image: skilltonImage,
+        description: skilltonDescription,
+        brandOverview: true,
+        city: 'Obrenovac',
+        district: '',
+        addresses: [
+            {
+                street: '',
+                city: 'Beograd',
+                lat: 44.757459,
+                lng: 20.4166912,
+                schoolSlug: 'skillton-beograd',
+            },
+            {
+                street: '',
+                city: 'Obrenovac',
+                lat: 44.6582261,
+                lng: 20.1983112,
+                schoolSlug: 'skillton-obrenovac',
+            },
+        ],
+        contact: {
+            phone: ['064 471 66 88', '065 845 28 88'],
+            email: 'info@skilltonschool.rs',
+            website: 'https://www.skilltonschool.rs',
+            facebook: 'https://www.facebook.com/skolastranihjezikaobrenovac/',
+            instagram: 'https://www.instagram.com/skillton_skola_stranih_jezika/',
+        },
+    },
+    {
+        id: 'skillton-beograd',
+        slug: 'skillton-beograd',
+        name: {
+            sr: 'Skillton škola stranih jezika',
+            en: 'Skillton Language School',
+        },
+        categorySlugs: ['languages'],
+        brandSchoolId: 'skillton',
+        city: 'Beograd',
+        district: 'Žarkovo',
+        minAge: 4,
+        maxAge: null,
+        ageLabel: '4+ godina',
+        image: skilltonImage,
+        description: skilltonDescription,
+        addresses: [
+            {
+                street: 'Drage Spasić 22',
+                city: 'Beograd',
+                district: 'Žarkovo',
+                lat: 44.757459,
+                lng: 20.4166912,
+                mapsUrl: 'https://www.google.com/maps?cid=12134261736242774728',
+            },
+        ],
+        contact: {
+            phone: '065 845 28 88',
+            email: 'info@skilltonschool.rs',
+            website: 'https://www.skilltonschool.rs',
+            facebook: 'https://www.facebook.com/skolastranihjezikaobrenovac/',
+            instagram: 'https://www.instagram.com/skillton_skola_stranih_jezika/',
+        },
+    },
+    {
+        id: 'skillton-obrenovac',
+        slug: 'skillton-obrenovac',
+        name: {
+            sr: 'Skillton škola stranih jezika',
+            en: 'Skillton Language School',
+        },
+        categorySlugs: ['languages'],
+        brandSchoolId: 'skillton',
+        city: 'Obrenovac',
+        district: '',
+        minAge: 4,
+        maxAge: null,
+        ageLabel: '4+ godina',
+        image: skilltonImage,
+        description: skilltonDescription,
+        addresses: [
+            {
+                street: 'Kralja Milana 16b',
+                city: 'Obrenovac',
+                lat: 44.6582261,
+                lng: 20.1983112,
+                mapsUrl: 'https://www.google.com/maps?cid=859204698012682591',
+            },
+        ],
+        contact: {
+            phone: '064 471 66 88',
+            email: 'info@skilltonschool.rs',
+            website: 'https://www.skilltonschool.rs',
+            facebook: 'https://www.facebook.com/skolastranihjezikaobrenovac/',
+            instagram: 'https://www.instagram.com/skillton_skola_stranih_jezika/',
         },
     },
 ]

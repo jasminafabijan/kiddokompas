@@ -34,6 +34,7 @@ export const cities: City[] = [
     { name: 'Aleksandrovac', slug: 'aleksandrovac', locative: 'Aleksandrovcu' },
     { name: 'Novi Kneževac', slug: 'novi-knezevac', locative: 'Novom Kneževcu' },
     { name: 'Velika Plana', slug: 'velika-plana', locative: 'Velikoj Plani' },
+    { name: 'Obrenovac', slug: 'obrenovac', locative: 'Obrenovcu' },
 ]
 
 export const getCityByName = (cityName: string) => cities.find((entry) => entry.name === cityName)
@@ -87,4 +88,5 @@ export const CITY_MAP_VIEWS: Record<string, { center: [number, number]; zoom: nu
     Aleksandrovac: { center: [43.459, 21.051], zoom: 14 },
     'Novi Kneževac': { center: [46.048, 20.09], zoom: 14 },
     'Velika Plana': { center: [44.332, 21.074], zoom: 14 },
+    Obrenovac: { center: [44.658, 20.198], zoom: 14 },
 }

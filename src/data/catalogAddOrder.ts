@@ -78,4 +78,7 @@ export const CATALOG_ADD_ORDER = [
   'bushido-kids-beograd',
   'bushido-kids-pancevo',
   'heart-dance-team',
+  'skillton',
+  'skillton-beograd',
+  'skillton-obrenovac',
 ] as const

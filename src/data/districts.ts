@@ -49,6 +49,7 @@ export const DISTRICT_LABELS: Record<string, LocalizedText> = {
   Zemun: { sr: 'Zemun', en: 'Zemun' },
   'Zemunske kapije': { sr: 'Zemunske kapije', en: 'Zemunske kapije' },
   Zvezdara: { sr: 'Zvezdara', en: 'Zvezdara' },
+  Žarkovo: { sr: 'Žarkovo', en: 'Žarkovo' },
   Mirijevo: { sr: 'Mirijevo', en: 'Mirijevo' },
   Šangaj: { sr: 'Šangaj', en: 'Šangaj' },
 }
